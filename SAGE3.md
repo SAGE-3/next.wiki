@@ -1,7 +1,0 @@
-## About
-
-
-## Uses
-
-
-## License 
