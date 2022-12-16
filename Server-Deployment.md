@@ -1,6 +1,5 @@
 ## Requirements
-- OS
-  - Windows, MacOS, or Linux
+- Windows, MacOS, or Linux
 - Docker
 - Fully Qualified Domain Name (FQDN)
   - i.e. A hostname recognized on a public network or your institutions private network
