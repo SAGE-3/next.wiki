@@ -57,8 +57,8 @@ cd ../../../
 # setup the jupyter SSL certificates
 
 # or copy again your own SSL certificates
-cp configurations/node/keys/myserver-server.crt             configurations/jupyter/conf/keys/certificate.crt
-cp configurations/node/keys/myserver-server.key             configurations/jupyter/conf/keys/private-key.key
+cp configurations/node/keys/myserver-server.crt configurations/jupyter/conf/keys/certificate.crt
+cp configurations/node/keys/myserver-server.key configurations/jupyter/conf/keys/private-key.key
 
 
 # Edit .env file to set variables for your installation
@@ -139,8 +139,8 @@ export HOSTNAME=myserver.example.com
 cd ../../../
 # setup the jupyter SSL certificates
 # or copy again your own SSL certificates
-cp configurations/node/keys/myserver-server.crt             configurations/jupyter/conf/keys/certificate.crt
-cp configurations/node/keys/myserver-server.key             configurations/jupyter/conf/keys/private-key.key
+cp configurations/node/keys/myserver-server.crt configurations/jupyter/conf/keys/certificate.crt
+cp configurations/node/keys/myserver-server.key configurations/jupyter/conf/keys/private-key.key
 
 
 # enable folder permissions between docker and host
