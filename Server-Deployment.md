@@ -15,7 +15,7 @@
 
 ### Windows
 - Install Windows Subsystem for Linux WSL
-  - [WSL Installation](https://learn.microsoft.com/en-us/windows/wsl/install
+  - [WSL Installation Guide](https://learn.microsoft.com/en-us/windows/wsl/install)
 - Install Docker Desktop
   - [Docker Desktop](https://www.docker.com/products/docker-desktop/)
 - Install OpenSSL and NodeJS
