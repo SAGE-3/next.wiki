@@ -9,7 +9,4 @@ SAGE3 is funded by a National Science Foundation ([2004014](https://www.nsf.gov/
 
 ## Uses
 
-## Architecture
-
-
 ## License 
