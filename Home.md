@@ -4,7 +4,7 @@
 
 The backend of SAGE3 is built using Node.js, Python, and REDIS, which provides a robust and scalable infrastructure that can handle large amounts of data. The frontend is an Electron application with a React frontend, which gives users an infinite canvas to collaborate with various types of media and data-rich documents. The React frontend provides a smooth and intuitive user experience, allowing users to focus on collaboration and not on navigating the application.
 
-SAGE3 is funded by an National Science Foundation and is completely open source, which ensures that it will continue to be developed and maintained to meet the ever-growing needs of its users. Whether you're working on a complex data project or just need to collaborate with others remotely, SAGE3 is the ideal solution.
+SAGE3 is funded by a National Science Foundation ([2004014](https://www.nsf.gov/awardsearch/showAward?AWD_ID=2004014&HistoricalAwards=false) | [2003800](https://www.nsf.gov/awardsearch/showAward?AWD_ID=2003800&HistoricalAwards=false) | [2003387](https://www.nsf.gov/awardsearch/showAward?AWD_ID=2003387&HistoricalAwards=false)) and is completely open source, which ensures that it will continue to be developed and maintained to meet the ever-growing needs of its users. Whether you're working on a complex data project or just need to collaborate with others remotely, SAGE3 is the ideal solution.
 
 
 ## Uses
