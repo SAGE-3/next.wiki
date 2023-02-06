@@ -1,3 +1,5 @@
+# Overall
+
 # Backend
 
 ## Homebase
@@ -10,16 +12,20 @@
 
 ### Python
 
-## Webapp
+# Frontend
 
-### Electron
 
-### React
 
-### Stores
+## Electron
 
-### Pages
+## React
 
-### Panels
+### Webapp
 
-### Applications
+#### Stores
+
+#### Pages
+
+#### Components
+
+#### Applications
