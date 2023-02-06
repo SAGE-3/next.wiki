@@ -33,7 +33,7 @@ SAGE3 utilizes NodeJs as the server-side platform, React as a Single Page Applic
 
 ## Electron
 
-## React
+## Webapp
 
 ### HTTP/WS
 
