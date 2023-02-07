@@ -5,6 +5,7 @@ SAGE3 utilizes [NodeJs](https://nodejs.dev/en/) as the server-side platform, [Re
 
 <img src="https://user-images.githubusercontent.com/19752298/217091923-2c915569-c375-4650-9014-91862ff0fe1f.png" alt="arch-simple"  height="300" />
 
+
 ## Detailed View
 
 Within the SAGE3 architecture we have 3 core components. 
