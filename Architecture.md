@@ -3,7 +3,7 @@
 ## Simplified View
 SAGE3 utilizes [NodeJs](https://nodejs.dev/en/) as the server-side platform, [React](https://reactjs.org) as a single page application frontend, and [Redis](https://redis.io) as the real time in-memory database. Redis is known for its performance and scalability, making it an ideal choice for realtime applications like SAGE3. NodeJs is used to serve the React web application and provide a simple and intuitive API to access the database through an interface called SAGEBase. SAGEBase utilizes REDIS as a non-relational database and stores data as JSON-like documents in collections. These design choices provide a flexible and scalable solution for managing data, with fast and efficient access to data stored in the database. 
 
-<img src="https://user-images.githubusercontent.com/19752298/217091923-2c915569-c375-4650-9014-91862ff0fe1f.png" alt="arch-simple"  height="300">
+<img src="https://user-images.githubusercontent.com/19752298/217091923-2c915569-c375-4650-9014-91862ff0fe1f.png" alt="arch-simple"  height="300" />
 
 ## Detailed View
 
@@ -24,7 +24,7 @@ Within the SAGE3 architecture we have 3 core components.
 - **Foresight**
   - Python AI Functionality 
 
-<img src="https://user-images.githubusercontent.com/19752298/217131814-a521d54f-78d5-4301-a82f-98b5065f5e6c.png" alt="arch-detailed"  height="550">
+<img src="https://user-images.githubusercontent.com/19752298/217131814-a521d54f-78d5-4301-a82f-98b5065f5e6c.png" alt="arch-detailed"  height="550" />
 
 
 
