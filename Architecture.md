@@ -18,8 +18,8 @@ Within the SAGE3 architecture we have 3 core components.
 - **Webapp**
   - React Web Application
     - <u>HTTP/Websocket</u> : Communication between the client and the server. Handles sending CRUD operations to the JSON documents stored on the server. Manages subscriptions to collections or documents on the server using web sockets.
-    - <u>Stores</u> : Stores the current state of SAGE3 within various [Zustand](https://github.com/pmndrs/zustand) Stores categorized by collections. These are singleton stores that all the various React components interface with.
-    - <u>Components</u> : React Functional components that compose the SAGE3 GUI. Components only communicate with the Stores to interact with SAGE3's state.
+    - <u>Stores</u> : [Zustand](https://github.com/pmndrs/zustand) stores that manage the state of SAGE3 throughout the React application.  These are singleton stores that all the various React components interface with.
+    - <u>Components</u> : React functional components that structure the SAGE3 GUI. Components only communicate with the Zustand stores or various React hooks to interact with SAGE3's state.
 
   
 <img src="https://user-images.githubusercontent.com/19752298/217131814-a521d54f-78d5-4301-a82f-98b5065f5e6c.png" alt="arch-detailed"  height="550">
