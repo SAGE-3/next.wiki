@@ -6,7 +6,7 @@ SAGE3 utilizes [NodeJs](https://nodejs.dev/en/) as the server-side platform, [Re
 <img src="https://user-images.githubusercontent.com/19752298/217091923-2c915569-c375-4650-9014-91862ff0fe1f.png" alt="arch-simple"  height="300">
 
 
-![arch-simple](https://user-images.githubusercontent.com/5595452/217344519-45b4967f-f1c3-4124-b0e8-2232c4e8e0ed.png "Architecture")
+![arch-simple](https://user-images.githubusercontent.com/5595452/217344519-45b4967f-f1c3-4124-b0e8-2232c4e8e0ed.png title="Architecture" caption="Caption of the pic")
 
 ## Detailed View
 
