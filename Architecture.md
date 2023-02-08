@@ -23,17 +23,52 @@ Within the SAGE3 codebase we have 3 core components.
 <img src="https://user-images.githubusercontent.com/19752298/217131814-a521d54f-78d5-4301-a82f-98b5065f5e6c.png" alt="arch-detailed"  height="550" />
 
 
-
-
-
-
 # Backend
 
 ## Homebase
 
+Homebase is the backend server of SAGE3 and serves as a communication bridge between the clients and the database. It also handles asset uploads and serves the React-based Webapp. 
+
 ### Node
 
+Homebase is built using NodeJs and Express, and is written in Typescript. 
+
 ### SAGEBase
+
+SAGEBase is a database interface for Redis developed for SAGE3. It leverages Redis to create fast a NoSQL document-oriented database. SAGEbase allows developers to create Collections and store Documents within them. Documents within SAGEBase are just JSON objects. Documents and Collections support CRUD style operations and also support subscriptions for Document EVENTS: 'CREATE', 'UPDATE', 'DELETE'. 
+
+A Car Collection example:
+```
+// Create a Car type. This defines the Car Document schema.
+type Car = {
+  make: string;
+  model: string;
+  year: number;
+};
+
+// Create a Car Collection using SAGEBase.
+const carCollection = await SAGEBase.Database.collection<Car>('cars', { make: '', model: '', year: 0 });
+
+// Subscribe to Document EVENTS ('CREATE', 'UPDATE', 'DELETE') on the Car Collection.
+carCollection.subscribe((message) => {
+  // 1. First Event message would be CREATE and contain the new Document state.
+  // 2. Second Event message would be UPDATE and contain the updated Document state.
+  // 3. Thirdd Event message would be DELETE
+})
+
+// Add a new Car to the Collection. This returns a REF to the document in the database.
+const wrxRef = await carCollection.addDoc({ make: 'Subaru', model: 'WRX', year: 2019 }, '');
+
+// Read the Document from the database.
+const wrxDoc = await wrxRef.read();
+
+// Update the Document
+await wrxRef.update({year: 2020});
+
+// Delete the Document
+await wrxRef.delete();
+```
+
 
 ### API/Routes
 
