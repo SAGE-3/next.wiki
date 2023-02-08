@@ -35,10 +35,19 @@ Homebase is built using NodeJs and Express, and is written in Typescript.
 
 ### SAGEBase
 
-SAGEBase is a database interface for Redis developed for SAGE3. It leverages Redis to create fast a NoSQL document-oriented database. SAGEbase allows developers to create Collections and store Documents within them. Documents within SAGEBase are just JSON objects. Documents and Collections support CRUD style operations and also support subscriptions for Document EVENTS: 'CREATE', 'UPDATE', 'DELETE'. 
+SAGEBase is a database interface for Redis developed for SAGE3. It leverages Redis to create a fast a NoSQL document-oriented database. SAGEbase allows developers to create Collections and store Documents within them. Documents within SAGEBase are JSON objects. Documents and Collections support CRUD style operations and also support subscriptions for Document EVENTS: 'CREATE', 'UPDATE', 'DELETE'. 
 
 A Car Collection example:
 ```
+// Create a SAGEBase configuration
+const sbConfig: SAGEBaseConfig = {
+    projectName: 'Automobiles', // Name of the project. Can use the same Redis database for multiple SAGEBase projects.
+    redisUrl: 'redis://localhost:6379', // URL of the Redis server.
+  };
+
+// Initialize SAGEBase
+await SAGEBase.init(sbConfig);
+
 // Create a Car type. This defines the Car Document schema.
 type Car = {
   make: string;
@@ -47,16 +56,18 @@ type Car = {
 };
 
 // Create a Car Collection using SAGEBase.
-const carCollection = await SAGEBase.Database.collection<Car>('cars', { make: '', model: '', year: 0 });
+// 'cars' is the name of the collection.
+// The second parameter are the queryable fields on the type. So this collection only indexes 'model' and 'year'
+const carCollection = await SAGEBase.Database.collection<Car>('cars', { model: '', year: 0 });
 
 // Subscribe to Document EVENTS ('CREATE', 'UPDATE', 'DELETE') on the Car Collection.
 carCollection.subscribe((message) => {
   // 1. First Event message would be CREATE and contain the new Document state.
   // 2. Second Event message would be UPDATE and contain the updated Document state.
-  // 3. Thirdd Event message would be DELETE
+  // 3. Third Event message would be DELETE
 })
 
-// Add a new Car to the Collection. This returns a REF to the document in the database.
+// Create a new Car Document in the Collection. This returns a REF to the Document in the database.
 const wrxRef = await carCollection.addDoc({ make: 'Subaru', model: 'WRX', year: 2019 }, '');
 
 // Read the Document from the database.
@@ -69,6 +80,14 @@ await wrxRef.update({year: 2020});
 await wrxRef.delete();
 ```
 
+Collections and Document organization within Redis use the standard Redis prefix naming convention. For the previous example the WRX Car would be stored with this Redis key:
+
+```
+//PROJECT_NAME:MODULE:COLLECTION_NAME:DOC_UID
+AutoTown:DB:cars:ec3dcbe8-8e0f-4fa8-89e1-b8c9663eae64
+```
+
+Module refers to the SAGEBase module, in this case the Database `DB` module. Each Document is created with a unique UID using the [UUID](https://www.npmjs.com/package/uuid) package. 
 
 ### API/Routes
 
