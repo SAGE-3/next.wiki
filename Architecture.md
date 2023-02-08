@@ -57,37 +57,38 @@ type Car = {
 
 // Create a Car Collection using SAGEBase.
 // 'cars' is the name of the collection.
-// The second parameter are the queryable fields on the type. So this collection only indexes 'model' and 'year'
+// The second parameter are the fields to index so they are queryable. So this collection only indexes 'model' and 'year'
 const carCollection = await SAGEBase.Database.collection<Car>('cars', { model: '', year: 0 });
 
 // Subscribe to Document EVENTS ('CREATE', 'UPDATE', 'DELETE') on the Car Collection.
 carCollection.subscribe((message) => {
+  // This would be called after the code below runs.
   // 1. First Event message would be CREATE and contain the new Document state.
   // 2. Second Event message would be UPDATE and contain the updated Document state.
   // 3. Third Event message would be DELETE
 })
 
-// Create a new Car Document in the Collection. This returns a REF to the Document in the database.
+// CREATE a new Car Document in the Collection. This returns a REF to the Document in the database.
 const wrxRef = await carCollection.addDoc({ make: 'Subaru', model: 'WRX', year: 2019 }, '');
 
 // Read the Document from the database.
 const wrxDoc = await wrxRef.read();
 
-// Update the Document
+// UPDATE the Document
 await wrxRef.update({year: 2020});
 
-// Delete the Document
+// DELETE the Document
 await wrxRef.delete();
 ```
 
-Collections and Document organization within Redis use the standard Redis prefix naming convention. For the previous example the WRX Car would be stored with this Redis key:
+Collections and Documents are organized within Redis using the standard Redis prefix naming conventions. For the previous example the WRX Car would be stored with this Redis key:
 
 ```
 //PROJECT_NAME:MODULE:COLLECTION_NAME:DOC_UID
 AutoTown:DB:cars:ec3dcbe8-8e0f-4fa8-89e1-b8c9663eae64
 ```
 
-Module refers to the SAGEBase module, in this case the Database `DB` module. Each Document is created with a unique UID using the [UUID](https://www.npmjs.com/package/uuid) package. 
+Module refers to the SAGEBase module, in this case the Database `DB` module. Each Document is created with a unique UID automatically using the [UUID](https://www.npmjs.com/package/uuid) package. 
 
 ### API/Routes
 
