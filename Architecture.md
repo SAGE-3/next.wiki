@@ -153,9 +153,9 @@ Websocket
 ### Stores
 
 `/webstack/libs/frontend/src/lib/stores/*`
+
 The stores are the Clients local state of the SAGE3 server state. The various GUI Components only interface with the Stores when creating, updating, deleting, or subscribing to documents through the stores. The stores interface with the HTTP/WS to perform the actual communication.
 
-List of Stores 
 - App
   - Description
 - Asset
@@ -183,7 +183,6 @@ SAGE3's uses React Functional components for rendering the GUI to the user. Thes
 
 React hooks allows users to reuse stateful logic in their functional components and provide a way to manage state an side effects in your components without writing a class component. Essentially they are functions that allow functional components to "hook" into React state and lifecycle.
 
-List of Hooks 
 - useAuth
   - Description
 - useCursorBoardPosition
