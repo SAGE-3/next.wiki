@@ -92,8 +92,7 @@ await wrxRef.update({year: 2020});
 await wrxRef.delete();
 ```
 
-
-
+The SAGEBase library is located here: `/webstack/libs/sagebase`
 
 ### Asset Manager
 
@@ -101,6 +100,13 @@ Asset Manager is responsible for managing and organizing the uploaded assets  su
 
 <img src="https://user-images.githubusercontent.com/19752298/217702997-9eb6305a-087d-4060-9233-5d82a8ff9c42.png"  height="300" />
 
+The code that supports the Asset Manager is located here:
+
+```
+/webstack/apps/homebase/src/api/routes/custom/asset.ts
+/webstack/apps/homebase/src/processors
+/webstack/apps/homebase/src/connectors
+```
 
 
 ## Redis
@@ -116,7 +122,7 @@ SAGEBase leverages the Redis Stack as Collection and Document style database. Do
 AutoTown:DB:cars:ec3dcbe8-8e0f-4fa8-89e1-b8c9663eae64
 ```
 
-Module refers to the SAGEBase module, in this case the Database `DB` module. Each Document is created with a unique UID automatically using the [UUID](https://www.npmjs.com/package/uuid) package. 
+Module refers to the SAGEBase module, in this case the Database `DB` module. Each Document is created with a unique UID automatically using the UUID library.
 
 ## Foresight
 
@@ -124,15 +130,59 @@ Module refers to the SAGEBase module, in this case the Database `DB` module. Eac
 
 # Frontend
 
+SAGE3's frontend is a React web application written in Typescript. It is hosted on the SAGE3 Homebase server and sent to connected clients over HTTP. Clients connect to Homebase using the SAGE3 Electron desktop application or a Chrome web browser. 
+
+
+
 ## Electron
+Electron allows developers to create desktop applications using HTML, CSS, and JavaScript, making it possible to build cross-platform applications that can run on multiple operating systems. SAGE3's Electron application supports MacOS (Intel or Apple Silicon), Ubuntu, and Windows.
 
-## Webapp
 
-### HTTP/WS
+### Webapp
+SAGE3's Frontend GUI is a React Webapp written in Typescript. 
 
-### Stores
+#### HTTP/WS
+Manages sending user CRUD requests to the server using HTTP or Websockets.
 
-### Components
+HTTP
+
+`/webstack/libs/frontend/src/lib/api/http/api-https.ts`
+
+Websocket
+
+`/webstack/libs/frontend/src/lib/api/ws/api-socket.ts`
+
+#### Stores
+The stores are the Clients local state of the SAGE3 server state. The various GUI Components only interface with the Stores when creating, updating, deleting, or subscribing to documents through the stores. The stores interface with the HTTP/WS to perform the actual communication.
+
+List of Stores
+- App
+- Asset
+- Board
+- Panel
+- Presence
+- Room
+- UI
+- User
+
+#### Hooks
+React hooks allows users to reuse stateful logic in their functional components and provide a way to manage state an side effects in your components without writing a class component. Essentially they are functions that allow functional components to "hook" into React state and lifecycle.
+
+Hooks
+
+
+#### Components
+
+SAGE3's uses React Functional components for rendering the GUI to the user. These components listen to the Stores to keep their state up to date and to perform any CRUD operations. 
+
+Pages
+- Landing (Electron)
+- Server Login
+- Account Creation
+- Home
+- Board
+
+
 
 # Cloud Services
 
