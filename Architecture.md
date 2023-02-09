@@ -38,9 +38,15 @@ Homebase uses Express to help build a REST API endpoints to interact with the st
 
 Homebase also enables clients to upload files to the server using standard HTTP methods such as POST. The server will receive the file and then pass the file to the Asset Manager to process, validate, store, and document the newly uploaded file.
 
+<img src="https://user-images.githubusercontent.com/19752298/217699862-cb335f9a-4489-4a3d-87da-e1cab46af04a.png"  height="300" />
+
+
 ### SAGEBase
 
 SAGEBase is a database interface for Redis developed for SAGE3. It leverages Redis to create a fast a NoSQL document-oriented database. SAGEbase allows developers to create Collections and store Documents within them. Documents within SAGEBase are JSON objects. Documents and Collections support CRUD style operations and also support subscriptions for Document EVENTS: 'CREATE', 'UPDATE', 'DELETE'. 
+
+<img src="https://user-images.githubusercontent.com/19752298/217701319-457c8a4f-a58a-47c6-8750-ce8d5641e313.png"  height="300" />
+
 
 A Car Collection example:
 ```
@@ -86,7 +92,24 @@ await wrxRef.update({year: 2020});
 await wrxRef.delete();
 ```
 
-Collections and Documents are organized within Redis using the standard Redis prefix naming conventions. For the previous example the WRX Car would be stored with this Redis key:
+
+
+
+### Asset Manager
+
+Asset Manager is responsible for managing and organizing the uploaded assets  such as images, videos, audio files, csv data, pdfs...etc. The goal of the asset manager is to ensure that the assets are properly organized, optimized, and delivered to the client efficiently. It uses SAGEBase to organize all the files uploaded and their hosted URLs. 
+
+<img src="https://user-images.githubusercontent.com/19752298/217702997-9eb6305a-087d-4060-9233-5d82a8ff9c42.png"  height="300" />
+
+
+
+## Redis
+
+[Redis Stack on Docker Hub](https://hub.docker.com/r/redis/redis-stack-server)
+
+SAGEBase uses the [Redis Stack](https://redis.io/docs/stack/about/) Docker image. Redis Stack was created to allow developers to build real-time applications with a backend data platform that can reliably process requests in milliseconds or less. The RedisJson and RedisSearch modules are enabled for our configuration. 
+
+SAGEBase leverages the Redis Stack as Collection and Document style database. Documents are organized within Redis using the standard Redis prefix naming conventions. From the SAGEBase example above, the WRX Car would be stored with this Redis key:
 
 ```
 //PROJECT_NAME:MODULE:COLLECTION_NAME:DOC_UID
@@ -94,12 +117,6 @@ AutoTown:DB:cars:ec3dcbe8-8e0f-4fa8-89e1-b8c9663eae64
 ```
 
 Module refers to the SAGEBase module, in this case the Database `DB` module. Each Document is created with a unique UID automatically using the [UUID](https://www.npmjs.com/package/uuid) package. 
-
-
-
-### Asset Manager
-
-## Redis
 
 ## Foresight
 
