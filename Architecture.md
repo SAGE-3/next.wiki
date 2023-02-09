@@ -1,6 +1,4 @@
-# Overall
-
-## Overview
+# Overview
 SAGE3 utilizes [NodeJs](https://nodejs.dev/en/) as the server-side platform, [React](https://reactjs.org) as a single page application frontend, and [Redis](https://redis.io) as the real time in-memory database. Redis is known for its performance and scalability, making it an ideal choice for realtime applications like SAGE3. NodeJs is used to serve the React web application and provide a simple and intuitive API to access the database through an interface called SAGEBase. SAGEBase utilizes REDIS as a non-relational database and stores data as JSON-like documents in collections. These design choices provide a flexible and scalable solution for managing data, with fast and efficient access to data stored in the database. 
 
 Within the SAGE3 codebase we have 3 core components. 
@@ -104,8 +102,8 @@ The code that supports the Asset Manager is located here:
 
 ```
 /webstack/apps/homebase/src/api/routes/custom/asset.ts
-/webstack/apps/homebase/src/processors
-/webstack/apps/homebase/src/connectors
+/webstack/apps/homebase/src/processors/*
+/webstack/apps/homebase/src/connectors/*
 ```
 
 
@@ -155,21 +153,51 @@ Websocket
 #### Stores
 The stores are the Clients local state of the SAGE3 server state. The various GUI Components only interface with the Stores when creating, updating, deleting, or subscribing to documents through the stores. The stores interface with the HTTP/WS to perform the actual communication.
 
-List of Stores
+List of Stores `/webstack/libs/frontend/src/lib/stores/*`
 - App
+  - Description
 - Asset
+  - Description
 - Board
+  - Description
 - Panel
+  - Description
 - Presence
+  - Description
 - Room
+  - Description
 - UI
+  - Description
 - User
+  - Description
+
 
 #### Hooks
 React hooks allows users to reuse stateful logic in their functional components and provide a way to manage state an side effects in your components without writing a class component. Essentially they are functions that allow functional components to "hook" into React state and lifecycle.
 
-Hooks
-
+List of Hooks `/webstack/libs/frontend/src/lib/hooks/*`
+- useAuth
+  - Description
+- useCursorBoardPosition
+  - Description
+- useData
+  - Description
+- useHexColor
+  - Description
+- useHotkeys
+  - Description
+- useKeyPress
+  - Description
+- useMeasure
+  - Description
+- usePeer
+  - Description
+- useRouteNav
+  - Description
+- useUser
+  - Description
+- useWindowResize
+  - Description
 
 #### Components
 
@@ -177,10 +205,32 @@ SAGE3's uses React Functional components for rendering the GUI to the user. Thes
 
 Pages
 - Landing (Electron)
+  - Description
 - Server Login
+  - Description
 - Account Creation
+  - Description
 - Home
+  - Description
 - Board
+  - Description
+
+Reusable UI
+- Board, Room, User Cards
+- Context Menu
+- Color Picker
+- Main Button
+- Board, Room, User Lists
+- Modals
+
+Panels `/webstack/apps/webapp/src/app/
+- Annotations
+- Applications
+- Assets
+- Navigation
+- Users
+
+
 
 
 
