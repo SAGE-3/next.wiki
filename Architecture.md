@@ -8,8 +8,8 @@ Within the SAGE3 codebase we have 3 core components.
 - **Homebase**
   - NodeJs server that manages the communication between the server and clients.
     - <u>HTTP/Websocket</u> : Serves the Webapp to clients, provides API endpoints using Express.js, and a websocket channel for data subscriptions.
-    - <u>SAGEBase</u> : Redis database interface layer that manages SAGE3's state and provides a simplified API for storing JSON documents in collections within Redis. Handles authentication through OAuth providers using [Passport](https://www.passportjs.org).
-    - <u>Asset Manager</u> : Handles file processing for various types and provides a file upload endpoint for the SAGE3 server. 
+    - <u>SAGEBase</u> : Redis database interface layer that manages SAGE3's state and provides a simplified API for storing JSON documents within collections in Redis. Handles authentication through OAuth providers using [Passport](https://www.passportjs.org).
+    - <u>Asset Manager</u> : Handles file processing for various types and provides a file upload endpoint. 
 
 - **Webapp**
   - React Web Application
@@ -27,11 +27,16 @@ Within the SAGE3 codebase we have 3 core components.
 
 ## Homebase
 
-Homebase is the backend server of SAGE3 and serves as a communication bridge between the clients and the database. It also handles asset uploads and serves the React-based Webapp. 
+Homebase is the backend server of SAGE3 and serves as a communication bridge between the clients and the database. It also handles asset uploads and serves the React-based Webapp. Homebase is built using Node.js and Express, which are commonly used together as a backend server for web applications. Node.js provides the runtime environment for executing JavaScript code on the server, while Express is a popular and flexible framework for building and organizing the backend of a web application. Homebase uses NodeJs and Express to create various APIs, handle authentication, manage session information, provide websocket connections, and process file uploads.
 
-### Node
+<img src="https://user-images.githubusercontent.com/19752298/217695395-2f8f3eb5-adea-4aa3-a68f-19184f3a1e85.png"  height="300" />
 
-Homebase is built using NodeJs and Express, and is written in Typescript. 
+
+### HTTP/Websocket
+
+Homebase provides a REST API interface to update the state within SAGE3 either over HTTP or Websockets. When a client makes a HTTP request to one of the API endpoints, such as a GET, POST, PUT, DELETE, the request is first authenticated and then passed to SAGEBase to perform the requested action. CRUD requests can also be sent over Websockets. Websockets also support subscriptions   to the various SAGE3 Collections and Documents. 
+
+Homebase also enables clients to upload files to the server using standard HTTP methods such as POST. The server will receive the file and then pass the file to the Asset Manager to process, validate, store, and document the newly uploaded file.
 
 ### SAGEBase
 
@@ -90,7 +95,7 @@ AutoTown:DB:cars:ec3dcbe8-8e0f-4fa8-89e1-b8c9663eae64
 
 Module refers to the SAGEBase module, in this case the Database `DB` module. Each Document is created with a unique UID automatically using the [UUID](https://www.npmjs.com/package/uuid) package. 
 
-### API/Routes
+
 
 ### Asset Manager
 
