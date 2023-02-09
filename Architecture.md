@@ -34,7 +34,7 @@ Homebase is the backend server of SAGE3 and serves as a communication bridge bet
 
 ### HTTP/Websocket
 
-Homebase provides a REST API interface to update the state within SAGE3 either over HTTP or Websockets. When a client makes a HTTP request to one of the API endpoints, such as a GET, POST, PUT, DELETE, the request is first authenticated and then passed to SAGEBase to perform the requested action. CRUD requests can also be sent over Websockets. Websockets also support subscriptions   to the various SAGE3 Collections and Documents. 
+Homebase uses Express to help build a REST API endpoints to interact with the state within SAGE3 either over HTTP. When a client makes a HTTP request to one of the API endpoints, such as a GET, POST, PUT, DELETE, the request is first authenticated and then passed to SAGEBase to perform the requested action. CRUD operations and Collection/Document subscriptions can also be requested over Websockets.
 
 Homebase also enables clients to upload files to the server using standard HTTP methods such as POST. The server will receive the file and then pass the file to the Asset Manager to process, validate, store, and document the newly uploaded file.
 
