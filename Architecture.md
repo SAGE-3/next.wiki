@@ -136,10 +136,10 @@ SAGE3's frontend is a React web application written in Typescript. It is hosted 
 Electron allows developers to create desktop applications using HTML, CSS, and JavaScript, making it possible to build cross-platform applications that can run on multiple operating systems. SAGE3's Electron application supports MacOS (Intel or Apple Silicon), Ubuntu, and Windows.
 
 
-### Webapp
+## Webapp
 SAGE3's Frontend GUI is a React Webapp written in Typescript. 
 
-#### HTTP/WS
+### HTTP/WS
 Manages sending user CRUD requests to the server using HTTP or Websockets.
 
 HTTP
@@ -150,10 +150,12 @@ Websocket
 
 `/webstack/libs/frontend/src/lib/api/ws/api-socket.ts`
 
-#### Stores
+### Stores
+
+`/webstack/libs/frontend/src/lib/stores/*`
 The stores are the Clients local state of the SAGE3 server state. The various GUI Components only interface with the Stores when creating, updating, deleting, or subscribing to documents through the stores. The stores interface with the HTTP/WS to perform the actual communication.
 
-List of Stores `/webstack/libs/frontend/src/lib/stores/*`
+List of Stores 
 - App
   - Description
 - Asset
@@ -171,11 +173,17 @@ List of Stores `/webstack/libs/frontend/src/lib/stores/*`
 - User
   - Description
 
+### Components
+
+SAGE3's uses React Functional components for rendering the GUI to the user. These components listen to the Stores to keep their state up to date and to perform any CRUD operations. 
 
 #### Hooks
+
+`/webstack/libs/frontend/src/lib/hooks/*`
+
 React hooks allows users to reuse stateful logic in their functional components and provide a way to manage state an side effects in your components without writing a class component. Essentially they are functions that allow functional components to "hook" into React state and lifecycle.
 
-List of Hooks `/webstack/libs/frontend/src/lib/hooks/*`
+List of Hooks 
 - useAuth
   - Description
 - useCursorBoardPosition
@@ -199,11 +207,7 @@ List of Hooks `/webstack/libs/frontend/src/lib/hooks/*`
 - useWindowResize
   - Description
 
-#### Components
-
-SAGE3's uses React Functional components for rendering the GUI to the user. These components listen to the Stores to keep their state up to date and to perform any CRUD operations. 
-
-Pages
+#### Pages
 - Landing (Electron)
   - Description
 - Server Login
@@ -215,7 +219,14 @@ Pages
 - Board
   - Description
 
-Reusable UI
+#### Panels `/webstack/apps/webapp/src/app/
+- Annotations
+- Applications
+- Assets
+- Navigation
+- Users
+
+#### Reusable UI
 - Board, Room, User Cards
 - Context Menu
 - Color Picker
@@ -223,12 +234,6 @@ Reusable UI
 - Board, Room, User Lists
 - Modals
 
-Panels `/webstack/apps/webapp/src/app/
-- Annotations
-- Applications
-- Assets
-- Navigation
-- Users
 
 
 
