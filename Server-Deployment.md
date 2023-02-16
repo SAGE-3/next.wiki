@@ -45,8 +45,8 @@ command -v nvm
 // Open Powershell and switch to WSL
 wsl
 
-// Install Node v18.12
-nvm install v18.12.0
+// Install Node v18.xx
+nvm install v18
 ```  
 
 4. Download the [SAGE3 Server Package](https://drive.google.com/file/d/1ILDxFNR4dEpEWqoRBdcRqZ49Ql-wkBra/view?usp=sharing) and extract it within the WSL subsystem
