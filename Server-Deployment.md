@@ -15,13 +15,80 @@
 
 ## Windows
 
-1. Install [Windows Subsystem for Linux WSL](https://learn.microsoft.com/en-us/windows/wsl/install)
+1. Install [Docker Desktop for Windows](https://www.docker.com/products/docker-desktop/) 
 
-2. Install Docker within WSL subsystem
+2. Install Windows Subsystem for Linux WSL using distribution Ubuntu 22.04
 
-3. Install OpenSSL and NodeJS with WSL subsystem
+```
+// Open Powershell
+wsl --install -d Ubuntu22.04
+```
 
-4. Download [SAGE3 Package](https://drive.google.com/file/d/1ILDxFNR4dEpEWqoRBdcRqZ49Ql-wkBra/view?usp=sharing)
+3. Install NVM within the WSL subsystem
+```
+// Open Powershell and switch to WSL
+wsl
+sudo apt-get install curl
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/master/install.sh | bash
+// Close Powershell and reopen
+// Verify NVM installed
+command -v nvm
+```
+
+3. Install NodeJS within the WSL subsystem
+
+```
+// Open Powershell and switch to WSL
+wsl
+// Install Node v18.12
+nvm install v18.12.0
+```  
+
+4. Download the [SAGE3 Server Package](https://drive.google.com/file/d/1ILDxFNR4dEpEWqoRBdcRqZ49Ql-wkBra/view?usp=sharing) and extract it within the WSL subsystem
+
+```
+// Open Powershell and switch to WSL
+wsl
+// Move the downloaded file to your user's home folder
+mv SAGE3-1.0-linux-amd64.tgz ~
+cd ~
+// Extract file
+tar xvfz SAGE3-1.0-linux-amd64.tgz
+cd SAGE3-1.0
+```
+
+5. Copy your SSL Certificates to the configurations folder. There should be two files, your PRIVATE key and the CERTIFICATE file
+
+```
+// Open Powershell and switch to WSL
+wsl
+// Copy SSL Certs to the SAGE3 Keys folder. Remember these names for a later step.
+cp PRIVATE_KEY_FILE ~/SAGE3-1.0/configurations/node/keys
+cp CERTIFICATE_FILE ~/SAGE3-1.0/configurations/node/keys
+```
+
+7. Copy the SSL Files to the JupyterLab Folder
+```
+// Open Powershell and switch to WSL
+wsl
+// Change to the SAGE3 Server Directory
+cd ~/SAGE3-1.0
+// Copy SSL Files
+cp ./configurations/node/keys/PRIVATE_KEY_FILE ./configurations/jupyter/conf/keys/private-key.key 
+cp ./configurations/node/keys/CERTIFICATE_FILE ./configurations/jupyter/conf/keys/certificate.crt 
+```
+
+6. Generate JWT Keys and Token
+```
+// Open Powershell and switch to WSL
+wsl
+// Switch to the SAGE3 Node Keys Directory
+cd ~/SAGE3-1.0/configurations/node/keys
+// Generate JWT Keys and Token
+./genJWT_keys.sh
+./genJWT_token.sh
+```
+
 
 ## MacOS
 
