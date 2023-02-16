@@ -28,10 +28,14 @@ wsl --install -d Ubuntu22.04
 ```
 // Open Powershell and switch to WSL
 wsl
+
+// Ensure Curl is installed
 sudo apt-get install curl
+
+// Curl the NVM Installer
 curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/master/install.sh | bash
-// Close Powershell and reopen
-// Verify NVM installed
+
+// Close Powershell and reopen to verify NVM installed
 command -v nvm
 ```
 
@@ -40,6 +44,7 @@ command -v nvm
 ```
 // Open Powershell and switch to WSL
 wsl
+
 // Install Node v18.12
 nvm install v18.12.0
 ```  
@@ -49,9 +54,11 @@ nvm install v18.12.0
 ```
 // Open Powershell and switch to WSL
 wsl
+
 // Move the downloaded file to your user's home folder
 mv SAGE3-1.0-linux-amd64.tgz ~
 cd ~
+
 // Extract file
 tar xvfz SAGE3-1.0-linux-amd64.tgz
 cd SAGE3-1.0
@@ -62,34 +69,101 @@ cd SAGE3-1.0
 ```
 // Open Powershell and switch to WSL
 wsl
+
 // Copy SSL Certs to the SAGE3 Keys folder. Remember these names for a later step.
 cp PRIVATE_KEY_FILE ~/SAGE3-1.0/configurations/node/keys
 cp CERTIFICATE_FILE ~/SAGE3-1.0/configurations/node/keys
 ```
 
-7. Copy the SSL Files to the JupyterLab Folder
+6. Copy the SSL Files to the JupyterLab Folder
 ```
 // Open Powershell and switch to WSL
 wsl
+
 // Change to the SAGE3 Server Directory
 cd ~/SAGE3-1.0
+
 // Copy SSL Files
 cp ./configurations/node/keys/PRIVATE_KEY_FILE ./configurations/jupyter/conf/keys/private-key.key 
 cp ./configurations/node/keys/CERTIFICATE_FILE ./configurations/jupyter/conf/keys/certificate.crt 
 ```
 
-6. Generate JWT Keys and Token
+7. Generate JWT Keys and Token
 ```
 // Open Powershell and switch to WSL
 wsl
+
 // Switch to the SAGE3 Node Keys Directory
 cd ~/SAGE3-1.0/configurations/node/keys
+
 // Generate JWT Keys and Token
 ./genJWT_keys.sh
 ./genJWT_token.sh
 ```
 
+8. Edit the `.env` File
+```
+// Open Powershell and switch to WSL
+wsl
 
+// Change directory to the SAGE3 Server Folder
+cd ~/SAGE3-1.0
+
+// Edit .env file with your preferred editor
+vim .env
+HOST=YOUR_SERVERS_HOST_NAME
+FUNCX_SDK_CLIENT_ID=
+FUNCX_SDK_CLIENT_SECRET=
+TOKEN= # token value copied without “” from: configurations/node/keys/token.json
+```
+
+9. Edit the Configuration file `sage3-prod.hjson`
+```
+// Open Powershell and switch to WSL
+wsl
+
+// Change directory to the SAGE3 Server Node Folder
+cd ~/SAGE3-1.0/configurations
+
+// Edit the sage3-prod.hsjon file with your preferred editor
+// The file is documented with instructions.
+vim sage3-prod.hjson
+```
+
+10. Start Docker Desktop within Windows
+
+11. Pull the Docker Images
+```
+// Open Powershell and switch to WSL
+wsl
+
+// Change to the SAGE3 Server Directory
+cd ~/SAGE3-1.0
+
+// Pull images
+docker compose pull
+
+// Might take a while but results should be:
+# Pulling redis-server ... done
+# Pulling node-server  ... done
+# Pulling python       ... done
+# Pulling jupyter      ... done
+```
+
+12. Start the Server
+```
+// Open Powershell and switch to WSL
+wsl
+
+// Change to the SAGE3 Server Directory
+cd ~/SAGE3-1.0
+
+// Start Server
+./GO
+
+// To Stop the Server 
+./STOP
+```
 ## MacOS
 
 1. Install [Docker Desktop](https://www.docker.com/products/docker-desktop/)
