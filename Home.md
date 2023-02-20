@@ -9,4 +9,11 @@ SAGE3 is funded by a National Science Foundation ([2004014](https://www.nsf.gov/
 
 ## Uses
 
+For collaboration, brainstorming, and classes. In support of visual data-science workflows.
+
 ## License 
+
+SAGE3 is open-source and free to use, but we require a license for commercial use of the software, or derivative works based thereon.
+The Software is intellectual property owned by University of Illinois at Chicago’s Computer Science Department, the Board of Trustees of the University of Hawai’i and the Board of Trustees of Virginia Polytechnic Institute and State University.
+
+Full license text here.
