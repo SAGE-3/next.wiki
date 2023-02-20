@@ -23,7 +23,7 @@ Currently the best way to develop a new app for SAGE3 is to use the [@sage3/sage
 
 ## Integrated Application
 
-An Integrated Application is a SAGE3 App that is contained within the SAGE3 Source code. It is fully integrated within SAGE3 and has access to a lot more features than a Plugin Application. Documentation explaining how to develop an Integrated Application is COMING SOON.
-COMING SOON
+An Integrated Application is a SAGE3 App that is contained within the SAGE3 Source code. It is fully integrated within SAGE3 and has access to a lot more features than a Plugin Application. Documentation explaining how to develop an Integrated Application is **COMING SOON**.
+
 
 
