@@ -449,6 +449,9 @@ To enable Google Login for users from the Login page you must setup a Google Clo
 
 18. Ensure within the SAGE3 Server Configuration you have `google` listed in the `auth.strategies` array.
 
+Test logging into your SAGE3 server using the `Login with Google` button on the homepage.
+
+<img src="https://user-images.githubusercontent.com/19752298/220174055-dc242c68-7e7c-4fcc-9b1b-d33d8fefd0ab.png" alt="arch-detailed"  height="300" />
 
 # CILogon
 
@@ -468,9 +471,9 @@ To register, use this link: [CILogon Client Registration](https://cilogon.org/oa
 - **Scopes:** Ensure `openid` and `email` are selected.
 - **Refresh Tokens:** No
 
-After Registering Client you should be shown a `SECRET` key. Copy this down somewhere safe. OpenID OIDC should email you at the `contact email` from above within a day or two to confirm the registration and provide a `CLIENT_ID`.
+After Registering the Client you should be shown a `SECRET` key. Copy this down somewhere safe. OpenID OIDC should email you at the `contact email` from above within a day or two to confirm the registration and provide a `CLIENT_ID`.
 
-With in the Server Configuration file `configurations/node/sage3-prod.hjson` under the `auth.cilogonCongif` paste the `SECRET` and the `CLIENT_ID` in their respective fields. Also ensure the array `auth.strategies` contain `cilogon` to enable the feature. 
+With in the Server Configuration file `configurations/node/sage3-prod.hjson` under the `auth.cilogonConfig` paste the `SECRET` and the `CLIENT_ID` in their respective fields. Also ensure the array `auth.strategies` contains `cilogon` to enable the feature. 
 
 Test logging into your SAGE3 server using the `Login with CILogon` button on the homepage.
 
