@@ -401,12 +401,55 @@ Which should redirect to a page that looks like:
 <img src="https://user-images.githubusercontent.com/19752298/220174174-f25e1d05-4880-4f71-a498-668f81accae8.png" alt="arch-detailed"  height="400" />
 
 
-
-
-
-
-
 # Twilio
 
-# Custom Branch Deployment
+[Twilio](https://www.twilio.com) provides programmable communication tools for handling the Screenshare portion of SAGE3. It's an affordable option and allows multiple screenshares within board. SAGE3 uses Twilio's `Video Groups` and more information about it can be found [here](https://www.twilio.com/en-us/video/pricing). 
+
+To enable screen sharing on your SAGE3 server:
+
+1. Signup for a Twilio Account. [Twilio Registration](https://www.twilio.com/try-twilio)
+
+2. Verify your account. 
+
+3. After creating you should be shown the page below. Select: 
+
+- `Video`
+- `Other`
+- `With code` 
+- `JavaScript` 
+-`No, I want to use my own hosting service`
+
+Then click `Get Started with Twilio`.
+
+<img src="https://user-images.githubusercontent.com/19752298/220181384-77a0e96e-45a3-4c8b-99f9-5de281399b43.png" alt="arch-detailed"  height="500" />
+
+4. Navigate to the `Auth Token & API Keys` 
+
+<img src="https://user-images.githubusercontent.com/19752298/220181596-28c7b1c8-1531-4604-9a07-5fb2ff8df734.png" alt="arch-detailed"  height="500" />
+
+5. Click `Create API key` 
+
+6. Fill in the form.
+- **Friendly name:** A friendly name for this `API Key` that shows in the Twilio console.
+- **Region:** Select the region that is closest to the majority of your SAGE3 users.
+- **Key type:** Standard
+
+![Screenshot 2023-02-20 at 8 58 27 AM](https://user-images.githubusercontent.com/19752298/220181925-d4630a63-115b-4f0b-aa5a-da07da238b1c.png)
+
+7. You will then be shown your `SID` and `Secret`. Copy these down somewhere safe. Click `Done`.
+
+8. Navigate to the `Auth Token & API Keys` 
+
+9. Under `Live credentials` copy down the `Account SID`.
+
+10. You will now have three keys/tokens. `Account SID`, `SID`, and `Secret`.
+
+11. Copy these keys/tokens to the SAGE3 Server Configuration file located `/configurations/node/sage3-prod.hjson`. Under the `services.twilio` enter the three keys/tokens into the following fields:
+
+- accountSid: `Account SID`
+- apiKey: `SID`
+- apiSecret: `Secret`
+
+12. Ensure the "Screenshare" app is enabled by adding "Screenshare" to the `features.apps` array in the SAGE3 Server Configuration file located `/configurations/node/sage3-prod.hjson`.
+
 
