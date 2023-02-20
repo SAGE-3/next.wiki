@@ -18,7 +18,8 @@ The SAGE3 server can be deployed on a Window, Mac or Linux machine with a fully 
 ## Windows
 
 1. Install [Docker Desktop for Windows](https://www.docker.com/products/docker-desktop/) 
- 1.1 You can install Visual Studio Code with the WSL extension to edit some files inside WSL.
+ 
+  1.1 You can install Visual Studio Code with the WSL extension to edit some files inside WSL.
 
 2. Install Windows Subsystem for Linux WSL using distribution Ubuntu 22.04
 
