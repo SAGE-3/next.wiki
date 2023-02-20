@@ -381,17 +381,54 @@ This file allows you to configure your server to your specific needs.
 
 # Google Login
 
-To enable Google Login for users from the Login page you must setup a Google Cloud account. Google OAuth is free service that Google provides to allow users to sign into SAGE3 with their Google Accounts.
+To enable Google Login for users from the Login page you must setup a Google Cloud account. Google OAuth is a free service that allows users to sign into SAGE3 with their Google Accounts.
+
+
+1. Login to your Google account from the [Google Cloud Platform](https://cloud.google.com/) website.
+
+2. Click `Console` in the upper right corner.
+
+<img src="https://user-images.githubusercontent.com/19752298/220174990-6c6e0403-c080-4b01-97dd-c276bdfc7caf.png" alt="arch-detailed"  height="100" />
+
+3. Create a `New Project` from the `Manage Resources` page. Can be found using the search box at the top of the page. 
+
+<img src="https://user-images.githubusercontent.com/19752298/220175501-4015e780-f944-446f-bc14-d20bdeea2016.png"  height="100" />
+
+4. Click `CREATE PROJECT`.
+
+<img src="https://user-images.githubusercontent.com/19752298/220175717-04355645-d9ce-47de-bc9b-6d504fc5cc31.png"  height="100" />
+
+5. Enter the information and click create. (The information here is just organization/hierarchy information.) It might take a few minutes for it to be created.
+
+<img src="https://user-images.githubusercontent.com/19752298/220175865-9d8460a5-eefc-40c1-93b2-7425c2c92511.png"  height="300" />
+
+6. Go back to the homepage by clicking the Google Cloud icon in the upper left corner.
+
+7. From the drop down menu at the top of the page select your newly created project.
+
+<img src="https://user-images.githubusercontent.com/19752298/220176270-a99e4da6-95c1-487d-8095-8b5a8f5db6e0.png"  height="100" />
+
+8. Open the `Credentials` page from the main dropdown menu.
+
+<img src="https://user-images.githubusercontent.com/19752298/220176765-5e054ba4-9eb2-485e-a4ad-6cb38f517ab2.png"  height="300" />
+
+9. Click `Create Credentials` and select `OAuth client ID`
+
+<img src="https://user-images.githubusercontent.com/19752298/220177297-d41bb7a5-9d9d-41c3-8910-50a77e5cba3b.png"  height="300" />
+
+
+
+
 
 # CILogon
 
-To enable CILogon Login for users from the Login page you must request a CILogon . Google OAuth is free service that Google provides to allow users to sign into SAGE3 with their Google Accounts.
+To enable CILogon Login for users from the Login page you must request a CILogon. CILogon provides a standards-compliant OpenID Connect (OAuth 2.0) interface to federated authentication for cyberinfrastructure.
 
 Instructions to do so are located here:
 
 [CILogon OpenID Connect (OAuth 2.0)](https://www.cilogon.org/oidc)
 
-To register, use this page: [CILogon Client Registration](https://cilogon.org/oauth2/register)
+To register, use this link: [CILogon Client Registration](https://cilogon.org/oauth2/register)
 
 - **Client Name:** The Client Name is displayed to end-users on the Identity Provider selection page.
 - **Contact Email:** This email address is used for operational notices regarding your client and for validating your affiliation. A mailing list address for your operations team is recommended.
@@ -407,11 +444,13 @@ With in the Server Configuration file `configurations/node/sage3-prod.hjson` und
 
 Test logging into your SAGE3 server using the `Login with CILogon` button on the homepage.
 
-![Screenshot 2023-02-20 at 7 56 27 AM](https://user-images.githubusercontent.com/19752298/220174055-dc242c68-7e7c-4fcc-9b1b-d33d8fefd0ab.png)
+<img src="https://user-images.githubusercontent.com/19752298/220174055-dc242c68-7e7c-4fcc-9b1b-d33d8fefd0ab.png" alt="arch-detailed"  height="300" />
 
-Which should redirect to page that looks like: 
+Which should redirect to a page that looks like: 
 
-![Screenshot 2023-02-20 at 7 57 08 AM](https://user-images.githubusercontent.com/19752298/220174174-f25e1d05-4880-4f71-a498-668f81accae8.png)
+<img src="https://user-images.githubusercontent.com/19752298/220174174-f25e1d05-4880-4f71-a498-668f81accae8.png" alt="arch-detailed"  height="400" />
+
+
 
 
 
