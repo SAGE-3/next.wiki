@@ -416,8 +416,29 @@ To enable Google Login for users from the Login page you must setup a Google Clo
 
 <img src="https://user-images.githubusercontent.com/19752298/220177297-d41bb7a5-9d9d-41c3-8910-50a77e5cba3b.png"  height="300" />
 
+10. If it requests to `Configure Consent Screen` click the button. If not continue to step 15.
 
+11. OAuth Consent Screen. Select External and click create. Enter the information below. All the other fields can be left blank.
 
+- **App name:**  The Name of the SAGE3 Server.
+- **User support email:** The email of the person managing your SAGE3 server.
+- **Authorized Domain:** The `domain` of your SAGE3 Server. (Ex. For `https://sage3.manoa.hawaii.edu` it is `hawaii.edu`)
+- **Developer contact information:** The email of the person managing your SAGE3 server.
+
+12. Scopes. Click `ADD OR REMOVE SCOPES` and select `../auth/userinfo.email` and `../auth/userinfo.profile` then click `UPDATE`. Then click `SAVE AND CONTINUE`
+
+<img src="https://user-images.githubusercontent.com/19752298/220178116-a4ca5ae1-c1a5-4da8-a4e5-21256484cfb3.png"  height="300" />
+
+13. Test Users. Click `SAVE AND CONTINUE`
+
+14. Summary. Click `BACK TO DASHBOARD`
+
+15. Create OAuth client ID. 
+
+- **Application Type:** `Web application`.  
+- **Name:** The name of your OAuth 2.0 client. This name is only used to identify the client in the console and will not be shown to end users.
+- **Authorized JavaScript origin:** Click `ADD URI` and enter you server's URL. (Ex. `https://sage3.manoa.hawaii.edu`)
+- **Authorized Redirect URIs:** Click `ADD URI` and enter you server's URL with the route `/auth/google/redirect` attached. (Ex. `https://sage3.manoa.hawaii.edu/auth/google/redirect`)
 
 
 # CILogon
