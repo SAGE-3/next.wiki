@@ -178,9 +178,12 @@ cd ~/SAGE3-1.0
 
 // TODO
 
-# Config File
+# Configuration
 
-The Server Configuration file is located here: `/configurations/node/sage3-prod.hsjon`.
+The server configuration file is located here: `/configurations/node/sage3-prod.hsjon`.
+This is JSON file that support comments and slightly more relaxed syntax.
+
+Make sure to stop the server (./STOP) before editing the file, and restart the server afterwards.
 
 This file allows you to configure your server to your specific needs.
 
@@ -300,6 +303,14 @@ This file allows you to configure your server to your specific needs.
   "namespace": "XXX"
 }
 ```
+
+## Status and problem solving
+
+To check if the state of the system, you can use `docker` commands:
+ - `docker images`
+ - `docker ps`
+ - `docker logs`
+
 
 # Google Login
 
