@@ -1,3 +1,5 @@
+The SAGE3 server can be deployed on a Window, Mac or Linux with a fully qualified name and a SSL certificate to support HTTPS.
+
 # Requirements
 - Windows, MacOS, or Linux
 - Docker
