@@ -21,7 +21,7 @@
 
 ```
 # Open Powershell
-wsl --install -d Ubuntu22.04
+wsl --install -d Ubuntu-22.04
 ```
 
 3. Install NVM within the WSL subsystem
