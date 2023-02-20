@@ -439,7 +439,7 @@ To enable screen sharing on your SAGE3 server:
 - `Other`
 - `With code` 
 - `JavaScript` 
--`No, I want to use my own hosting service`
+- `No, I want to use my own hosting service`
 
 Then click `Get Started with Twilio`.
 
