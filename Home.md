@@ -16,4 +16,4 @@ For collaboration, brainstorming, and classes. In support of visual data-science
 SAGE3 is open-source and free to use, but we require a license for commercial use of the software, or derivative works based thereon.
 The Software is intellectual property owned by University of Illinois at Chicago’s Computer Science Department, the Board of Trustees of the University of Hawai’i and the Board of Trustees of Virginia Polytechnic Institute and State University.
 
-Full license text here.
+Full license text [here](https://github.com/SAGE-3/next/wiki/License).
