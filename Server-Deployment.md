@@ -307,7 +307,16 @@ This file allows you to configure your server to your specific needs.
 ## Status and problem solving
 
 To check if the state of the system, you can use `docker` commands:
- - `docker images`
+ - List the docker images present on the system:
+```
+> docker images
+REPOSITORY                     TAG       IMAGE ID       CREATED        SIZE
+sage3/next                     arm64     f4a12118d9de   19 hours ago   2.81GB
+jupyter/datascience-notebook   latest    0eec664fc1da   2 days ago     4.34GB
+redis/redis-stack-server       latest    6e2ccdafd235   5 days ago     256MB
+sage3/foresight                arm64     5e0d6c0a484c   10 days ago    1.32GB
+```
+
  - `docker ps`
  - `docker logs`
 
