@@ -1,14 +1,14 @@
-The SAGE3 server can be deployed on a Window, Mac or Linux with a fully qualified name and a SSL certificate to support HTTPS.
+The SAGE3 server can be deployed on a Window, Mac or Linux machine with a fully qualified name and a SSL certificate to support HTTPS.
 
 # Requirements
-- Windows, MacOS, or Linux
-- Docker
+- Windows, MacOS, or Linux operating system
+- Docker installation
 - Fully Qualified Domain Name (FQDN)
   - i.e. A hostname recognized on a public network or your institutions private network
     - Ex. myserver.mycompany.com
     - Ex. myserver.cs.university.edu
-- SSL Certificates for server
-- Optional
+- SSL Certificates for server (or wildcard certificate for a domain)
+- Optional services:
   - Google OAuth Credentials
   - CILogin OAuth Credentials
   - Twilio API Registration
