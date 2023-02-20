@@ -393,13 +393,13 @@ Instructions to do so are located here:
 
 To register, use this page: [CILogon Client Registration](https://cilogon.org/oauth2/register)
 
-**Client Name:** The Client Name is displayed to end-users on the Identity Provider selection page.
-**Contact Email:** This email address is used for operational notices regarding your client and for validating your affiliation. A mailing list address for your operations team is recommended.
-**Home URL:** URL of the Server (Ex. https://sage3.manoa.hawaii.edu)
-**Callback URLs: To ensure CILogon redirects back to the SAGE3 server after the user logins, postfix your server URL with: `/auth/cilogon/redirect`. (Ex. https://sage3.manoa.hawaii.edu/auth/cilogon.redirect)
-**Client Type:** Confidential
-**Scopes:** Ensure `openid` and `email` are selected.
-**Refresh Tokens:** No
+- **Client Name:** The Client Name is displayed to end-users on the Identity Provider selection page.
+- **Contact Email:** This email address is used for operational notices regarding your client and for validating your affiliation. A mailing list address for your operations team is recommended.
+- **Home URL:** URL of the Server (Ex. https://sage3.manoa.hawaii.edu)
+- **Callback URLs:** To ensure CILogon redirects back to the SAGE3 server after the user logins, postfix your server URL with: `/auth/cilogon/redirect`. (Ex. https://sage3.manoa.hawaii.edu/auth/cilogon.redirect)
+- **Client Type:** Confidential
+- **Scopes:** Ensure `openid` and `email` are selected.
+- **Refresh Tokens:** No
 
 After Registering Client you should be shown a `SECRET` key. Copy this down somewhere safe. OpenID OIDC should email you at the `contact email` from above within a day or two to confirm the registration and provide a `CLIENT_ID`.
 
