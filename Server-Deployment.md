@@ -317,8 +317,26 @@ redis/redis-stack-server       latest    6e2ccdafd235   5 days ago     256MB
 sage3/foresight                arm64     5e0d6c0a484c   10 days ago    1.32GB
 ```
 
- - `docker ps`
- - `docker logs`
+ - Check system status
+```
+> docker ps
+CONTAINER ID   IMAGE                             COMMAND                  CREATED        STATUS                  PORTS                      NAMES
+904b5100f02e   sage3/foresight:arm64             "python proxy.py"        18 hours ago   Up 18 hours                                        sage3-10-python-1
+4c28afb5774a   sage3/next:arm64                  "docker-entrypoint.s…"   18 hours ago   Up 4 hours (healthy)    0.0.0.0:443->443/tcp       sage3-10-node-server-1
+df5c2ded42d9   jupyter/datascience-notebook      "tini -g -- /conf/st…"   18 hours ago   Up 18 hours (healthy)   0.0.0.0:4443->8888/tcp     sage3-10-jupyter-1
+be99c7f9d29e   redis/redis-stack-server:latest   "redis-server /conf/…"   18 hours ago   Up 18 hours             127.0.0.1:6379->6379/tcp   sage3-10-redis-server-1
+```
+ - See logs of a container
+```
+> docker logs sage3-10-node-server-1
+Mode> production
+HTTPS> listening on port 443
+Google Login> Setup done
+JWT> Login setup done
+Guest Login> Setup done
+CILogon Login> Setup done
+...
+```
 
 
 # Google Login
