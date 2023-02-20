@@ -377,10 +377,45 @@ This file allows you to configure your server to your specific needs.
   // Namespace for signing uuid v5 keys. Change to a unique value.
   "namespace": "XXX"
 }
+```
 
 # Google Login
 
+To enable Google Login for users from the Login page you must setup a Google Cloud account. Google OAuth is free service that Google provides to allow users to sign into SAGE3 with their Google Accounts.
+
 # CILogon
+
+To enable CILogon Login for users from the Login page you must request a CILogon . Google OAuth is free service that Google provides to allow users to sign into SAGE3 with their Google Accounts.
+
+Instructions to do so are located here:
+
+[CILogon OpenID Connect (OAuth 2.0)](https://www.cilogon.org/oidc)
+
+To register, use this page: [CILogon Client Registration](https://cilogon.org/oauth2/register)
+
+**Client Name:** The Client Name is displayed to end-users on the Identity Provider selection page.
+**Contact Email:** This email address is used for operational notices regarding your client and for validating your affiliation. A mailing list address for your operations team is recommended.
+**Home URL:** URL of the Server (Ex. https://sage3.manoa.hawaii.edu)
+**Callback URLs: To ensure CILogon redirects back to the SAGE3 server after the user logins, postfix your server URL with: `/auth/cilogon/redirect`. (Ex. https://sage3.manoa.hawaii.edu/auth/cilogon.redirect)
+**Client Type:** Confidential
+**Scopes:** Ensure `openid` and `email` are selected.
+**Refresh Tokens:** No
+
+After Registering Client you should be shown a `SECRET` key. Copy this down somewhere safe. OpenID OIDC should email you at the `contact email` from above within a day or two to confirm the registration and provide a `CLIENT_ID`.
+
+With in the Server Configuration file `configurations/node/sage3-prod.hjson` under the `auth.cilogonCongif` paste the `SECRET` and the `CLIENT_ID` in their respective fields. Also ensure the array `auth.strategies` contain `cilogon` to enable the feature. 
+
+Test logging into your SAGE3 server using the `Login with CILogon` button on the homepage.
+
+![Screenshot 2023-02-20 at 7 56 27 AM](https://user-images.githubusercontent.com/19752298/220174055-dc242c68-7e7c-4fcc-9b1b-d33d8fefd0ab.png)
+
+Which should redirect to page that looks like: 
+
+![Screenshot 2023-02-20 at 7 57 08 AM](https://user-images.githubusercontent.com/19752298/220174174-f25e1d05-4880-4f71-a498-668f81accae8.png)
+
+
+
+
 
 # Twilio
 
