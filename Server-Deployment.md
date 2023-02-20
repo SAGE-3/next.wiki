@@ -321,11 +321,9 @@ To enable Google Login for users from the Login page you must setup a Google Clo
 <br />
 <br />
 
-5. Enter the information and click create. (The information here is just organization/hierarchy information.) It might take a few minutes for it to be created.
+5. Enter the information and click `Create`. (The information here is just organization/hierarchy information.) It might take a few minutes for it to be created.
 
-<img src="https://user-images.githubusercontent.com/19752298/220175865-9d8460a5-eefc-40c1-93b2-7425c2c92511.png"  height="300" />
-<br />
-<br />
+<img src="https://user-images.githubusercontent.com/19752298/220175865-9d8460a5-eefc-40c1-93b2-7425c2c92511.png"  height="320" />
 
 6. Go back to the homepage by clicking the Google Cloud icon in the upper left corner.
 
@@ -344,7 +342,7 @@ To enable Google Login for users from the Login page you must setup a Google Clo
 
 9. Click `Create Credentials` and select `OAuth client ID`
 
-<img src="https://user-images.githubusercontent.com/19752298/220177297-d41bb7a5-9d9d-41c3-8910-50a77e5cba3b.png"  height="300" />
+<img src="https://user-images.githubusercontent.com/19752298/220177297-d41bb7a5-9d9d-41c3-8910-50a77e5cba3b.png"  height="320" />
 <br />
 <br />
 
@@ -461,7 +459,7 @@ Then click `Get Started with Twilio`.
 - **Region:** Select the region that is closest to the majority of your SAGE3 users.
 - **Key type:** Standard
 
-<img src="https://user-images.githubusercontent.com/19752298/220181925-d4630a63-115b-4f0b-aa5a-da07da238b1c.png" alt="arch-detailed"  height="500" />
+<img src="https://user-images.githubusercontent.com/19752298/220181925-d4630a63-115b-4f0b-aa5a-da07da238b1c.png" alt="arch-detailed"  height="300" />
 <br />
 <br />
 
