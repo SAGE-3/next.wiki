@@ -181,9 +181,9 @@ cd ~/SAGE3-1.0
 # Configuration
 
 The server configuration file is located here: `/configurations/node/sage3-prod.hsjon`.
-This is JSON file that support comments and slightly more relaxed syntax.
 
-Make sure to stop the server (./STOP) before editing the file, and restart the server afterwards.
+This is JSON file that support comments and slightly more relaxed syntax.
+Make sure to stop the server (./STOP) before editing the file, and restart the server afterwards (./GO)
 
 This file allows you to configure your server to your specific needs.
 
@@ -337,7 +337,6 @@ Guest Login> Setup done
 CILogon Login> Setup done
 ...
 ```
-
 
 # Google Login
 
