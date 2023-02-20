@@ -258,6 +258,126 @@ docker images
 
 # Config File
 
+The Server Configuration file is located here: `/configurations/node/sage3-prod.hsjon`.
+
+This file allows you to configure your server to your specific needs.
+
+```
+{
+   // Is the server in production mode. 
+   // Leave as true if you are deploying your server.
+  "production": true,
+
+   // Name of the server to show in the UI
+  "serverName": "My Local Server",
+
+  // HTTP Settings
+  "port": 443,
+  "tlsVersion": "TLSv1.2",
+
+  // SSL Certificate names
+  "ssl": {
+    // Located in the `/configurations/node/keys' folder
+    "certificateFile": "localhost-server.crt",
+    "certificateKeyFile": "localhost-server.key"
+  },
+
+  // These can be left alone, they are used to find the assets
+  "root": ".",
+  "public": "dist/apps/homebase/assets",
+  "assets": "dist/apps/webapp/assets/",
+
+  // Redis Database Config
+  "redis": {
+    // The Redis Database URL.
+    // If using the default deployment, leave as such.
+    "url": "redis://redis-server:6379"
+  },
+
+ // External Services
+ "services": {
+    // To enable screen sharing you must register for a Twilio account.
+    // Video Rooms is the Twilio feature we use for ScreenSharing.
+    // After setting this, ensure 'Screenshare' is in the 'features.apps` array.
+    twilio: {
+      // Your Account SID from www.twilio.com/console
+      accountSid: "", 
+      // API Key. 
+      apiKey: "", 
+      // API Secret
+      apiSecret: "" 
+    }
+  }, 
+
+  // How to enable/disable some features for safety
+  "features": {
+    // Enable Plugins. Allows uploading of Webapps.
+    plugins: true, 
+    // Which Apps to enable.  Available Apps: 
+    // ChartMaker, Leaflet, JupyterLab, Notepad, SageCell, KernelDashboard, Stickie, Screenshare, Webview
+    apps: ["ChartMaker", "Leaflet", "Notepad", "SageCell", "KernelDashboard", "Stickie", "Screenshare", "Webview"],
+  },
+
+  // Auth Configuration
+  "auth": {
+    // Secret HASH for the sessions. Change this to something unique.
+    "sessionSecret": "SUPERSECRET!!$$",
+    // Max age for a session per user. In milliseconds. 7 days
+    "sessionMaxAge": 604800000,
+    // Which login strategies to enable for the server. 
+    // If you enbable them ensure you add the relevant config information below.
+    "strategies": [
+      "google",
+      "cilogon",
+      "guest",
+      "jwt"
+    ],
+    // A List of emails to enable those users to be admins.
+    // This will enable a ADMIN page for these users.
+    "admins": [],
+    // Guest configuration
+    "guestConfig": {
+      // Endpoint for the guest login. No need to change this
+      "routeEndpoint": "/auth/guest"
+    },
+    // Google configuration
+    "googleConfig": {
+      // Client ID from the Google Developer Console
+      "clientID": "",
+      // Client Secret from the Google Developer Console
+      "clientSecret": "",
+      // Endpoint for the google login
+      "routeEndpoint": "/auth/google",
+      // Callback URL for the google login
+      "callbackURL": "/auth/google/redirect"
+    },
+    // JWT configuration
+    "jwtConfig": {
+      // The issuer of the JWT
+      "issuer": "sage3app@gmail.com",
+      // The audience of the JWT
+      "audience": "sage3.app",
+      // Public key location. Leave this alone
+      "publicKey": "./keys/jwt_public.pem",
+      // JWT Route endpoint
+      "routeEndpoint": "/auth/jwt"
+    },
+    // CILogon configuration
+    "cilogonConfig": {
+      // Client ID from CILogon
+      "clientID": "",
+      // Client Secret from CILogon
+      "clientSecret": "",
+      // Endpoint for the cilogon login
+      "routeEndpoint": "/auth/cilogon",
+      // Callback URL for the cilogon login
+      "callbackURL": "/auth/cilogon/redirect"
+    }
+  },
+  // Namespace for signing uuid v5 keys. Change to a unique value.
+  "namespace": "XXX"
+}
+
 # Google Login
 
 # CILogon
