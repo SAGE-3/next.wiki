@@ -9,9 +9,9 @@ The SAGE3 server can be deployed on a Window, Mac or Linux machine with a fully 
     - Ex. myserver.cs.university.edu
 - SSL Certificates for server (or wildcard certificate for a domain)
 - Optional services:
-  - Google OAuth Credentials
-  - CILogin OAuth Credentials
-  - Twilio API Registration
+  - Google OAuth credentials, for authentication
+  - CILogin OAuth credentials, for authentication
+  - Twilio API registration, for screen sharing
 
 # Installation
 
