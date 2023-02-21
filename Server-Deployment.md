@@ -239,8 +239,8 @@ This file allows you to configure your server to your specific needs.
     // Enable Plugins. Allows uploading of Webapps.
     plugins: true, 
     // Which Apps to enable.  Available Apps: 
-    // ChartMaker, Leaflet, JupyterLab, Notepad, SageCell, KernelDashboard, Stickie, Screenshare, Webview
-    apps: ["ChartMaker", "Leaflet", "Notepad", "SageCell", "KernelDashboard", "Stickie", "Screenshare", "Webview"],
+    // ChartMaker, LeafLet, JupyterLab, Notepad, SageCell, KernelDashboard, Stickie, Screenshare, Webview
+    apps: ["ChartMaker", "LeafLet", "Notepad", "SageCell", "KernelDashboard", "Stickie", "Screenshare", "Webview"],
   },
 
   // Auth Configuration
