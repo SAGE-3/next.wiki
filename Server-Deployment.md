@@ -53,7 +53,7 @@ wsl
 nvm install v18
 ```  
 
-4. Download the [SAGE3 Linux AMD64 Server Package](https://drive.google.com/file/d/1S6q3y8L0OHQxhF2yLXfmL3rSvH6pZjg9/view?usp=share_link) and extract it within the WSL subsystem
+4. Download the [SAGE3 Linux AMD64 Server Package](https://drive.google.com/uc?export=download&id=1S6q3y8L0OHQxhF2yLXfmL3rSvH6pZjg9) and extract it within the WSL subsystem
 
 ```
 # Open Powershell and switch to WSL
