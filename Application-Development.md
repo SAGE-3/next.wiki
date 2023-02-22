@@ -13,73 +13,11 @@ Currently the best way to develop a new app for SAGE3 is to use the [@sage3/sage
 
 ## Plugin Application
 
-### Without Plugin
+### Webapp
 
-You do not have to use the @sage3/sageplugin library, but without it you will not be able to sync state across clients.
+You do not have to use the @sage3/sageplugin library, but without it you will not be able to sync state across clients. Using the @sage3/sageplugin library enables developers to leverage SAGE3 to sync state for their Plugin App across clients.
 
-To get started you can make you application using which ever framework you desire but we recommend [ViteJs](https://vitejs.dev) 
-
-Ensure you have NodeJs installed and create a new project with Vite.
-
-1. Create a new project for you application. I'm using Vanilla (No framework) and Typescript, but you don't have to.
-```
-npm create vite@latest my-first-sage-app
-> Vanilla 
-> Typescript
-```
-2. Initial Setup
-```
-cd my-first-sage-app
-npm install
-```
-3. Configure vite by creating a file in the root folder of the project named `vite.config.js` and copy the text below into it.
-```
-import { defineConfig } from "vite";
-
-import * as packageconfig from "./package.json";
-
-export default defineConfig({
-  base: "./",
-  build: {
-    outDir: `./dist/${packageconfig.name}`,
-  },
-});
-```
-4. Create you app within the src folder. Vite comes with some boiler plate code to get you started.
-5. Build you app for deployment
-```
-npm run build
-```
-6. If successful, there should be a folder named `my-first-sage-app` in the `dist` folder.
-7. Zip this folder using your Operating Systems tools.
-8. Open SAGE3 and go to the server of your choice.
-9. Open the Plugin Menu from the lower left corner Main menu.
-
-<img src="https://user-images.githubusercontent.com/19752298/220774198-4f0001cb-1fc2-4284-9818-d7dc1ec34285.png" height="300px"/>
-
-10. Under `Upload` select the `zip` file created above. Enter you Plugin's name, and your Plugin's Description. Click `Upload`.
-
-<img src="https://user-images.githubusercontent.com/19752298/220774658-985f493b-d82a-41f2-9cf9-b2f479e596b5.png" height="400px"/>
-
-11. After your plugin uploads it should appear in the `Your Plugins` list.
-
-<img src="https://user-images.githubusercontent.com/19752298/220774833-47f050fb-0aaf-4088-8621-9e6b69625eb3.png" height="400px"/>
-
-12. Navigate to a board of your choosing.
-
-13. Within the Plugin Panel you should now see your newly uploaded Plugin.
-
-<img src="https://user-images.githubusercontent.com/19752298/220775097-ebdde9bc-846b-4dd1-bd1c-a096ba158e39.png" height="400px"/>
-
-14. Click your Plugin's button from the Plugin Panel to open it up on the board.
-
-<img src="https://user-images.githubusercontent.com/19752298/220775466-283b7e4d-4592-4c17-9ba4-25b3493b14c8.png" height="400px"/>
-
-### With Plugin
-
-Using the @sage3/sageplugin library enables developers to leverage SAGE3 to sync state for their Plugin Ap across clients.
-
-To get started you can make you application using which ever framework you desire but we recommend [ViteJs](https://vitejs.dev) 
+To get started you can make your application using which ever framework you desire but we recommend [ViteJs](https://vitejs.dev) 
 
 Ensure you have NodeJs installed and create a new project with Vite.
 
@@ -108,11 +46,11 @@ export default defineConfig({
 });
 ```
 4. Create you app within the src folder. Vite comes with some boiler plate code to get you started.
-5. Install the [@sage3/sageplugin](https://www.npmjs.com/package/@sage3/sageplugin) library.
+5. (OPTIONAL) Install the [@sage3/sageplugin](https://www.npmjs.com/package/@sage3/sageplugin) library.
 ```
 npm install @sage3/sageplugin
 ```
-6. Utilize the @sage3/sageplugin library. Here is a basic example:
+6. (OPTIONAL) Utilize the @sage3/sageplugin library. Here is a basic example:
 ```
 // Import the Package
 import { SAGE3Plugin } from "@sage3/sageplugin";
@@ -143,42 +81,58 @@ s3api.update({ state: { count: counter + 1 } });
 const currentCount = s3api.state.data.state.count;
 s3api.update({ state: { count: currentCount + 1 } });
 ```
-
 7. Build you app for deployment
 ```
 npm run build
 ```
 8. If successful, there should be a folder named `my-first-sage-app` in the `dist` folder.
 9. Zip this folder using your Operating Systems tools.
-10. Open SAGE3 and go to the server of your choice.
-11. Open the Plugin Menu from the lower left corner Main menu.
-
-<img src="https://user-images.githubusercontent.com/19752298/220774198-4f0001cb-1fc2-4284-9818-d7dc1ec34285.png" height="300px"/>
-
-12. Under `Upload` select the `zip` file created above. Enter you Plugin's name, and your Plugin's Description. Click `Upload`.
-
-<img src="https://user-images.githubusercontent.com/19752298/220774658-985f493b-d82a-41f2-9cf9-b2f479e596b5.png" height="400px"/>
-
-13. After your plugin uploads it should appear in the `Your Plugins` list.
-
-<img src="https://user-images.githubusercontent.com/19752298/220774833-47f050fb-0aaf-4088-8621-9e6b69625eb3.png" height="400px"/>
-
-14. Navigate to a board of your choosing.
-
-15. Within the Plugin Panel you should now see your newly uploaded Plugin.
-
-<img src="https://user-images.githubusercontent.com/19752298/220775097-ebdde9bc-846b-4dd1-bd1c-a096ba158e39.png" height="400px"/>
-
-16. Click your Plugin's button from the Plugin Panel to open it up on the board.
-
-<img src="https://user-images.githubusercontent.com/19752298/220775466-283b7e4d-4592-4c17-9ba4-25b3493b14c8.png" height="400px"/>
+10. Skip to the `Upload` Section.
 
 
-### Vite
 
 ### Unity
 
-### Others
+You can also upload a Unity WebGL application through the SAGE3 Plugin Interface. We currently don't have a way to sync state across clients but it is a way to share your Unity Applications through SAGE3.
+
+1. Set you Build Target to WebGL.
+
+<img src="https://user-images.githubusercontent.com/19752298/220777612-f99b5666-722d-46d5-a5b5-bc6981124b43.png" height="400px"/>
+
+2. Disable the Compression Format. Under Player Settings > Publish Settings > Compression Format > `Disabled`
+
+<img src="https://user-images.githubusercontent.com/19752298/220778228-ca569df6-dc5c-481b-b648-9de8d7587819.png" height="400px"/>
+
+3. Build your Unity Project.
+
+4. Zip you Unity Project's Build folder from step 3.
+
+5. Skip to the Upload Section.
+ 
+### Upload to a SAGE3 Server
+
+1. Open SAGE3 and go to the server of your choice.
+2. Open the Plugin Menu from the lower left corner Main menu.
+
+<img src="https://user-images.githubusercontent.com/19752298/220774198-4f0001cb-1fc2-4284-9818-d7dc1ec34285.png" height="300px"/>
+
+3. Under `Upload` select the `zip` file created above. Enter you Plugin's name, and your Plugin's Description. Click `Upload`.
+
+<img src="https://user-images.githubusercontent.com/19752298/220774658-985f493b-d82a-41f2-9cf9-b2f479e596b5.png" height="400px"/>
+
+4. After your plugin uploads it should appear in the `Your Plugins` list.
+
+<img src="https://user-images.githubusercontent.com/19752298/220774833-47f050fb-0aaf-4088-8621-9e6b69625eb3.png" height="400px"/>
+
+5. Navigate to a board of your choosing.
+
+6. Within the Plugin Panel you should now see your newly uploaded Plugin.
+
+<img src="https://user-images.githubusercontent.com/19752298/220775097-ebdde9bc-846b-4dd1-bd1c-a096ba158e39.png" height="400px"/>
+
+7. Click your Plugin's button from the Plugin Panel to open it on the board.
+
+<img src="https://user-images.githubusercontent.com/19752298/220775466-283b7e4d-4592-4c17-9ba4-25b3493b14c8.png" height="400px"/>
 
 ## Integrated Application
 
