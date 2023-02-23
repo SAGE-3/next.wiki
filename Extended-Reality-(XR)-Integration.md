@@ -1,15 +1,121 @@
-Extending SAGE3 functionality in Extended Reality (XR)
+SAGE3 supports Extended Reality (XR) environments through native (stock) applications available 'out-of-the-box' as well as through a C# API for more advanced application development.
 
-# SAGE3 in Stock VR
+# SAGE3 using Built-In Applications
 ## Viewing SAGE3 in Meta Quest Browser
-[Arthur]
+SAGE3 can be viewed and interacted with in virtual reality (VR) using the Meta Quest 2's built in web browser 'Meta Quest Browser.' This provides the same functionality that can be found using a standard web browser.
+
+The Quest controllers can be used to navigate and interact with SAGE2 rooms and boards. Also supports Tracked Keyboard in the Quest 2 and Quest Pro to more easily enter text.
+
+The multi-browser support in the Meta Quest Browsers allows more immersion by surrounding the user in up to three different SAGE3 boards at a time.
+
 ## Streaming VR to SAGE3
 [Ashwini]
 
 A standalone application to view SAGE3 assets and applications in VR. Currently works on Oculus Quest2 and displays all the open applications and assets on the SAGE3 client it is configured for (Currently configured for dev.) 
 
 # Unity Applications with SAGE3 API Integration
-wsSAGE3, API tests, glTF model viewer, etc.
+A series of [example applications](https://github.com/SAGE-3/sageCSharpUnityAPI) are available using the wsSAGE C# API to connect to a SAGE3 server and both retrieve information about specific SAGE3 rooms, boards, assets, and running applications as well as sending information back to a SAGE3 server to interact with a board or specific applications.
+
+The current list of example project:
+## API Tester
+A basic application to test general functionality of the C# API. Connects to a SAGE3 server and displays the current list of Rooms, Board, Assets, and Active Applications.
+
+## glTF Model Viewer
+An ongoing use case scenario to test bi-directional communication between the glTF 3D Model Viewer Application in SAGE3 and a Unity application (either as a standalone or VR application).
+
+The example Unity project connects to a SAGE3 server, retrieves the list of available assets and active applications, and filters applications by type to display only glTF Viewers.
+
+The glTF model is then downloaded from the SAGE3 server, parsed and loaded in real-time in Unity, then displayed as a 3D model. The camera view from SAGE3 is synced with the camera in Unity by using the 'subscribe' board feature of the wsSAGE API.
 
 # wsSAGE C# API
-C# API for communicating between Unity and SAGE3 servers.
+C# API for communicating between Unity and SAGE3 servers. This API is a framework to simplify communication to a SAGE3 server by providing an object-based C# wrapper around the JSON websocket requests and responses. This API and example projects are available at [sageCSharpUnityAPI](https://github.com/SAGE-3/sageCSharpUnityAPI).
+
+The example scene (Assets/Scenes/APITester.scene) and ([Assets/wsSAGE/SAGEAPIExampleTester.cs](https://github.com/SAGE-3/sageCSharpUnityAPI/blob/master/Assets/wsSAGE/SAGEAPIExampleTester.cs)) is a good place to get started. We will be deconstructing the API calls in SAGEAPIExampleTester.cs in following sections.
+
+Websocket communication is implemented using NativeWebSocket (https://github.com/endel/NativeWebSocket) since it supports Headers which are required to authenticate with a SAGE3 server.
+
+In the following examples, the more SAGE3 API calls will be shown in addition to the internal websocket information to help better illustrate how the API works.
+
+## Connecting to a SAGE3 Server
+Initial connection to a SAGE3 server is done using the wsSAGE3.cs script found in the [sageCSharpUnityAPI](https://github.com/SAGE-3/sageCSharpUnityAPI). The example APITester.scene will automatically connect to a localhost SAGE3 server using the following command:
+
+`
+sageAPI.ConnectToSAGE3("localhost:4200", false);
+`
+
+Where 'localhost:4200' is the IP address and port of the SAGE3 server. The second parameter is a bool which specifies if the target server using a secure (wss) or non-secure (ws) websocket connection. The main live SAGE3 servers are using a secure wss connection while localhost development servers typically use non-secure ws websockets.
+
+In addition to specifying the address and secure flag, you will also need to have a valid API token which is read from 'Assets/Keys/token.json'
+
+This API call resolves to a websocket connection request with looks like:
+
+```
+// Authorization Header read as a JSON string
+Dictionary<string, string> headers = new Dictionary<string, string>();
+headers.Add("Authorization", "Bearer " + token);
+
+client = new WebSocket("ws://localhost:4200/api", headers);
+```
+
+With the 'token' read from token.json which looks like:
+
+`
+{
+    "token": "sampletokentext_abcdefg123456789"
+}
+`
+
+Once you have a successful connection to a SAGE3 server, you can begin getting information from the server using GET requests.
+
+## GET Rooms
+One of the first GET requests you'll probably want to do after connecting to a SAGE3 server is get the Room information since this can be useful to reference the Room ID in later requests.
+
+In the SAGE3 C# API, all GET requests require a callback function that will be called when the response to the GET request is received.
+
+```
+// Callbacks from SAGEAPI
+Action<object> getRoomsCallback;
+
+void Start()
+{
+    sageAPI = GetComponent<wsSAGE3>();
+
+    // Assign callbacks to a function
+    getRoomsCallback += GetRoomsCallback;
+
+    // Send the GET request
+    sageAPI.GetRooms(getRoomsCallback);
+}
+
+void GetRoomsCallback(object callbackData)
+{
+    RoomQuery roomQuery = (RoomQuery)callbackData;
+
+    // Iterate through room list
+    foreach(Room room in roomQuery.data)
+    {
+        // Print out the name of the room
+        Debug.Log(room.data.name);
+    }
+}
+```
+
+When wsSAGE.GetRooms() is called, it sends a websocket GET request to the SAGE3 server:
+
+```
+// GET Request as a JSON object
+{
+    "route": "/api/rooms/",
+    "method": "GET",
+    "id": "messageId"
+}
+```
+
+Where messageId is an auto generated GUID string which identifies this GET request. This ID is used to match the GET response with the callback function.
+
+Once the GET Boards response is received, wsSAGE will parse the JSON file into a C# object 'RoomQuery' which is an object representation of the original JSON response. The full list of C# Serializable class objects derived from the JSON responses can be found in ([Assets/wsSAGE/SAGEJsonHelper.cs](https://github.com/SAGE-3/sageCSharpUnityAPI/blob/master/Assets/wsSAGE/SAGEJsonHelper.cs)).
+
+Example JSON Response to GET Boards:
+```
+
+```
