@@ -1,6 +1,7 @@
 The SAGE3 server can be deployed on a Window, Mac or Linux machine with a fully qualified name and a SSL certificate to support HTTPS.
 
 # Requirements
+
 - Windows, MacOS, or Linux operating system
 - Docker installation
 - Fully Qualified Domain Name (FQDN)
@@ -29,6 +30,7 @@ wsl --install -d Ubuntu-22.04
 ```
 
 3. Install NVM within the WSL subsystem
+
 ```
 # Open Powershell and switch to WSL
 wsl
@@ -51,7 +53,7 @@ wsl
 
 # Install Node v18.xx
 nvm install v18
-```  
+```
 
 4. Download the [SAGE3 Linux AMD64 Server Package](https://drive.google.com/uc?export=download&id=1S6q3y8L0OHQxhF2yLXfmL3rSvH6pZjg9) and extract it within the WSL subsystem
 
@@ -80,6 +82,7 @@ cp CERTIFICATE_FILE ~/SAGE3-1.0/configurations/node/keys
 ```
 
 6. Copy the SSL Files to the JupyterLab Folder
+
 ```
 # Open Powershell and switch to WSL
 wsl
@@ -88,11 +91,12 @@ wsl
 cd ~/SAGE3-1.0
 
 # Copy SSL Files
-cp ./configurations/node/keys/PRIVATE_KEY_FILE ./configurations/jupyter/conf/keys/private-key.key 
-cp ./configurations/node/keys/CERTIFICATE_FILE ./configurations/jupyter/conf/keys/certificate.crt 
+cp ./configurations/node/keys/PRIVATE_KEY_FILE ./configurations/jupyter/conf/keys/private-key.key
+cp ./configurations/node/keys/CERTIFICATE_FILE ./configurations/jupyter/conf/keys/certificate.crt
 ```
 
 7. Generate JWT Keys and Token
+
 ```
 # Open Powershell and switch to WSL
 wsl
@@ -106,6 +110,7 @@ cd ~/SAGE3-1.0/configurations/node/keys
 ```
 
 8. Edit the `.env` File
+
 ```
 # Open Powershell and switch to WSL
 wsl
@@ -122,6 +127,7 @@ TOKEN= # token value copied without “” from: configurations/node/keys/token.
 ```
 
 9. Edit the Configuration file `sage3-prod.hjson`
+
 ```
 # Open Powershell and switch to WSL
 wsl
@@ -129,7 +135,7 @@ wsl
 # Change directory to the SAGE3 Server Node Folder
 cd ~/SAGE3-1.0/configurations
 
-# Edit the sage3-prod.hsjon file with your preferred editor
+# Edit the sage3-prod.hjson file with your preferred editor
 # The file is documented with instructions.
 vim sage3-prod.hjson
 ```
@@ -137,6 +143,7 @@ vim sage3-prod.hjson
 10. Start Docker Desktop within Windows
 
 11. Pull the Docker Images
+
 ```
 # Open Powershell and switch to WSL
 wsl
@@ -155,6 +162,7 @@ Pulling jupyter      ... done
 ```
 
 12. Start the Server
+
 ```
 # Open Powershell and switch to WSL
 wsl
@@ -165,14 +173,136 @@ cd ~/SAGE3-1.0
 # Start Server
 ./GO
 
-# To Stop the Server 
+# To Stop the Server
 ./STOP
 ```
 
-
 ## MacOS
 
-// TODO
+1. Install [Docker Desktop for macOS](https://www.docker.com/products/docker-desktop/)
+
+- Make sure to select the architecture (M1 or Intel) that matches your machine
+
+2. Install NodeJS 18.xx
+
+- Navigate to [NodeJS Downloads](https://nodejs.org/en/download/) and download the latest v18.x of NodeJS for your machine
+
+3. Download a SAGE3 server package:
+
+- [SAGE3 Linux AMD64 Server Package for Intel CPUs](https://drive.google.com/uc?export=download&id=1S6q3y8L0OHQxhF2yLXfmL3rSvH6pZjg9) and extract it
+- [SAGE3 Linux ARM64 Server Package for Arm CPUs](https://drive.google.com/uc?export=download&id=1jyaEpn3m7L7uI1oj67wLZUff_9bKd-fx) and extract it
+
+```
+# Open a Terminal
+
+# Move the downloaded file to your user's home folder
+mv SAGE3-1.0-linux-arm64.tgz ~
+cd ~
+
+# Extract file
+tar xvfz SAGE3-1.0-linux-arm64.tgz
+cd SAGE3-1.0
+```
+
+4. Copy your SSL Certificates to the configurations folder. There should be two files, your PRIVATE key and the CERTIFICATE file
+
+```
+# Open a Terminal
+
+# Copy SSL Certs to the SAGE3 Keys folder. Remember these names for a later step.
+cp PRIVATE_KEY_FILE ~/SAGE3-1.0/configurations/node/keys
+cp CERTIFICATE_FILE ~/SAGE3-1.0/configurations/node/keys
+```
+
+5. Copy the SSL Files to the JupyterLab Folder
+
+```
+# Open a Terminal
+
+# Change to the SAGE3 Server Directory
+cd ~/SAGE3-1.0
+
+# Copy SSL Files
+cp ./configurations/node/keys/PRIVATE_KEY_FILE ./configurations/jupyter/conf/keys/private-key.key
+cp ./configurations/node/keys/CERTIFICATE_FILE ./configurations/jupyter/conf/keys/certificate.crt
+```
+
+6. Generate JWT Keys and Token
+
+```
+# Open a Terminal
+
+# Switch to the SAGE3 Node Keys Directory
+cd ~/SAGE3-1.0/configurations/node/keys
+
+# Generate JWT Keys and Token
+./genJWT_keys.sh
+./genJWT_token.sh
+```
+
+7. Edit the `.env` File
+
+```
+# Open a Terminal
+
+# Change directory to the SAGE3 Server Folder
+cd ~/SAGE3-1.0
+
+# Edit .env file with your preferred editor
+vim .env
+HOST=YOUR_SERVERS_HOST_NAME
+FUNCX_SDK_CLIENT_ID= # This can be ignored for now
+FUNCX_SDK_CLIENT_SECRET= # This can be ignored for now
+TOKEN= # token value copied without “” from: configurations/node/keys/token.json
+```
+
+8. Edit the Configuration file `sage3-prod.hjson`
+
+```
+# Open a Terminal
+
+# Change directory to the SAGE3 Server Node Folder
+cd ~/SAGE3-1.0/configurations
+
+# Edit the sage3-prod.hjson file with your preferred editor
+# The file is documented with instructions.
+vim sage3-prod.hjson
+```
+
+9. Start Docker Desktop for macOS
+
+10. Pull the Docker Images
+
+```
+# Open a Terminal
+
+# Change to the SAGE3 Server Directory
+cd ~/SAGE3-1.0
+
+# Pull images
+docker compose pull
+
+# Might take a while but results should be:
+Pulling redis-server ... done
+Pulling node-server  ... done
+Pulling python       ... done
+Pulling jupyter      ... done
+```
+
+11. Start the Server
+
+```
+# Open a Terminal
+
+# Change to the SAGE3 Server Directory
+cd ~/SAGE3-1.0
+
+# Start Server
+./GO
+
+# To Stop the Server
+./STOP
+```
 
 ## Ubuntu
 
@@ -180,7 +310,7 @@ cd ~/SAGE3-1.0
 
 # Configuration
 
-The server configuration file is located here: `/configurations/node/sage3-prod.hsjon`.
+The server configuration file is located here: `/configurations/node/sage3-prod.hjson`.
 
 This is JSON file that support comments and slightly more relaxed syntax.
 Make sure to stop the server (./STOP) before editing the file, and restart the server afterwards (./GO)
@@ -189,7 +319,7 @@ This file allows you to configure your server to your specific needs.
 
 ```
 {
-   // Is the server in production mode. 
+   // Is the server in production mode.
    // Leave as true if you are deploying your server.
   "production": true,
 
@@ -226,19 +356,19 @@ This file allows you to configure your server to your specific needs.
     // After setting this, ensure 'Screenshare' is in the 'features.apps` array.
     twilio: {
       // Your Account SID from www.twilio.com/console
-      accountSid: "", 
-      // API Key. 
-      apiKey: "", 
+      accountSid: "",
+      // API Key.
+      apiKey: "",
       // API Secret
-      apiSecret: "" 
+      apiSecret: ""
     }
-  }, 
+  },
 
   // How to enable/disable some features for safety
   "features": {
     // Enable Plugins. Allows uploading of Webapps.
-    plugins: true, 
-    // Which Apps to enable.  Available Apps: 
+    plugins: true,
+    // Which Apps to enable.  Available Apps:
     // ChartMaker, LeafLet, JupyterLab, Notepad, SageCell, KernelDashboard, Stickie, Screenshare, Webview
     apps: ["ChartMaker", "LeafLet", "Notepad", "SageCell", "KernelDashboard", "Stickie", "Screenshare", "Webview"],
   },
@@ -249,7 +379,7 @@ This file allows you to configure your server to your specific needs.
     "sessionSecret": "SUPERSECRET!!$$",
     // Max age for a session per user. In milliseconds. 7 days
     "sessionMaxAge": 604800000,
-    // Which login strategies to enable for the server. 
+    // Which login strategies to enable for the server.
     // If you enbable them ensure you add the relevant config information below.
     "strategies": [
       "google",
@@ -307,7 +437,9 @@ This file allows you to configure your server to your specific needs.
 ## Status and problem solving
 
 To check if the state of the system, you can use `docker` commands:
- - List the docker images present on the system:
+
+- List the docker images present on the system:
+
 ```
 > docker images
 REPOSITORY                     TAG       IMAGE ID       CREATED        SIZE
@@ -317,7 +449,8 @@ redis/redis-stack-server       latest    6e2ccdafd235   5 days ago     256MB
 sage3/foresight                arm64     5e0d6c0a484c   10 days ago    1.32GB
 ```
 
- - Check system status
+- Check system status
+
 ```
 > docker ps
 CONTAINER ID   IMAGE                             COMMAND                  CREATED        STATUS                  PORTS                      NAMES
@@ -326,7 +459,9 @@ CONTAINER ID   IMAGE                             COMMAND                  CREATE
 df5c2ded42d9   jupyter/datascience-notebook      "tini -g -- /conf/st…"   18 hours ago   Up 18 hours (healthy)   0.0.0.0:4443->8888/tcp     sage3-10-jupyter-1
 be99c7f9d29e   redis/redis-stack-server:latest   "redis-server /conf/…"   18 hours ago   Up 18 hours             127.0.0.1:6379->6379/tcp   sage3-10-redis-server-1
 ```
- - See logs of a container
+
+- See logs of a container
+
 ```
 > docker logs sage3-10-node-server-1
 Mode> production
@@ -342,7 +477,6 @@ CILogon Login> Setup done
 
 To enable Google Login for users from the Login page you must setup a Google Cloud account. Google OAuth is a free service that allows users to sign into SAGE3 with their Google Accounts.
 
-
 1. Login to your Google account from the [Google Cloud Platform](https://cloud.google.com/) website.
 
 2. Click `Console` in the upper right corner.
@@ -351,7 +485,7 @@ To enable Google Login for users from the Login page you must setup a Google Clo
 <br />
 <br />
 
-3. Create a `New Project` from the `Manage Resources` page. Can be found using the search box at the top of the page. 
+3. Create a `New Project` from the `Manage Resources` page. Can be found using the search box at the top of the page.
 
 <img src="https://user-images.githubusercontent.com/19752298/220175501-4015e780-f944-446f-bc14-d20bdeea2016.png"  height="100" />
 <br />
@@ -375,7 +509,6 @@ To enable Google Login for users from the Login page you must setup a Google Clo
 <br />
 <br />
 
-
 8. Open the `Credentials` page from the main dropdown menu.
 
 <img src="https://user-images.githubusercontent.com/19752298/220176765-5e054ba4-9eb2-485e-a4ad-6cb38f517ab2.png"  height="300" />
@@ -392,7 +525,7 @@ To enable Google Login for users from the Login page you must setup a Google Clo
 
 11. OAuth Consent Screen. Select External and click create. Enter the information below. All the other fields can be left blank.
 
-- **App name:**  The Name of the SAGE3 Server.
+- **App name:** The Name of the SAGE3 Server.
 - **User support email:** The email of the person managing your SAGE3 server.
 - **Authorized Domain:** The `domain` of your SAGE3 Server. (Ex. For `https://sage3.manoa.hawaii.edu` it is `hawaii.edu`)
 - **Developer contact information:** The email of the person managing your SAGE3 server.
@@ -407,20 +540,20 @@ To enable Google Login for users from the Login page you must setup a Google Clo
 
 14. Summary. Click `BACK TO DASHBOARD`
 
-15. Create OAuth client ID. 
+15. Create OAuth client ID.
 
-- **Application Type:** `Web application`.  
+- **Application Type:** `Web application`.
 - **Name:** The name of your OAuth 2.0 client. This name is only used to identify the client in the console and will not be shown to end users.
 - **Authorized JavaScript origin:** Click `ADD URI` and enter you server's URL. (Ex. `https://sage3.manoa.hawaii.edu`)
 - **Authorized Redirect URIs:** Click `ADD URI` and enter you server's URL with the route `/auth/google/redirect` attached. (Ex. `https://sage3.manoa.hawaii.edu/auth/google/redirect`)
 
-16. Click `CREATE` and you should be shown the following screen with your `CLIENT_ID` and `CLIENT_SECRET`. 
+16. Click `CREATE` and you should be shown the following screen with your `CLIENT_ID` and `CLIENT_SECRET`.
 
 <img src="https://user-images.githubusercontent.com/19752298/220179572-9c39ae47-40d9-468f-8365-e118ec722048.png"  height="300" />
 <br />
 <br />
 
-17. Copy the `CLIENT_ID` and `CLIENT_SECRET` into the SAGE3 Server Configuration file located here: `/configurations/node/sage3-prod.hjson`. They should be copied in the `auth.googleConfig` fields under `clientID` and `clientSecret`. 
+17. Copy the `CLIENT_ID` and `CLIENT_SECRET` into the SAGE3 Server Configuration file located here: `/configurations/node/sage3-prod.hjson`. They should be copied in the `auth.googleConfig` fields under `clientID` and `clientSecret`.
 
 18. Ensure within the SAGE3 Server Configuration you have `google` listed in the `auth.strategies` array.
 
@@ -450,7 +583,7 @@ To register, use this link: [CILogon Client Registration](https://cilogon.org/oa
 
 After Registering the Client you should be shown a `SECRET` key. Copy this down somewhere safe. OpenID OIDC should email you at the `contact email` from above within a day or two to confirm the registration and provide a `CLIENT_ID`.
 
-With in the Server Configuration file `configurations/node/sage3-prod.hjson` under the `auth.cilogonConfig` paste the `SECRET` and the `CLIENT_ID` in their respective fields. Also ensure the array `auth.strategies` contains `cilogon` to enable the feature. 
+With in the Server Configuration file `configurations/node/sage3-prod.hjson` under the `auth.cilogonConfig` paste the `SECRET` and the `CLIENT_ID` in their respective fields. Also ensure the array `auth.strategies` contains `cilogon` to enable the feature.
 
 Test logging into your SAGE3 server using the `Login with CILogon` button on the homepage.
 
@@ -458,7 +591,7 @@ Test logging into your SAGE3 server using the `Login with CILogon` button on the
 <br />
 <br />
 
-Which should redirect to a page that looks like: 
+Which should redirect to a page that looks like:
 
 <img src="https://user-images.githubusercontent.com/19752298/220174174-f25e1d05-4880-4f71-a498-668f81accae8.png" alt="arch-detailed"  height="400" />
 <br />
@@ -466,20 +599,20 @@ Which should redirect to a page that looks like:
 
 # Twilio
 
-[Twilio](https://www.twilio.com) provides programmable communication tools for handling the Screenshare portion of SAGE3. It's an affordable option and allows multiple screenshares within board. SAGE3 uses Twilio's `Video Groups` and more information about it can be found [here](https://www.twilio.com/en-us/video/pricing). 
+[Twilio](https://www.twilio.com) provides programmable communication tools for handling the Screenshare portion of SAGE3. It's an affordable option and allows multiple screenshares within board. SAGE3 uses Twilio's `Video Groups` and more information about it can be found [here](https://www.twilio.com/en-us/video/pricing).
 
 To enable screen sharing on your SAGE3 server:
 
 1. Signup for a Twilio Account. [Twilio Registration](https://www.twilio.com/try-twilio)
 
-2. Verify your account. 
+2. Verify your account.
 
-3. After creating you should be shown the page below. Select: 
+3. After creating you should be shown the page below. Select:
 
 - `Video`
 - `Other`
-- `With code` 
-- `JavaScript` 
+- `With code`
+- `JavaScript`
 - `No, I want to use my own hosting service`
 
 Then click `Get Started with Twilio`.
@@ -488,15 +621,16 @@ Then click `Get Started with Twilio`.
 <br />
 <br />
 
-4. Navigate to the `Auth Token & API Keys` 
+4. Navigate to the `Auth Token & API Keys`
 
 <img src="https://user-images.githubusercontent.com/19752298/220181596-28c7b1c8-1531-4604-9a07-5fb2ff8df734.png" alt="arch-detailed"  height="500" />
 <br />
 <br />
 
-5. Click `Create API key` 
+5. Click `Create API key`
 
 6. Fill in the form.
+
 - **Friendly name:** A friendly name for this `API Key` that shows in the Twilio console.
 - **Region:** Select the region that is closest to the majority of your SAGE3 users.
 - **Key type:** Standard
@@ -507,7 +641,7 @@ Then click `Get Started with Twilio`.
 
 7. You will then be shown your `SID` and `Secret`. Copy these down somewhere safe. Click `Done`.
 
-8. Navigate to the `Auth Token & API Keys` 
+8. Navigate to the `Auth Token & API Keys`
 
 9. Under `Live credentials` copy down the `Account SID`.
 
@@ -520,5 +654,3 @@ Then click `Get Started with Twilio`.
 - apiSecret: `Secret`
 
 12. Ensure the "Screenshare" app is enabled by adding "Screenshare" to the `features.apps` array in the SAGE3 Server Configuration file located `/configurations/node/sage3-prod.hjson`.
-
-
