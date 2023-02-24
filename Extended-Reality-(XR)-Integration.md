@@ -107,15 +107,152 @@ When wsSAGE.GetRooms() is called, it sends a websocket GET request to the SAGE3 
 {
     "route": "/api/rooms/",
     "method": "GET",
-    "id": "messageId"
+    "id": "fd739d22-0763-477e-abfe-6b0b5503d1aa"
 }
 ```
 
-Where messageId is an auto generated GUID string which identifies this GET request. This ID is used to match the GET response with the callback function.
+Where "id" is an auto generated GUID string which identifies this GET request. This ID is used to match the GET response with the callback function.
 
-Once the GET Boards response is received, wsSAGE will parse the JSON file into a C# object 'RoomQuery' which is an object representation of the original JSON response. The full list of C# Serializable class objects derived from the JSON responses can be found in ([Assets/wsSAGE/SAGEJsonHelper.cs](https://github.com/SAGE-3/sageCSharpUnityAPI/blob/master/Assets/wsSAGE/SAGEJsonHelper.cs)).
+Once the GET Rooms response is received, wsSAGE will parse the JSON file into a C# object 'RoomQuery' which is an object representation of the original JSON response. The full list of C# Serializable class objects derived from the JSON responses can be found in ([Assets/wsSAGE/SAGEJsonHelper.cs](https://github.com/SAGE-3/sageCSharpUnityAPI/blob/master/Assets/wsSAGE/SAGEJsonHelper.cs)).
+
+Example JSON Response to GET Rooms:
+```
+{
+"data":
+    [
+        {
+        "_createdAt": 1663722087929,
+        "_createdBy": "-",
+        "_id": "0fffd2cd-9158-4fa5-9d28-4f929cc2367f",
+        "_updatedAt": 1663722087929,
+        "_updatedBy": "-",
+        "data":
+            {
+            "color": "green",
+            "description": "Builtin default room",
+            "isListed": true,
+            "isPrivate": false,
+            "name": "Main Room",
+            "ownerId": "-",
+            "privatePin": ""
+            }
+        }
+    ],
+"id": "fd739d22-0763-477e-abfe-6b0b5503d1aa",
+"success": true
+}
+```
+
+Example of using the wsSAGE C# API to access RoomQuery data (compared to original JSON):
+
+```
+RoomQuery roomQuery = (RoomQuery)callbackData;
+
+// Iterate through room list
+foreach(Room room in roomQuery.data)
+{
+    long _createdAt = room._createdAt;
+    string _createdBy = room._createdBy;
+    string _id = room._id;
+    string _updatedBy = room._updatedBy;
+
+    string color = room.data.color;
+    string description = room.data.description;
+    bool isListed = room.data.isListed;
+    bool isPrivate = room.data.isPrivate;
+    string name = room.data.name;
+    string ownerId = room.data.ownerId;
+    string privatePin = room.data.privatePin;
+}
+```
+
+## GET Boards
+Very similar to how GET Rooms above works.
+
+In the SAGE3 C# API, all GET requests require a callback function that will be called when the response to the GET request is received.
+
+```
+// Callbacks from SAGEAPI
+Action<object> getBoardsCallback;
+
+void Start()
+{
+    sageAPI = GetComponent<wsSAGE3>();
+
+    // Assign callbacks to a function
+    getRoomsCallback += GetBoardsCallback;
+
+    // Send the GET request
+    sageAPI.GetBoards(getBoardsCallback);
+}
+
+void GetBoardsCallback(object callbackData)
+{
+    BoardQuery boardQuery = (BoardQuery )callbackData;
+
+    // Iterate through board list
+    foreach(Room room in boardQuery.data)
+    {
+
+    }
+}
+```
+
+When wsSAGE.GetBoards() is called, it sends a websocket GET request to the SAGE3 server:
+
+```
+// GET Request as a JSON object
+{
+    "route": "/api/boards/",
+    "method": "GET",
+    "id": "8fa971db-d96e-43a9-ac35-250917954428"
+}
+```
+
+Where "id" is an auto generated GUID string which identifies this GET request. This ID is used to match the GET response with the callback function.
+
+Once the GET Boards response is received, wsSAGE will parse the JSON file into a C# object 'BoardQuery' which is an object representation of the original JSON response. The full list of C# Serializable class objects derived from the JSON responses can be found in ([Assets/wsSAGE/SAGEJsonHelper.cs](https://github.com/SAGE-3/sageCSharpUnityAPI/blob/master/Assets/wsSAGE/SAGEJsonHelper.cs)).
 
 Example JSON Response to GET Boards:
 ```
-
+{
+"data":
+    [
+        {
+        "_createdAt": 1663722087932,
+        "_createdBy": "-",
+        "_id": "863c9963-5d7b-4823-8e3b-97a8d28efb1d",
+        "_updatedAt": 1674190753657,
+        "_updatedBy": "5b54824d-f260-46e6-b826-0c04101ab6b1",
+        "data":
+            {
+            "color": "green",
+            "description": "Builtin default board",
+            "isPrivate": false,
+            "name": "Main Board",
+            "ownerId": "-",
+            "privatePin": "",
+            "roomId": "0fffd2cd-9158-4fa5-9d28-4f929cc2367f",
+            "whiteboardLines":
+                [
+                    {
+                    "id": "1668717021049",
+                    "isComplete": true,
+                    "points":
+                        [
+                        1504637.22369295,
+                        1505441.5915868,
+                        1504629.98847042,
+                        1505438.93645927
+                        ],
+                    "userColor": "red",
+                    "userId": "5b54824d-f260-46e6-b826-0c04101ab6b1"
+                    }
+                ]
+            }
+        }
+    ],
+"id": "8fa971db-d96e-43a9-ac35-250917954428",
+"success": true
+}
 ```
