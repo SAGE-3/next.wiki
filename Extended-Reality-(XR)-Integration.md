@@ -188,10 +188,10 @@ void Start()
 
 void GetBoardsCallback(object callbackData)
 {
-    BoardQuery boardQuery = (BoardQuery )callbackData;
+    BoardQuery boardQuery = (BoardQuery)callbackData;
 
     // Iterate through board list
-    foreach(Room room in boardQuery.data)
+    foreach(Board board in boardQuery.data)
     {
 
     }
