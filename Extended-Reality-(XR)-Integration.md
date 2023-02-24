@@ -39,9 +39,9 @@ In the following examples, the more SAGE3 API calls will be shown in addition to
 ## Connecting to a SAGE3 Server
 Initial connection to a SAGE3 server is done using the wsSAGE3.cs script found in the [sageCSharpUnityAPI](https://github.com/SAGE-3/sageCSharpUnityAPI). The example APITester.scene will automatically connect to a localhost SAGE3 server using the following command:
 
-`
+```C#
 sageAPI.ConnectToSAGE3("localhost:4200", false);
-`
+```
 
 Where 'localhost:4200' is the IP address and port of the SAGE3 server. The second parameter is a bool which specifies if the target server using a secure (wss) or non-secure (ws) websocket connection. The main live SAGE3 servers are using a secure wss connection while localhost development servers typically use non-secure ws websockets.
 
@@ -49,7 +49,7 @@ In addition to specifying the address and secure flag, you will also need to hav
 
 This API call resolves to a websocket connection request with looks like:
 
-```
+```C#
 // Authorization Header read as a JSON string
 Dictionary<string, string> headers = new Dictionary<string, string>();
 headers.Add("Authorization", "Bearer " + token);
@@ -59,11 +59,11 @@ client = new WebSocket("ws://localhost:4200/api", headers);
 
 With the 'token' read from token.json which looks like:
 
-`
+```JSON
 {
     "token": "sampletokentext_abcdefg123456789"
 }
-`
+```
 
 Once you have a successful connection to a SAGE3 server, you can begin getting information from the server using GET requests.
 
@@ -72,7 +72,7 @@ One of the first GET requests you'll probably want to do after connecting to a S
 
 In the SAGE3 C# API, all GET requests require a callback function that will be called when the response to the GET request is received.
 
-```
+```C#
 // Callbacks from SAGEAPI
 Action<object> getRoomsCallback;
 
@@ -100,10 +100,9 @@ void GetRoomsCallback(object callbackData)
 }
 ```
 
-When wsSAGE.GetRooms() is called, it sends a websocket GET request to the SAGE3 server:
+When wsSAGE.GetRooms() is called, it sends a websocket GET request to the SAGE3 server in JSON format:
 
-```
-// GET Request as a JSON object
+```JSON
 {
     "route": "/api/rooms/",
     "method": "GET",
@@ -116,7 +115,7 @@ Where "id" is an auto generated GUID string which identifies this GET request. T
 Once the GET Rooms response is received, wsSAGE will parse the JSON file into a C# object 'RoomQuery' which is an object representation of the original JSON response. The full list of C# Serializable class objects derived from the JSON responses can be found in ([Assets/wsSAGE/SAGEJsonHelper.cs](https://github.com/SAGE-3/sageCSharpUnityAPI/blob/master/Assets/wsSAGE/SAGEJsonHelper.cs)).
 
 Example JSON Response to GET Rooms:
-```
+```JSON
 {
 "data":
     [
@@ -145,7 +144,7 @@ Example JSON Response to GET Rooms:
 
 Example of using the wsSAGE C# API to access RoomQuery data (compared to original JSON):
 
-```
+```C#
 RoomQuery roomQuery = (RoomQuery)callbackData;
 
 // Iterate through room list
@@ -171,7 +170,7 @@ Very similar to how GET Rooms above works.
 
 In the SAGE3 C# API, all GET requests require a callback function that will be called when the response to the GET request is received.
 
-```
+```C#
 // Callbacks from SAGEAPI
 Action<object> getBoardsCallback;
 
@@ -198,10 +197,9 @@ void GetBoardsCallback(object callbackData)
 }
 ```
 
-When wsSAGE.GetBoards() is called, it sends a websocket GET request to the SAGE3 server:
+When wsSAGE.GetBoards() is called, it sends a websocket GET request to the SAGE3 server in JSON format:
 
-```
-// GET Request as a JSON object
+```JSON
 {
     "route": "/api/boards/",
     "method": "GET",
@@ -214,7 +212,7 @@ Where "id" is an auto generated GUID string which identifies this GET request. T
 Once the GET Boards response is received, wsSAGE will parse the JSON file into a C# object 'BoardQuery' which is an object representation of the original JSON response. The full list of C# Serializable class objects derived from the JSON responses can be found in ([Assets/wsSAGE/SAGEJsonHelper.cs](https://github.com/SAGE-3/sageCSharpUnityAPI/blob/master/Assets/wsSAGE/SAGEJsonHelper.cs)).
 
 Example JSON Response to GET Boards:
-```
+```JSON
 {
 "data":
     [
@@ -256,3 +254,9 @@ Example JSON Response to GET Boards:
 "success": true
 }
 ```
+
+## GET Assets
+
+## GET Apps
+
+## SUB Boards
