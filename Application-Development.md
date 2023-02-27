@@ -21,6 +21,14 @@ To get started you can make your application using which ever framework you desi
 
 Ensure you have NodeJs installed and create a new project with Vite.
 
+**IMPORTANT!!**
+
+The one key thing to ensure are imports in your `index.html` (assets, scripts, styles, etc.) are referenced with relative paths.
+- Instead of `<script src="script.js">`
+- It has to be relative, `<script src="./script.js"/>`
+
+The Vite example here configures this in step 3, with the `vite.config.js` file, so you don't have to worry about it. If you use your own framework you will have to ensure the paths are relative.
+
 1. Create a new project for you application. I'm using Vanilla (No framework) and Typescript, but you don't have to.
 ```
 npm create vite@latest my-first-sage-app
