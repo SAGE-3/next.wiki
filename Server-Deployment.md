@@ -1,6 +1,8 @@
+# Server Deployment
+
 The SAGE3 server can be deployed on a Window, Mac or Linux machine with a fully qualified name and a SSL certificate to support HTTPS.
 
-# Requirements
+## Requirements
 
 - Windows, MacOS, or Linux operating system
 - Docker installation
@@ -14,9 +16,9 @@ The SAGE3 server can be deployed on a Window, Mac or Linux machine with a fully 
   - CILogin OAuth credentials, for authentication
   - Twilio API registration, for screen sharing
 
-# Installation
+## Installation
 
-## Windows
+### Windows
 
 1. Install [Docker Desktop for Windows](https://www.docker.com/products/docker-desktop/)
 
@@ -177,7 +179,7 @@ cd ~/SAGE3-1.0
 ./STOP
 ```
 
-## MacOS
+### MacOS
 
 1. Install [Docker Desktop for macOS](https://www.docker.com/products/docker-desktop/)
 
@@ -304,11 +306,177 @@ cd ~/SAGE3-1.0
 ./STOP
 ```
 
-## Ubuntu
+### Ubuntu
 
-// TODO
+1. Install Docker for ubuntu
 
-# Configuration
+- Do not install `Docker Desktop` for Ubuntu. Instead, install `Docker Engine` for Ubuntu
+- Have a `sudo` capable user account (not root)
+
+```
+# Open a Terminal
+
+# Install docker
+sudo apt-get install docker.io docker-compose-plugin
+
+# Add the user to the docker group
+sudo usermod -aG docker [username]
+
+# Close terminal and open a new one
+```
+
+- Test docker installation
+
+```
+# Open a Terminal
+
+# Check docker status
+docker ps
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+
+# Run the test container hello-world
+docker run --rm hello-world
+
+# It pulls hello-world image
+# It runs the image
+# It deletes the container after it is done
+```
+
+2. Install NodeJS 18.xx
+
+- Installation using NodeSource repository
+
+```
+# Open a Terminal
+
+curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash -
+sudo apt-get install -y nodejs
+```
+
+- Test NodeJS installation
+
+```
+# Open a Terminal
+node -v
+```
+
+3. Download a SAGE3 server package:
+
+- [SAGE3 Linux AMD64 Server Package for Intel CPUs](https://drive.google.com/uc?export=download&id=1S6q3y8L0OHQxhF2yLXfmL3rSvH6pZjg9) and extract it
+
+```
+# Open a Terminal
+
+# Move the downloaded file to your user's home folder
+mv SAGE3-1.0-linux-arm64.tgz ~
+cd ~
+
+# Extract file
+tar xvfz SAGE3-1.0-linux-arm64.tgz
+cd SAGE3-1.0
+```
+
+4. Copy your SSL Certificates to the configurations folder. There should be two files, your PRIVATE key and the CERTIFICATE file
+
+```
+# Open a Terminal
+
+# Copy SSL Certs to the SAGE3 Keys folder. Remember these names for a later step.
+cp PRIVATE_KEY_FILE ~/SAGE3-1.0/configurations/node/keys
+cp CERTIFICATE_FILE ~/SAGE3-1.0/configurations/node/keys
+```
+
+5. Copy the SSL Files to the JupyterLab Folder
+
+```
+# Open a Terminal
+
+# Change to the SAGE3 Server Directory
+cd ~/SAGE3-1.0
+
+# Copy SSL Files
+cp ./configurations/node/keys/PRIVATE_KEY_FILE ./configurations/jupyter/conf/keys/private-key.key
+cp ./configurations/node/keys/CERTIFICATE_FILE ./configurations/jupyter/conf/keys/certificate.crt
+```
+
+6. Generate JWT Keys and Token
+
+```
+# Open a Terminal
+
+# Switch to the SAGE3 Node Keys Directory
+cd ~/SAGE3-1.0/configurations/node/keys
+
+# Generate JWT Keys and Token
+./genJWT_keys.sh
+./genJWT_token.sh
+```
+
+7. Edit the `.env` File
+
+```
+# Open a Terminal
+
+# Change directory to the SAGE3 Server Folder
+cd ~/SAGE3-1.0
+
+# Edit .env file with your preferred editor
+vim .env
+HOST=YOUR_SERVERS_HOST_NAME
+FUNCX_SDK_CLIENT_ID= # This can be ignored for now
+FUNCX_SDK_CLIENT_SECRET= # This can be ignored for now
+TOKEN= # token value copied without “” from: configurations/node/keys/token.json
+```
+
+8. Edit the Configuration file `sage3-prod.hjson`
+
+```
+# Open a Terminal
+
+# Change directory to the SAGE3 Server Node Folder
+cd ~/SAGE3-1.0/configurations
+
+# Edit the sage3-prod.hjson file with your preferred editor
+# The file is documented with instructions.
+vim sage3-prod.hjson
+```
+
+9. Start Docker Desktop for macOS
+
+10. Pull the Docker Images
+
+```
+# Open a Terminal
+
+# Change to the SAGE3 Server Directory
+cd ~/SAGE3-1.0
+
+# Pull images
+docker compose pull
+
+# Might take a while but results should be:
+Pulling redis-server ... done
+Pulling node-server  ... done
+Pulling python       ... done
+Pulling jupyter      ... done
+```
+
+11. Start the Server
+
+```
+# Open a Terminal
+
+# Change to the SAGE3 Server Directory
+cd ~/SAGE3-1.0
+
+# Start Server
+./GO
+
+# To Stop the Server
+./STOP
+```
+
+## Configuration
 
 The server configuration file is located here: `/configurations/node/sage3-prod.hjson`.
 
@@ -434,7 +602,7 @@ This file allows you to configure your server to your specific needs.
 }
 ```
 
-## Status and problem solving
+### Status and problem solving
 
 To check if the state of the system, you can use `docker` commands:
 
@@ -473,7 +641,9 @@ CILogon Login> Setup done
 ...
 ```
 
-# Google Login
+## Services
+
+### Google Login
 
 To enable Google Login for users from the Login page you must setup a Google Cloud account. Google OAuth is a free service that allows users to sign into SAGE3 with their Google Accounts.
 
@@ -563,7 +733,7 @@ Test logging into your SAGE3 server using the `Login with Google` button on the 
 <br />
 <br />
 
-# CILogon
+### CILogon
 
 To enable CILogon Login for users from the Login page you must request a CILogon. CILogon provides a standards-compliant OpenID Connect (OAuth 2.0) interface to federated authentication for cyberinfrastructure.
 
@@ -597,7 +767,7 @@ Which should redirect to a page that looks like:
 <br />
 <br />
 
-# Twilio
+### Twilio
 
 [Twilio](https://www.twilio.com) provides programmable communication tools for handling the Screenshare portion of SAGE3. It's an affordable option and allows multiple screenshares within board. SAGE3 uses Twilio's `Video Groups` and more information about it can be found [here](https://www.twilio.com/en-us/video/pricing).
 
