@@ -31,7 +31,7 @@ Ensure you have NodeJs installed and create a new project with Vite.
 
 
 
-1. Create a new project for you application. I'm using Vanilla (No framework) and Typescript, but you don't have to.
+1. Create a new project for you plugin app. I'm using Vanilla (No framework) and Typescript, but you don't have to.
 ```
 npm create vite@latest my-first-sage-app
 > Vanilla 
@@ -42,16 +42,14 @@ npm create vite@latest my-first-sage-app
 cd my-first-sage-app
 npm install
 ```
-3. Configure vite by creating a file in the root folder of the project named `vite.config.js` and copy the text below into it.
+3. Configure Vite by updating or creating a file in the root folder of the project named `vite.config.js`, or `vite.config.ts` for Typescript, and copy the text below into it. If the file already exists just update the config object with `base` and `outDir` property. This step ensures that when you go to build your plugin app the `index.html` file will have relative paths to the various references.
 ```
 import { defineConfig } from "vite";
-
-import * as packageconfig from "./package.json";
 
 export default defineConfig({
   base: "./",
   build: {
-    outDir: `./dist/${packageconfig.name}`,
+    outDir: `./dist/sage3_plugin_app`,
   },
 });
 ```
@@ -95,8 +93,14 @@ s3api.update({ state: { count: currentCount + 1 } });
 ```
 npm run build
 ```
-8. If successful, there should be a folder named `my-first-sage-app` in the `dist` folder.
-9. Zip this folder using your Operating Systems tools.
+8. If successful, there should be a folder named `sage3_plugin_app` in the `dist` folder. It should have an `index.html` file.
+```
+/dist
+  /sage3_plugin_app
+    /index.html
+    /...other files/folders related to your plugin app
+```
+9. Zip the `sage3_plugin_app` folder using your Operating System's tools.
 10. Skip to the `Upload` Section.
 
 
