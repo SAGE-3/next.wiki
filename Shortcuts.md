@@ -2,7 +2,7 @@
 
 | Command                  | Shortcut                                   | Note                                         |
 | ------------------------ | ------------------------------------------ | -------------------------------------------- |
-| Pan                      | Left click and Drag                        |                                              |
+| **Pan**                      | Left click and Drag                        |                                              |
 |                          | Spacebar + left click and drag             | when application filling screen              |
 |                          | Arrow keys                                 |                                              |
 | Zoom                     | Mouse wheel                                |                                              |
