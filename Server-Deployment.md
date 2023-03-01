@@ -441,9 +441,7 @@ cd ~/SAGE3-1.0/configurations
 vim sage3-prod.hjson
 ```
 
-9. Start Docker Desktop for macOS
-
-10. Pull the Docker Images
+9. Pull the Docker Images
 
 ```
 # Open a Terminal
@@ -461,7 +459,7 @@ Pulling python       ... done
 Pulling jupyter      ... done
 ```
 
-11. Start the Server
+10. Start the Server
 
 ```
 # Open a Terminal
