@@ -749,9 +749,14 @@ To register, use this link: [CILogon Client Registration](https://cilogon.org/oa
 - **Scopes:** Ensure `openid` and `email` are selected.
 - **Refresh Tokens:** No
 
-After Registering the Client you should be shown a `SECRET` key. Copy this down somewhere safe. OpenID OIDC should email you at the `contact email` from above within a day or two to confirm the registration and provide a `CLIENT_ID`.
+After Registering the Client you should be shown a `Client Identifier` and `Client Secret`. 
 
-With in the Server Configuration file `configurations/node/sage3-prod.hjson` under the `auth.cilogonConfig` paste the `SECRET` and the `CLIENT_ID` in their respective fields. Also ensure the array `auth.strategies` contains `cilogon` to enable the feature.
+<img src="https://user-images.githubusercontent.com/19752298/222251416-0080d9bb-dbde-4e23-94d0-5a7c10fc5302.PNG" alt="arch-detailed"  height="300" />
+
+
+Copy this down somewhere safe. OpenID OIDC should email you at the `contact email` from above within a day or two to confirm your request has been approved.
+
+With in the Server Configuration file `configurations/node/sage3-prod.hjson` under the `auth.cilogonConfig` paste the `Client Identifier` and the `Client Secret` into their respective fields. Also ensure the array `auth.strategies` contains `cilogon` to enable the feature.
 
 Test logging into your SAGE3 server using the `Login with CILogon` button on the homepage.
 
