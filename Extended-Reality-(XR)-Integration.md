@@ -1,33 +1,35 @@
+# Extended Reality (XR) Integration
+
 SAGE3 supports Extended Reality (XR) environments through native (stock) applications available 'out-of-the-box' as well as through a C# API for more advanced application development.
 
-# SAGE3 using Built-In Applications
-## Viewing SAGE3 in Meta Quest Browser
+## SAGE3 using Built-In Applications
+### Viewing SAGE3 in Meta Quest Browser
 SAGE3 can be viewed and interacted with in virtual reality (VR) using the Meta Quest 2's built in web browser 'Meta Quest Browser.' This provides the same functionality that can be found using a standard web browser.
 
 The Quest controllers can be used to navigate and interact with SAGE2 rooms and boards. Also supports Tracked Keyboard in the Quest 2 and Quest Pro to more easily enter text.
 
 The multi-browser support in the Meta Quest Browsers allows more immersion by surrounding the user in up to three different SAGE3 boards at a time.
 
-## Streaming VR to SAGE3
+### Streaming VR to SAGE3
 [Ashwini]
 
 A standalone application to view SAGE3 assets and applications in VR. Currently works on Oculus Quest2 and displays all the open applications and assets on the SAGE3 client it is configured for (Currently configured for dev.) 
 
-# Unity Applications with SAGE3 API Integration
+## Unity Applications with SAGE3 API Integration
 A series of [example applications](https://github.com/SAGE-3/sageCSharpUnityAPI) are available using the wsSAGE C# API to connect to a SAGE3 server and both retrieve information about specific SAGE3 rooms, boards, assets, and running applications as well as sending information back to a SAGE3 server to interact with a board or specific applications.
 
 The current list of example project:
-## API Tester
+### API Tester
 A basic application to test general functionality of the C# API. Connects to a SAGE3 server and displays the current list of Rooms, Board, Assets, and Active Applications.
 
-## glTF Model Viewer
+### glTF Model Viewer
 An ongoing use case scenario to test bi-directional communication between the glTF 3D Model Viewer Application in SAGE3 and a Unity application (either as a standalone or VR application).
 
 The example Unity project connects to a SAGE3 server, retrieves the list of available assets and active applications, and filters applications by type to display only glTF Viewers.
 
 The glTF model is then downloaded from the SAGE3 server, parsed and loaded in real-time in Unity, then displayed as a 3D model. The camera view from SAGE3 is synced with the camera in Unity by using the 'subscribe' board feature of the wsSAGE API.
 
-# wsSAGE C# API
+## wsSAGE C# API
 C# API for communicating between Unity and SAGE3 servers. This API is a framework to simplify communication to a SAGE3 server by providing an object-based C# wrapper around the JSON websocket requests and responses. This API and example projects are available at [sageCSharpUnityAPI](https://github.com/SAGE-3/sageCSharpUnityAPI).
 
 The example scene (Assets/Scenes/APITester.scene) and ([Assets/wsSAGE/SAGEAPIExampleTester.cs](https://github.com/SAGE-3/sageCSharpUnityAPI/blob/master/Assets/wsSAGE/SAGEAPIExampleTester.cs)) is a good place to get started. We will be deconstructing the API calls in SAGEAPIExampleTester.cs in following sections.
@@ -36,7 +38,7 @@ Websocket communication is implemented using NativeWebSocket (https://github.com
 
 In the following examples, the more SAGE3 API calls will be shown in addition to the internal websocket information to help better illustrate how the API works.
 
-## Connecting to a SAGE3 Server
+### Connecting to a SAGE3 Server
 Initial connection to a SAGE3 server is done using the wsSAGE3.cs script found in the [sageCSharpUnityAPI](https://github.com/SAGE-3/sageCSharpUnityAPI). The example APITester.scene will automatically connect to a localhost SAGE3 server using the following command:
 
 ```C#
@@ -67,7 +69,7 @@ With the 'token' read from token.json which looks like:
 
 Once you have a successful connection to a SAGE3 server, you can begin getting information from the server using GET requests.
 
-## GET Rooms
+### GET Rooms
 One of the first GET requests you'll probably want to do after connecting to a SAGE3 server is get the Room information since this can be useful to reference the Room ID in later requests.
 
 In the SAGE3 C# API, all GET requests require a callback function that will be called when the response to the GET request is received.
@@ -165,7 +167,7 @@ foreach(Room room in roomQuery.data)
 }
 ```
 
-## GET Boards
+### GET Boards
 Very similar to how GET Rooms above works.
 
 In the SAGE3 C# API, all GET requests require a callback function that will be called when the response to the GET request is received.
@@ -255,8 +257,8 @@ Example JSON Response to GET Boards:
 }
 ```
 
-## GET Assets
+### GET Assets
 
-## GET Apps
+### GET Apps
 
-## SUB Boards
+### SUB Boards
