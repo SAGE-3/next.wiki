@@ -12,7 +12,8 @@ CSV files are parse on the client side using the [csv-parse](https://csv.js.org/
 The table is built using [React Virtuoso](https://virtuoso.dev/) which is a high-performance virtualized list component for React.
 
 ![Screenshot 2023-03-07 at 2 54 18 PM](https://user-images.githubusercontent.com/5595452/223557405-3cc1ec05-01c2-4101-bfeb-99856d1e9270.jpg)
-
+<img src="https://user-images.githubusercontent.com/5595452/223557405-3cc1ec05-01c2-4101-bfeb-99856d1e9270.jpg" 
+  style={{width:'100%', maxWidth: '600px'}} />
 
 ## ChartGenerator
 
