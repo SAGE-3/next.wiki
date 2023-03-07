@@ -107,13 +107,19 @@ Simple map application using the Leaflet library and the react-leaflet module [r
 
 GeoJSON data can be uploaded to the asset manager and displayed on the map. The data is displayed using a Leaflet.GeoJSON data layer.
 
+![Screenshot 2023-03-07 at 4 26 55 PM](https://user-images.githubusercontent.com/5595452/223581617-5db2fd38-f277-4578-bc4e-46862c508cb8.jpg)
+
 ## Notepad
 
 Notepad is a collaborative text editor. It uses the [Quill](https://quilljs.com/) library to display the text. Styling can be applied to the text. Produced text can be downloaded as a HTML file. Collaboration is implemented peer-to-peer using [Yjs](https://docs.yjs.dev/) where text `deltas` are exchanged between peers. The text is stored in the SAGE3 application state as needed.
 
+![Screenshot 2023-03-07 at 4 36 57 PM](https://user-images.githubusercontent.com/5595452/223581631-7e336d17-3e3d-4f01-aaac-0415f0f33911.jpg)
+
 ## PDFResult
 
 Internal application to display the results of a PDF analysis. Multiple Python libraries are used to extract information from the PDF file in the backend. The results are displayed in a table: metadata, links, references, ...
+
+![Screenshot 2023-03-07 at 4 39 13 PM](https://user-images.githubusercontent.com/5595452/223581651-2bcd3667-2435-4561-bdb1-f1e9f9225698.jpg)
 
 ## PDFViewer
 
@@ -128,6 +134,8 @@ Shortcut keys:
 - Add a page: + key
 - Remove a page: - key
 
+![Screenshot 2023-03-07 at 4 39 54 PM](https://user-images.githubusercontent.com/5595452/223581696-1ed536a6-3b59-4538-85c5-61892550f817.jpg)
+
 ## PluginApp
 
 IFrame application to allow the use of external applications. It can be coupled with the
@@ -135,11 +143,23 @@ IFrame application to allow the use of external applications. It can be coupled 
 
 All kind of HTML/CSS/JS applications can be used. The application plugin is uploaded and hosted on the SAGE3 server (see plugin documentation).
 
+![Screenshot 2023-03-07 at 4 47 40 PM](https://user-images.githubusercontent.com/5595452/223581731-b3a873b6-0c56-4637-a6b7-401f758e8fe0.jpg)
+
+![Screenshot 2023-03-07 at 4 47 53 PM](https://user-images.githubusercontent.com/5595452/223581752-7f36f9e7-acb4-40f1-9d89-20d78e7a1f78.jpg)
+
+![Screenshot 2023-03-07 at 4 48 42 PM](https://user-images.githubusercontent.com/5595452/223581764-9c03e64b-f17a-4da9-a915-4aab8f887176.jpg)
+
 ## SageCell
 
 The computational cell application. Python code can be entered in the cell and executed in a Jupyter kernel in the backend. Other languages possible (R, Julia, etc). The results are displayed in the cell: we support most of the cell output formats such as text, markdown, images, PDF, HTML and plotly. The cell can be resized and moved around the board. The cell is synchronized with all users. The code can be downloaded as a '.py' Python file and uploaded to the asset manager. Opening a Python file from the asset manager will open a new cell with the code. A code cell can be duplicated for quick prototyping. The editor used the powerful [Monaco](https://microsoft.github.io/monaco-editor/) editor.
 
 A user can instatiate many kernels in the backend (using the Kernel panel) and switch each cell to any of the available kernels. Execution can be stopped at any time. The cell can be cleared to remove all the output.
+
+![Screenshot 2023-03-07 at 4 54 08 PM](https://user-images.githubusercontent.com/5595452/223581841-209af909-8cbb-42f7-9fa8-44aeb55a920e.jpg)
+
+![Screenshot 2023-03-07 at 4 53 25 PM](https://user-images.githubusercontent.com/5595452/223581797-35be71bd-39e9-46e0-ac49-2b20cfa13dd4.jpg)
+
+![Screenshot 2023-03-07 at 4 53 42 PM](https://user-images.githubusercontent.com/5595452/223581811-a6b50dae-be86-4952-a039-3ace465b9edf.jpg)
 
 ## Screenshare
 
@@ -148,6 +168,11 @@ Implemented in the TwilioScreenshare application. Screensharing is backed by a T
 A user can select a monitor or a window to share. The quality of the video is adjusted automatically to the available bandwidth. The video is synchronized across all users.
 Because of the associated costs, a session is limit to 75 minutes by default, but another session can be started right away. When the user sharing the screen leaves the board, the session is automatically closed. The user can also close the session manually.
 Multiple users can share their screen at the same time.
+
+![Screenshot 2023-03-07 at 5 09 27 PM](https://user-images.githubusercontent.com/5595452/223581876-2ea5d696-1293-48f2-a225-df95effd7224.jpg)
+
+![Screenshot 2023-03-07 at 5 10 57 PM](https://user-images.githubusercontent.com/5595452/223581896-d05dcd49-4aef-436d-8ad9-47ad533e0ded.jpg)
+
 
 ## Seer
 
@@ -163,9 +188,13 @@ Post-it note application. A user can create a post-it note and move it around th
 
 User can select the color of the stickie, the font size, and to lock the stickie to prevent other users from editing it. While editing, 'Shift+Tab' will create a new stickie next to the current one. The name of the user is shown in the title bar of the stickie.
 
+![Screenshot 2023-03-07 at 5 23 56 PM](https://user-images.githubusercontent.com/5595452/223581914-f889dfe1-82f0-409b-bb48-c8012ff0e8a3.jpg)
+
 ## VegaLite
 
 Editor for the Vega-Lite visualization language. The editor used the powerful [Monaco](https://microsoft.github.io/monaco-editor/) editor. It loads a JSON specification and displays the visualization in the VegaLiteViewer application. JSON files from the asset manager can be opened in the editor.
+
+![Screenshot 2023-03-07 at 5 27 55 PM](https://user-images.githubusercontent.com/5595452/223581944-a191906a-a538-4af7-9e04-91923a5df929.jpg)
 
 ## VegaLiteViewer
 
@@ -176,6 +205,8 @@ The viewer is using the [vega-embed](https://github.com/vega/vega-embed) to rend
 
 Video viewing application. Web-compatible video files are uploaded to the asset manager and are automatically opened using this application. MP4 format is the best option. MOV files might work if MP4 codec is used internally. The video file can be downloaded from the application. Navigation is synchronized across all users in a best effort fashion. The file can be downloaded as a video. Video are muted by default to prevent audio feedback.
 
+![Screenshot 2023-03-07 at 5 34 04 PM](https://user-images.githubusercontent.com/5595452/223581978-a28bcbbe-dae4-4608-a95b-e88565e17972.jpg)
+
 ## Webview
 
 Webview is browser window that can be opened in the board. It can be used to display `most` web pages. The navigation is synchronized across all users, but NOT the scroll position. Non-deterministic web pages (such as pages with ads) or pages with wegbl/canvas (such as games) might not synchronize properly. Login pages might not work properly. It is best to use `public` content inside webviews (like public page of a Google doc).
@@ -183,3 +214,6 @@ Webview is browser window that can be opened in the board. It can be used to dis
 Basic navigation and scaling is provided in the toolbar. Webviews are muted by default to prevent audio feedback. Using 'Ctrl-click / Cmd-click' when clicking on a link in a webview will open the link in a new webview next to the current one.
 
 The webview is using the [webview](https://www.electronjs.org/docs/latest/api/webview-tag) API from Electron.
+
+![Screenshot 2023-03-07 at 5 39 02 PM](https://user-images.githubusercontent.com/5595452/223582000-e9f0f599-7609-467e-b8a1-0f196ef0134f.jpg)
+
