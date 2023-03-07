@@ -4,6 +4,8 @@ Here are the applications in the SAGE3 system.
 
 ## AIPane
 
+Experiment on triggering AI models from the UI.
+
 ## CSVViewer
 
 Simple viewer application from CSV files. No operations on the data is available.
@@ -15,7 +17,11 @@ The table is built using [React Virtuoso](https://virtuoso.dev/) which is a high
 
 ## ChartGenerator
 
+Internal application to generate charts in `chartjs` for the HCDP (Hawaii Mesonet) data visualization application.
+
 ## ChartMaker
+
+Internal application (Arti) to generate charts from datasets using a natural language processing (NLP) module.
 
 ## Clock
 
@@ -24,7 +30,6 @@ An input box allows the user to type a location to show the time at that locatio
 The location/timezone process is buggy right now.
 
 ![Screenshot 2023-03-07 at 3 04 01 PM](https://user-images.githubusercontent.com/5595452/223557467-920aac2f-90b6-4020-9146-f3656e4a1596.jpg)
-
 
 ## Cobrowse
 
@@ -40,6 +45,8 @@ A simple counter application that can be used to test the SAGE3 system and a tut
 ![Screenshot 2023-03-07 at 3 04 45 PM](https://user-images.githubusercontent.com/5595452/223557624-173c2ca5-654b-4832-876b-5f514bee5172.jpg)
 
 ## DataTable
+
+Experiment on displaying tabular data and applying operations on the data (filter, sort, ...) using Python backend.
 
 ## DeepZoomImage
 
@@ -58,7 +65,6 @@ Interaction:
 
 ![Screenshot 2023-03-07 at 3 06 55 PM](https://user-images.githubusercontent.com/5595452/223557672-0277e79a-2030-4ed2-845f-7fc6000d3082.jpg)
 
-
 ## GLTFViewer
 
 A simple 3D model viewer using the [Three.js](https://threejs.org/) library. We also use the React render for Three.js [react-three/fiber](https://docs.pmnd.rs/react-three-fiber/getting-started/introduction). The model is loaded using the [GLTFLoader](https://threejs.org/docs/#examples/en/loaders/GLTFLoader).
@@ -68,8 +74,9 @@ This is a work in progress, to be integrated with the HDM VR work in Unity.
 
 ![Screenshot 2023-03-07 at 3 15 42 PM](https://user-images.githubusercontent.com/5595452/223557706-841cdef2-eff5-4362-9c0a-9e7eb5591967.jpg)
 
-
 ## HCDP
+
+Internal data visualization application for the Hawaii Mesonet project.
 
 ## ImageViewer
 
@@ -90,38 +97,89 @@ Migtht be replaced by a standard notebook render (PDF, image, ...) or a nbviewer
 
 ## KernelDashboard
 
-## Kernels
+Application to create and monitor Jupyter kernels in the backend.
+
+Deprecated, to be converted to a panel.
 
 ## LeafLet
 
-## Linker
+Simple map application using the Leaflet library and the react-leaflet module [react-leaflet](https://react-leaflet.js.org/). The user can move the map using the mouse or the keyboard. The navigation is synchronized across all users. Street or satellite view can be selected. An input box allow a user to type a location to show the map at that location. ESRI geocoder is used to geocode the location (using a SAGE3 API key).
+
+GeoJSON data can be uploaded to the asset manager and displayed on the map. The data is displayed using a Leaflet.GeoJSON data layer.
 
 ## Notepad
 
+Notepad is a collaborative text editor. It uses the [Quill](https://quilljs.com/) library to display the text. Styling can be applied to the text. Produced text can be downloaded as a HTML file. Collaboration is implemented peer-to-peer using [Yjs](https://docs.yjs.dev/) where text `deltas` are exchanged between peers. The text is stored in the SAGE3 application state as needed.
+
 ## PDFResult
+
+Internal application to display the results of a PDF analysis. Multiple Python libraries are used to extract information from the PDF file in the backend. The results are displayed in a table: metadata, links, references, ...
 
 ## PDFViewer
 
+PDF viewing application. PDF files are uploaded to the asset manager and are automatically opened using this application. The PDF file can be downloaded from the application. PDF files are processed in the backend using [pdf-js](https://mozilla.github.io/pdf.js/) and converted to images (at multiple resolutions). The images are then displayed in the application. Navigation across pages is synchronized across all users. Multiple pages can be displayed at the same time to leverage the available screen space. The file can be downloaded as a PDF.
+
+Shortcut keys:
+
+- Next page: Arrow right, Arrow down
+- Previous page: Arrow left, Arrow up
+- First page: 1 key
+- Last page: 0 key
+- Add a page: + key
+- Remove a page: - key
+
 ## PluginApp
 
-## RTCChat
+IFrame application to allow the use of external applications. It can be coupled with the
+[@sage3/sageplugin](https://www.npmjs.com/package/@sage3/sageplugin) npm package to synchronize the state of the application across all users.
+
+All kind of HTML/CSS/JS applications can be used. The application plugin is uploaded and hosted on the SAGE3 server (see plugin documentation).
 
 ## SageCell
 
+The computational cell application. Python code can be entered in the cell and executed in a Jupyter kernel in the backend. Other languages possible (R, Julia, etc). The results are displayed in the cell: we support most of the cell output formats such as text, markdown, images, PDF, HTML and plotly. The cell can be resized and moved around the board. The cell is synchronized with all users. The code can be downloaded as a '.py' Python file and uploaded to the asset manager. Opening a Python file from the asset manager will open a new cell with the code. A code cell can be duplicated for quick prototyping. The editor used the powerful [Monaco](https://microsoft.github.io/monaco-editor/) editor.
+
+A user can instatiate many kernels in the backend (using the Kernel panel) and switch each cell to any of the available kernels. Execution can be stopped at any time. The cell can be cleared to remove all the output.
+
 ## Screenshare
+
+Implemented in the TwilioScreenshare application. Screensharing is backed by a Twilio backend service to manage users and rooms in a peer-to-peer fashion. Your server has to be configured with a Twilio account and a valid API key. The application is using the [twilio-video](https://www.twilio.com/docs/video/javascript) npm package to manage the screensharing session.
+
+A user can select a monitor or a window to share. The quality of the video is adjusted automatically to the available bandwidth. The video is synchronized across all users.
+Because of the associated costs, a session is limit to 75 minutes by default, but another session can be started right away. When the user sharing the screen leaves the board, the session is automatically closed. The user can also close the session manually.
+Multiple users can share their screen at the same time.
 
 ## Seer
 
+Experiment in AI, NLP and Programming.
+
 ## SensorOverview
+
+Internal data visualization application for the Hawaii Mesonet project.
 
 ## Stickie
 
-## TwilioScreenshare
+Post-it note application. A user can create a post-it note and move it around the board. The note is synchronized across all users. The note can be resized and the font size can be adjusted. The note can be downloaded as a Text or Markdown file. Opening a '.md' file from the asset manager will open a new note with the text.
+
+User can select the color of the stickie, the font size, and to lock the stickie to prevent other users from editing it. While editing, 'Shift+Tab' will create a new stickie next to the current one. The name of the user is shown in the title bar of the stickie.
 
 ## VegaLite
 
+Editor for the Vega-Lite visualization language. The editor used the powerful [Monaco](https://microsoft.github.io/monaco-editor/) editor. It loads a JSON specification and displays the visualization in the VegaLiteViewer application. JSON files from the asset manager can be opened in the editor.
+
 ## VegaLiteViewer
+
+Internal data visualization application for the VegaLite application. Allows the visualization to be saved as PNG image file.
+The viewer is using the [vega-embed](https://github.com/vega/vega-embed) to render a Vega-Lite visualization.
 
 ## VideoViewer
 
+Video viewing application. Web-compatible video files are uploaded to the asset manager and are automatically opened using this application. MP4 format is the best option. MOV files might work if MP4 codec is used internally. The video file can be downloaded from the application. Navigation is synchronized across all users in a best effort fashion. The file can be downloaded as a video. Video are muted by default to prevent audio feedback.
+
 ## Webview
+
+Webview is browser window that can be opened in the board. It can be used to display `most` web pages. The navigation is synchronized across all users, but NOT the scroll position. Non-deterministic web pages (such as pages with ads) or pages with wegbl/canvas (such as games) might not synchronize properly. Login pages might not work properly. It is best to use `public` content inside webviews (like public page of a Google doc).
+
+Basic navigation and scaling is provided in the toolbar. Webviews are muted by default to prevent audio feedback. Using 'Ctrl-click / Cmd-click' when clicking on a link in a webview will open the link in a new webview next to the current one.
+
+The webview is using the [webview](https://www.electronjs.org/docs/latest/api/webview-tag) API from Electron.
