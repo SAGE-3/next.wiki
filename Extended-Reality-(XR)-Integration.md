@@ -24,7 +24,7 @@ Steps:
 1. Make sure your Quest2 device and computer are on the same network.
 2. Open Webview in SAGE3 on your computer.
 3. Navigate to oculus.com/casting in the Webview.
-4. Login to your Oculus account (a sharable account).
+4. Login to your Oculus account (a shareable account).
 5. Login with the same account on the Quest2 device (You may already be logged in if the device has been in use).
 5. On your device navigate to the Camera icon and click on the Cast Button, select Computer, and start casting.
 6. On your device open any application you wish to use.
