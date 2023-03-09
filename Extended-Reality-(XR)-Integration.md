@@ -14,9 +14,7 @@ The multi-browser support in the Meta Quest Browsers allows more immersion by su
 
 A standalone application to view SAGE3 assets and applications in VR. Currently works on Oculus Quest2 and displays a list of all the open applications and assets on the SAGE3 client it is configured for (Currently configured for dev server). Can view small models of interest in the application. Works for models up to 73 mB. The ability to render bigger models is still a work in progress. Uses VRTK v4 SDK in order to deploy the application from Unity to Quest2.  
 
-
-![LoadingFirstModelinVR](https://user-images.githubusercontent.com/19904581/224098432-d9b654c0-8250-4d24-9633-e748a45e51ca.jpg)
-
+![dnamolecule](https://user-images.githubusercontent.com/19904581/224168828-3b3a0a2d-2505-43f1-96d5-96bf52bceea3.jpg)
 
 ### SAGE3 Webview Testing with Quest2
 
