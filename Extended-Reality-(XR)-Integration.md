@@ -20,16 +20,18 @@ A standalone application to view SAGE3 assets and applications in VR. Currently 
 
 ### SAGE3 Webview Testing with Quest2
 
+We can directly stream our Quest2 content into SAGE3 web view using the steps below.
+
 Steps:
-1. Make sure your Quest2 device and computer are on the same network.
-2. Open Webview in SAGE3 on your computer.
+1. Make sure the Quest2 device and computer are on the same network.
+2. Open Webview in SAGE3 on the computer.
 3. Navigate to oculus.com/casting in the Webview.
 4. Login to your Oculus account (a shareable account).
 5. Login with the same account on the Quest2 device (You may already be logged in if the device has been in use).
 5. On your device navigate to the Camera icon and click on the Cast Button, select Computer, and start casting.
 6. On your device open any application you wish to use.
 
-The content will now be streamed into SAGE3. Anybody who can log in to the Oculus account with the same credentials can now view it on their SAGE3 board.
+The content will now be streamed into SAGE3. Anybody who can log in to the Oculus account with the same credentials can now view the Quest2 content on their SAGE3 board.
 
 ## Unity Applications with SAGE3 API Integration
 A series of [example applications](https://github.com/SAGE-3/sageCSharpUnityAPI) are available using the wsSAGE C# API to connect to a SAGE3 server and both retrieve information about specific SAGE3 rooms, boards, assets, and running applications as well as sending information back to a SAGE3 server to interact with a board or specific applications.
