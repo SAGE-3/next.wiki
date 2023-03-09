@@ -32,6 +32,7 @@ Steps:
 6. On your device open any application you wish to use.
 
 The content will now be streamed into SAGE3. Anybody who can log in to the Oculus account with the same credentials can now view the Quest2 content on their SAGE3 board.
+![webviewcast](https://user-images.githubusercontent.com/19904581/224113203-d426338e-e737-4e30-bed5-da7ef81ed77d.png)
 
 ## Unity Applications with SAGE3 API Integration
 A series of [example applications](https://github.com/SAGE-3/sageCSharpUnityAPI) are available using the wsSAGE C# API to connect to a SAGE3 server and both retrieve information about specific SAGE3 rooms, boards, assets, and running applications as well as sending information back to a SAGE3 server to interact with a board or specific applications.
