@@ -31,7 +31,8 @@ Steps:
 5. On your device navigate to the Camera icon and click on the Cast Button, select Computer, and start casting.
 6. On your device open any application you wish to use.
 
-The content will now be streamed into SAGE3. Anybody who can log in to the Oculus account with the same credentials can now view the Quest2 content on their SAGE3 board.
+The content will now be streamed into SAGE3. Anybody who can log in to the Oculus account with the same credentials within SAGE3 webview can now view the Quest2 content on their SAGE3 board.
+
 ![webviewcast](https://user-images.githubusercontent.com/19904581/224113203-d426338e-e737-4e30-bed5-da7ef81ed77d.png)
 
 ## Unity Applications with SAGE3 API Integration
