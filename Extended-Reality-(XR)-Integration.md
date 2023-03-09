@@ -11,9 +11,11 @@ The Quest controllers can be used to navigate and interact with SAGE2 rooms and 
 The multi-browser support in the Meta Quest Browsers allows more immersion by surrounding the user in up to three different SAGE3 boards at a time.
 
 ### Streaming VR to SAGE3
-[Ashwini]
 
-A standalone application to view SAGE3 assets and applications in VR. Currently works on Oculus Quest2 and displays all the open applications and assets on the SAGE3 client it is configured for (Currently configured for dev server). Uses VRTK v4 SDK inorder to deploy the application from Unity to Quest2.
+A standalone application to view SAGE3 assets and applications in VR. Currently works on Oculus Quest2 and displays a list of all the open applications and assets on the SAGE3 client it is configured for (Currently configured for dev server). Can view small models of interest in the application. The ability to render bigger models is still a work in progress. Uses VRTK v4 SDK in order to deploy the application from Unity to Quest2.  
+
+![Sage3Quest2ModelLoading](https://user-images.githubusercontent.com/19904581/224098054-a7105003-c941-44c9-aa8e-73fd1ce52f46.jpg)
+
 
 ## Unity Applications with SAGE3 API Integration
 A series of [example applications](https://github.com/SAGE-3/sageCSharpUnityAPI) are available using the wsSAGE C# API to connect to a SAGE3 server and both retrieve information about specific SAGE3 rooms, boards, assets, and running applications as well as sending information back to a SAGE3 server to interact with a board or specific applications.
