@@ -1,12 +1,12 @@
 ## Applications Supported
 Board content is a collection of SAGE3 application windows. Every window is of a specific application type and contains an internal state in line with the purpose of the app, for example,  a stickie note window state holds the text on the stickie, the font size, and the color of the stickie, while a pdf window holds a url to the file it is showing, the index of the current page etc. This state is mostly synchronized across SAGE3 clients, however, some applications may support local changes that should not synchronize, such as the muting/unmuting of audio on a video player. Users control the application state either directly in the app window or via an application specific toolbar. Toolbars are contextual to specific app windows and only appear when a window is in focus (the user selected it with a click). Toolbars do not scale with the board zoom level and will hover near the selected window, either above or below its position. Toolbars always include buttons to Zoom to app, Duplicate app, and Close app. See some Toolbar examples below:
 
-<img width="224" alt="image1" src="https://user-images.githubusercontent.com/13429117/224425890-e565d98a-0cd8-48fe-b589-cbf9e4eb7096.png">
-<img width="559" alt="image6" src="https://user-images.githubusercontent.com/13429117/224425922-cf5a9c33-d20f-4a0c-a373-7c0963792e6a.png">
-<img width="481" alt="image12" src="https://user-images.githubusercontent.com/13429117/224425938-8d435330-c731-43eb-97d0-6fc1a5d370f2.png">
-<img width="368" alt="image14" src="https://user-images.githubusercontent.com/13429117/224425978-08348395-50af-4674-bf16-6dfbad83ce15.png">
-<img width="163" alt="image13" src="https://user-images.githubusercontent.com/13429117/224425952-62f65e4e-cc52-4dfa-9ae8-42db5b7d2e18.png">
-<img width="532" alt="image22" src="https://user-images.githubusercontent.com/13429117/224426016-65e16e68-440b-4bec-ae54-9ad33b0e8ad2.png">
+<img width="110" alt="image1" src="https://user-images.githubusercontent.com/13429117/224425890-e565d98a-0cd8-48fe-b589-cbf9e4eb7096.png">
+<img width="270" alt="image6" src="https://user-images.githubusercontent.com/13429117/224425922-cf5a9c33-d20f-4a0c-a373-7c0963792e6a.png">
+<img width="240" alt="image12" src="https://user-images.githubusercontent.com/13429117/224425938-8d435330-c731-43eb-97d0-6fc1a5d370f2.png">
+<img width="180" alt="image14" src="https://user-images.githubusercontent.com/13429117/224425978-08348395-50af-4674-bf16-6dfbad83ce15.png">
+<img width="80" alt="image13" src="https://user-images.githubusercontent.com/13429117/224425952-62f65e4e-cc52-4dfa-9ae8-42db5b7d2e18.png">
+<img width="265" alt="image22" src="https://user-images.githubusercontent.com/13429117/224426016-65e16e68-440b-4bec-ae54-9ad33b0e8ad2.png">
 
 
 
@@ -30,8 +30,8 @@ In addition, here are implicit applications initiated by dragging and dropping f
 * _**GeoJSON View**_: Loads the content of a GeoJSON file on a Leaflet application.
 * _**Jupyter Lab**_: Shows .IPYNB files (computational notebooks). Use of Jupyter Lab on the front end of SAGE3 is being phased out in favor of SageCells.
 * _**CSVViewer**_: Shows a table representing an uploaded .CSV file
-<img width="650" alt="image3" src="https://user-images.githubusercontent.com/13429117/224427041-192ec01e-ea0e-4efb-a063-01a03d377b34.png">
-<img width="752" alt="image4" src="https://user-images.githubusercontent.com/13429117/224427051-19f84197-656a-4d66-87cd-8b43cda4c98f.png">
+<img width="325" alt="image3" src="https://user-images.githubusercontent.com/13429117/224427041-192ec01e-ea0e-4efb-a063-01a03d377b34.png">
+<img width="375" alt="image4" src="https://user-images.githubusercontent.com/13429117/224427051-19f84197-656a-4d66-87cd-8b43cda4c98f.png">
 
 
 Window and Application Manipulation
