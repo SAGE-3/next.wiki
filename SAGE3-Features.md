@@ -49,14 +49,14 @@ In the SAGE3 beta release, boards are controlled using flexible widget panels th
 ![image15](https://user-images.githubusercontent.com/13429117/224428196-f56973fc-c58f-4e79-9e0b-4d88c8bf167e.png)
 
 
-* Annotation Panel: SAGE3 boards include an annotation layer. Users can select a color out of 9 available options and click-drag to draw freely in the board space. Users can erase their own lines, erase all annotation lines, or click on the screen shot button to capture their current view.
+* _**Annotation Panel**_: SAGE3 boards include an annotation layer. Users can select a color out of 9 available options and click-drag to draw freely in the board space. Users can erase their own lines, erase all annotation lines, or click on the screen shot button to capture their current view.
 * Users Panel: This menu consists of avatars representing all users currently viewing the board. The avatars indicate whether the user is of type ‘wall’ (shown as a colorful square), or ‘client’ (colorful circle). When clicking on one of the avatars in the menu, users can select to:
-* * Show Cursor - jumps the user’s view to be centered around the cursor of the avatar’s user
-* * Show View - jumps the user's view to the cursor of the avatar’s user and also tries to adjust the zoom level so that the user’s view is as close as possible to the avatar’s user’s view.
-* * Follow - similar to show view, but stay persistent as the followed user moves about the board. When activated, follow mode is indicated with a change of the avatar to an eye icon.
-* * Unfollow (if following) - will stop follow mode.
-* Applications Panel: This menu shows the SAGE3 supported applications. Users can use it to launch applications. See the list of supported applications above.
-* Navigation Panel: The Navigation panel includes a mini-map showing a simplified representation of the app windows on the board along with various navigation related functions:
+ * Show Cursor - jumps the user’s view to be centered around the cursor of the avatar’s user
+ * Show View - jumps the user's view to the cursor of the avatar’s user and also tries to adjust the zoom level so that the user’s view is as close as possible to the avatar’s user’s view.
+ * Follow - similar to show view, but stay persistent as the followed user moves about the board. When activated, follow mode is indicated with a change of the avatar to an eye icon.
+ * Unfollow (if following) - will stop follow mode.
+* _**Applications Panel**_: This menu shows the SAGE3 supported applications. Users can use it to launch applications. See the list of supported applications above.
+* _**Navigation Panel**_: The Navigation panel includes a mini-map showing a simplified representation of the app windows on the board along with various navigation related functions:
 * * Zoom in/Zoom out buttons along with a label showing the current zoom value
 * * Button for clearing all apps on the board
 * * A “Show all apps” button that will adjust the zoom and position of the view so it contains in its bounds all of the apps on the board
