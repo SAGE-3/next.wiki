@@ -72,17 +72,21 @@ In the SAGE3 beta release, boards are controlled using flexible widget panels th
 * _**Plugins Panel**_: The Plugin panel is a mimic of the application panel in that it allows launching applications, however, while the application panel is dedicated to native SAGE3 applications, plugins are external web-based applications that can be uploaded to SAGE3 by any user from the User Menu Plugins feature.
 
 In addition, to the applications and widgets, the board includes:
-Info: The top-left corner of the board displays the names of the current server, room, and board and, for convenience, the top-right displays a clock (local time at the client’s location)
-User Menu: The User Menu is permanently attached to the bottom-left corner of the board and will include the name of the user as it was entered to the system.
+* _**Info**_: The top-left corner of the board displays the names of the current server, room, and board and, for convenience, the top-right displays a clock (local time at the client’s location)
+* _**User Menu**_: The User Menu is permanently attached to the bottom-left corner of the board and will include the name of the user as it was entered to the system.
+<img width="241" alt="image28" src="https://user-images.githubusercontent.com/13429117/224429373-746c7af2-f140-4966-a933-317f21730e70.png">
+<img width="450" alt="image9" src="https://user-images.githubusercontent.com/13429117/224429406-b423960b-f91b-4c1f-a7da-31d53241c2d4.png">
+<img width="571" alt="image5" src="https://user-images.githubusercontent.com/13429117/224429433-2b07e677-59d7-43d4-8359-115580f7fe13.png">
 
 The User Menu includes the following features:
-Edit your user Account. Currently, editable properties are: user name, user color, user type (Client or Wall, will determine the shape of the avatar, circle or square respectively, and whether to display a bounding box of the view on the board, which is unique to a Wall.) It will also indicate if you are logged in (show your email) or are identified as a guest.
-Plugin feature allows every user to add an external web-based application to sage. From this button the user will be able to upload, manage, and remove plugins associated with them.
-“Dark/Light mode” will flip the general visuals of the SAGE3 program between dark and light.
-Copy Board Link will copy to the computer’s pasteboard a full SAGE3 url which includes the “sage3://” directive to open the SAGE3 program, the url of the server, as well as the unique identifiers of the room and the board. These board links can be easily shared with other users via email to indicate which board to use.
-“Back to Room” will return to the list of rooms with the current room selected.
-“About” button shows some information about the version of SAGE3, its licensing and website.
-Right Click Menu: The SAGE3 beta release currently has a board-level right-click menu (shown here) that appears when clicking an area of the board that does not have an application window. This menu offers some common actions taken from various other panels or menus, and quick application launch. It includes going back to the room, bring controller (will move the main controller to the location of cursor), clear the board, toggle Light/Dark mode, zoom to show all apps on the board, launch a SageCell, a screenshare, a stickie, ot a webview, Reset the view, toggle snap window positions to grid, toggle showing the interface (i.e. main controller and panels), toggle showing app titles. The future purpose of the right click menu might encapsulate board-level AI actions.
+  * Edit your user Account. Currently, editable properties are: user name, user color, user type (Client or Wall, will determine the shape of the avatar, circle or square respectively, and whether to display a bounding box of the view on the board, which is unique to a Wall.) It will also indicate if you are logged in (show your email) or are identified as a guest.
+  * Plugin feature allows every user to add an external web-based application to sage. From this button the user will be able to upload, manage, and remove plugins associated with them.
+  * “Dark/Light mode” will flip the general visuals of the SAGE3 program between dark and light.
+  * Copy Board Link will copy to the computer’s pasteboard a full SAGE3 url which includes the “sage3://” directive to open the SAGE3 program, the url of the server, as well as the unique identifiers of the room and the board. These board links can be easily shared with other users via email to indicate which board to use.
+  * “Back to Room” will return to the list of rooms with the current room selected.
+  * “About” button shows some information about the version of SAGE3, its licensing and website.
+* _**Right Click Menu**_: The SAGE3 beta release currently has a board-level right-click menu (shown here) that appears when clicking an area of the board that does not have an application window. This menu offers some common actions taken from various other panels or menus, and quick application launch. It includes going back to the room, bring controller (will move the main controller to the location of cursor), clear the board, toggle Light/Dark mode, zoom to show all apps on the board, launch a SageCell, a screenshare, a stickie, ot a webview, Reset the view, toggle snap window positions to grid, toggle showing the interface (i.e. main controller and panels), toggle showing app titles. The future purpose of the right click menu might encapsulate board-level AI actions.
+<img width="375" alt="image19" src="https://user-images.githubusercontent.com/13429117/224429633-917fd21f-775d-4f02-91ee-abdcced53f26.png">
 
 Notifications: Various actions will trigger notifications in the form of a little textual message at the bottom-center of the board (commonly called “Toasts” by UI designers) that disappear after a few seconds have elapsed.
 
