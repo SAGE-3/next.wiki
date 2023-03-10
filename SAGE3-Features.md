@@ -9,6 +9,7 @@ Board content is a collection of SAGE3 application windows. Every window is of a
 <img width="532" alt="image22" src="https://user-images.githubusercontent.com/13429117/224426016-65e16e68-440b-4bec-ae54-9ad33b0e8ad2.png">
 
 
+
 The SAGE3 beta release has the following applications available:  
 * Web browser: An embedded webviewer where users provide URLs and interact with the respective pages. Our webview implementation supports synchronization of URLs. 
 * Sticky Note (also known as Quick Note or Post-It Note): Application for text entry, in which the user can select one of 8 available colors for a note and type text that resizes automatically to the size of the note. Notes can be downloaded.
@@ -17,8 +18,9 @@ The SAGE3 beta release has the following applications available:
 * Leaflet: A map application. Users can search for a location and pan and zoom across the map.
 * Kernel Dashboard: Application for the management of Python kernels. In this dashboard, users can create new kernels (which can be made private for the user) and see the status of existing kernels.
 * SAGE Cell: Application running Python code that includes an editor and an output panel. The user must select a kernel from the available running kernels to execute the code.
-<img width="890" alt="image18" src="https://user-images.githubusercontent.com/13429117/224426293-660b2d2a-b1f9-40f5-becb-6831a06bb4b1.png">
-<img width="466" alt="image11" src="https://user-images.githubusercontent.com/13429117/224426308-c71980d8-8bf9-4caa-becb-d6ccae461755.png">
+<img width="355" alt="image18" src="https://user-images.githubusercontent.com/13429117/224426293-660b2d2a-b1f9-40f5-becb-6831a06bb4b1.png">
+<img width="220" alt="image11" src="https://user-images.githubusercontent.com/13429117/224426308-c71980d8-8bf9-4caa-becb-d6ccae461755.png">
+
 * ChartMaker: A chat-like interface that uses natural language queries to create charts from csv files.
 
 In addition, here are implicit applications initiated by dragging and dropping files on the board space:
