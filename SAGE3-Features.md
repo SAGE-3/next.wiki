@@ -34,15 +34,17 @@ In addition, here are implicit applications initiated by dragging and dropping f
 <img width="375" alt="image4" src="https://user-images.githubusercontent.com/13429117/224427051-19f84197-656a-4d66-87cd-8b43cda4c98f.png">
 
 
-Window and Application Manipulation
+## Window and Application Manipulation
 In the SAGE3 beta release, in addition to app window’s support for resizing and repositioning, we also support the selection of multiple app windows and manipulating them as a group.
-Window manipulation: SAGE3 group found that using the title bar as a handle for window positioning was not feasible on an infinite canvas with varying zoom levels, therefore, in the current version of SAGE3, a window can be dragged about using its full area as long as it is not in focus. Focused windows are highlighted with a teal outline and have their app toolbar visible around the window periphery. App toolbars are contextual to the type of app and its current state. To unfocus a window, the user can click away on the board, select another application with a click, or hit ESC. Windows can always be resized by placing the cursor near the boundary of the window until a resize cursor appears and dragging to the desired size.
-Window Group manipulation: Using Shift + drag to create a selection box (see below), users can select multiple windows and perform group actions on them. Currently, available actions include repositioning the selected windows (drag and drop to the new location), Zoom to the selected apps, Duplicate the selected apps, Duplicate and move the selected apps to a different board in the same room, and close all the selected apps. 
+* Window manipulation: SAGE3 group found that using the title bar as a handle for window positioning was not feasible on an infinite canvas with varying zoom levels, therefore, in the current version of SAGE3, a window can be dragged about using its full area as long as it is not in focus. Focused windows are highlighted with a teal outline and have their app toolbar visible around the window periphery. App toolbars are contextual to the type of app and its current state. To unfocus a window, the user can click away on the board, select another application with a click, or hit ESC. Windows can always be resized by placing the cursor near the boundary of the window until a resize cursor appears and dragging to the desired size.
+* Window Group manipulation: Using Shift + drag to create a selection box (see below), users can select multiple windows and perform group actions on them. Currently, available actions include repositioning the selected windows (drag and drop to the new location), Zoom to the selected apps, Duplicate the selected apps, Duplicate and move the selected apps to a different board in the same room, and close all the selected apps. 
 Future versions may add more AI service actions that can be applied to the selected group.
+<img width="300" alt="image2" src="https://user-images.githubusercontent.com/13429117/224427711-52cd4784-e3f8-440e-be5d-afecf9a03fc4.png">
 
-AI Manipulation: In SAGE3, all the properties of application windows including their internal state and board position are accessible through the python back-end and can be manipulated via code, for example, using SageCell. Currently, back-end manipulation is used in an “Organize Board” action that will reposition the apps on a given board based on their calculated similarity.
 
-Control Widgets
+* AI Manipulation: In SAGE3, all the properties of application windows including their internal state and board position are accessible through the python back-end and can be manipulated via code, for example, using SageCell. Currently, back-end manipulation is used in an “Organize Board” action that will reposition the apps on a given board based on their calculated similarity.
+
+## Control Widgets
 In the SAGE3 beta release, boards are controlled using flexible widget panels that can be minimized and or positioned anywhere on the board. A single main menu widget is always visible and controls the visibility of 6 other panels: 
 
 
@@ -84,7 +86,7 @@ Right Click Menu: The SAGE3 beta release currently has a board-level right-click
 Notifications: Various actions will trigger notifications in the form of a little textual message at the bottom-center of the board (commonly called “Toasts” by UI designers) that disappear after a few seconds have elapsed.
 
 
-Server/Room/Board Hierarchy
+## Server/Room/Board Hierarchy
 The SAGE3 program now supports several servers that are made public by the SAGE3 group in addition to private SAGE3 servers maintained by community members.
 
 
