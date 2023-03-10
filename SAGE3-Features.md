@@ -49,27 +49,27 @@ In the SAGE3 beta release, boards are controlled using flexible widget panels th
 ![image15](https://user-images.githubusercontent.com/13429117/224428196-f56973fc-c58f-4e79-9e0b-4d88c8bf167e.png)
 
 
-Annotation Panel: SAGE3 boards include an annotation layer. Users can select a color out of 9 available options and click-drag to draw freely in the board space. Users can erase their own lines, erase all annotation lines, or click on the screen shot button to capture their current view.
-Users Panel: This menu consists of avatars representing all users currently viewing the board. The avatars indicate whether the user is of type ‘wall’ (shown as a colorful square), or ‘client’ (colorful circle). When clicking on one of the avatars in the menu, users can select to:
-Show Cursor - jumps the user’s view to be centered around the cursor of the avatar’s user
-Show View - jumps the user's view to the cursor of the avatar’s user and also tries to adjust the zoom level so that the user’s view is as close as possible to the avatar’s user’s view.
-Follow - similar to show view, but stay persistent as the followed user moves about the board. When activated, follow mode is indicated with a change of the avatar to an eye icon.
-Unfollow (if following) - will stop follow mode.
-Applications Panel: This menu shows the SAGE3 supported applications. Users can use it to launch applications. See the list of supported applications above.
-Navigation Panel: The Navigation panel includes a mini-map showing a simplified representation of the app windows on the board along with various navigation related functions:
-Zoom in/Zoom out buttons along with a label showing the current zoom value
-Button for clearing all apps on the board
-A “Show all apps” button that will adjust the zoom and position of the view so it contains in its bounds all of the apps on the board
-“Lock View” button will prevent the panning and zooming functions on the board via drag and scroll, effectively locking the view to avoid accidental view changes
-“Organize Apps” is an AI service we are currently testing, it inspects the content of the board and clusters/relocates apps based on similarity.
-In addition, the mini-map itself also shows the presence of user cursors and view areas, on hover over a window, the title of the window is shown to make it easier to identify apps in the simplified representation, clicking on a window will change your view so it fits in zoom and position to show the clicked app in maximum view. This combination of showing window titles and “jump to” window on click can help with navigation on a cluttered board where the rectangular representation of windows may seem small on the mini-map.
-Assets Panel: The Assets panel provides access to the assets store allocated for the room in which the board resides. 
-Information about the files uploaded to the room includes: filename, file owner (the user who added the file), file type, date modified, when it was added, and the file size. 
-The panel supports searching and sorting through the files.
-Right-click menu on an asset supports copying the url of the asset, downloading it, or deleting it from the room’s assets store.
-Double-clicking an asset will try to launch a copy of it with the default app associated with its file type.
-An “Upload” button provides an alternative upload option in addition to dragging and dropping content, and can also support “Folder uploads”. The assets store does not preserve folder hierarchies, but will recursively upload content from the selected folder.
-Plugins Panel: The Plugin panel is a mimic of the application panel in that it allows launching applications, however, while the application panel is dedicated to native SAGE3 applications, plugins are external web-based applications that can be uploaded to SAGE3 by any user from the User Menu Plugins feature.
+* Annotation Panel: SAGE3 boards include an annotation layer. Users can select a color out of 9 available options and click-drag to draw freely in the board space. Users can erase their own lines, erase all annotation lines, or click on the screen shot button to capture their current view.
+* Users Panel: This menu consists of avatars representing all users currently viewing the board. The avatars indicate whether the user is of type ‘wall’ (shown as a colorful square), or ‘client’ (colorful circle). When clicking on one of the avatars in the menu, users can select to:
+* * Show Cursor - jumps the user’s view to be centered around the cursor of the avatar’s user
+* * Show View - jumps the user's view to the cursor of the avatar’s user and also tries to adjust the zoom level so that the user’s view is as close as possible to the avatar’s user’s view.
+* * Follow - similar to show view, but stay persistent as the followed user moves about the board. When activated, follow mode is indicated with a change of the avatar to an eye icon.
+* * Unfollow (if following) - will stop follow mode.
+* Applications Panel: This menu shows the SAGE3 supported applications. Users can use it to launch applications. See the list of supported applications above.
+* Navigation Panel: The Navigation panel includes a mini-map showing a simplified representation of the app windows on the board along with various navigation related functions:
+* * Zoom in/Zoom out buttons along with a label showing the current zoom value
+* * Button for clearing all apps on the board
+* * A “Show all apps” button that will adjust the zoom and position of the view so it contains in its bounds all of the apps on the board
+* * “Lock View” button will prevent the panning and zooming functions on the board via drag and scroll, effectively locking the view to avoid accidental view changes
+* * “Organize Apps” is an AI service we are currently testing, it inspects the content of the board and clusters/relocates apps based on similarity.
+* * In addition, the mini-map itself also shows the presence of user cursors and view areas, on hover over a window, the title of the window is shown to make it easier to identify apps in the simplified representation, clicking on a window will change your view so it fits in zoom and position to show the clicked app in maximum view. This combination of showing window titles and “jump to” window on click can help with navigation on a cluttered board where the rectangular representation of windows may seem small on the mini-map.
+* Assets Panel: The Assets panel provides access to the assets store allocated for the room in which the board resides. 
+* * Information about the files uploaded to the room includes: filename, file owner (the user who added the file), file type, date modified, when it was added, and the file size. 
+* * The panel supports searching and sorting through the files.
+* * Right-click menu on an asset supports copying the url of the asset, downloading it, or deleting it from the room’s assets store.
+* * Double-clicking an asset will try to launch a copy of it with the default app associated with its file type.
+* * An “Upload” button provides an alternative upload option in addition to dragging and dropping content, and can also support “Folder uploads”. The assets store does not preserve folder hierarchies, but will recursively upload content from the selected folder.
+* Plugins Panel: The Plugin panel is a mimic of the application panel in that it allows launching applications, however, while the application panel is dedicated to native SAGE3 applications, plugins are external web-based applications that can be uploaded to SAGE3 by any user from the User Menu Plugins feature.
 
 In addition, to the applications and widgets, the board includes:
 Info: The top-left corner of the board displays the names of the current server, room, and board and, for convenience, the top-right displays a clock (local time at the client’s location)
