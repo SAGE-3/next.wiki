@@ -11,25 +11,27 @@ Board content is a collection of SAGE3 application windows. Every window is of a
 
 
 The SAGE3 beta release has the following applications available:  
-* Web browser: An embedded webviewer where users provide URLs and interact with the respective pages. Our webview implementation supports synchronization of URLs. 
-* Sticky Note (also known as Quick Note or Post-It Note): Application for text entry, in which the user can select one of 8 available colors for a note and type text that resizes automatically to the size of the note. Notes can be downloaded.
+* _**Web browser**_: An embedded webviewer where users provide URLs and interact with the respective pages. Our webview implementation supports synchronization of URLs. 
+* _**Sticky Note**_ (also known as Quick Note or Post-It Note): Application for text entry, in which the user can select one of 8 available colors for a note and type text that resizes automatically to the size of the note. Notes can be downloaded.
 * Screen Sharing: Application that prompts the user to select which screen or window to share. SAGE3 supports any number of screen shares, and each screen share can be resized and repositioned anywhere on the board. When a screen share is initiated, SAGE3 creates a notification prompting users to zoom to that app window.
-* Notepad: Application for collaborative formatted text entry. The notepad supports longform text entries with various styles applied to them (color, bold, text alignment, lists etc.) as well as images dropped into the application window. The resulting document can be downloaded as an html file.
-* Leaflet: A map application. Users can search for a location and pan and zoom across the map.
-* Kernel Dashboard: Application for the management of Python kernels. In this dashboard, users can create new kernels (which can be made private for the user) and see the status of existing kernels.
-* SAGE Cell: Application running Python code that includes an editor and an output panel. The user must select a kernel from the available running kernels to execute the code.
+* _**Notepad**_: Application for collaborative formatted text entry. The notepad supports longform text entries with various styles applied to them (color, bold, text alignment, lists etc.) as well as images dropped into the application window. The resulting document can be downloaded as an html file.
+* _**Leaflet**_: A map application. Users can search for a location and pan and zoom across the map.
+* _**Kernel Dashboard**_: Application for the management of Python kernels. In this dashboard, users can create new kernels (which can be made private for the user) and see the status of existing kernels.
+* _**SAGE Cell**_: Application running Python code that includes an editor and an output panel. The user must select a kernel from the available running kernels to execute the code.
 <img width="355" alt="image18" src="https://user-images.githubusercontent.com/13429117/224426293-660b2d2a-b1f9-40f5-becb-6831a06bb4b1.png">
 <img width="220" alt="image11" src="https://user-images.githubusercontent.com/13429117/224426308-c71980d8-8bf9-4caa-becb-d6ccae461755.png">
 
-* ChartMaker: A chat-like interface that uses natural language queries to create charts from csv files.
+* _**ChartMaker**_: A chat-like interface that uses natural language queries to create charts from csv files.
 
 In addition, here are implicit applications initiated by dragging and dropping files on the board space:
-Image View: Shows a JPG, GIF or PNG image. Images can be downloaded.
-Video View: Shows a MOV or MP4 file. Videos can be played, paused and looped. Videos are synchronized across a board, so any display showing that board running the video is synch’ed to the same frame. Videos can be downloaded.
-PDF View: Shows a PDF file. SAGE3 supports multi-page presentation of a PDF file; i.e., a user can indicate that they want to view multiple pages side by side (three pages displayed side-by-side is shown here). Users can move to the next or previous page in the document through the toolbar or keyboard shortcuts. PDFs can be downloaded. 
-GeoJSON View: Loads the content of a GeoJSON file on a Leaflet application.
-Jupyter Lab: Shows .IPYNB files (computational notebooks). Use of Jupyter Lab on the front end of SAGE3 is being phased out in favor of SageCells.
-CSVViewer: Shows a table representing an uploaded .CSV file
+* _**Image View**_: Shows a JPG, GIF or PNG image. Images can be downloaded.
+* _**Video View**_: Shows a MOV or MP4 file. Videos can be played, paused and looped. Videos are synchronized across a board, so any display showing that board running the video is synch’ed to the same frame. Videos can be downloaded.
+* _**PDF View**_: Shows a PDF file. SAGE3 supports multi-page presentation of a PDF file; i.e., a user can indicate that they want to view multiple pages side by side (three pages displayed side-by-side is shown here). Users can move to the next or previous page in the document through the toolbar or keyboard shortcuts. PDFs can be downloaded. 
+* _**GeoJSON View**_: Loads the content of a GeoJSON file on a Leaflet application.
+* _**Jupyter Lab**_: Shows .IPYNB files (computational notebooks). Use of Jupyter Lab on the front end of SAGE3 is being phased out in favor of SageCells.
+* _**CSVViewer**_: Shows a table representing an uploaded .CSV file
+<img width="650" alt="image3" src="https://user-images.githubusercontent.com/13429117/224427041-192ec01e-ea0e-4efb-a063-01a03d377b34.png">
+<img width="752" alt="image4" src="https://user-images.githubusercontent.com/13429117/224427051-19f84197-656a-4d66-87cd-8b43cda4c98f.png">
 
 
 Window and Application Manipulation
