@@ -48,7 +48,7 @@ Future versions may add more AI service actions that can be applied to the selec
 
 ## Control Widgets
 In the SAGE3 beta release, boards are controlled using flexible widget panels that can be minimized and or positioned anywhere on the board. A single main menu widget is always visible and controls the visibility of 6 other panels: 
-<p align="center">![image15](https://user-images.githubusercontent.com/13429117/224428196-f56973fc-c58f-4e79-9e0b-4d88c8bf167e.png)</p>
+<p align="center"><img width="700" alt="image15" src="https://user-images.githubusercontent.com/13429117/224428196-f56973fc-c58f-4e79-9e0b-4d88c8bf167e.png"></p>
 
 
 * _**Annotation Panel**_: SAGE3 boards include an annotation layer. Users can select a color out of 9 available options and click-drag to draw freely in the board space. Users can erase their own lines, erase all annotation lines, or click on the screen shot button to capture their current view.
@@ -95,11 +95,11 @@ In addition, to the applications and widgets, the board includes:
 </p>
 * _**Notifications**_: Various actions will trigger notifications in the form of a little textual message at the bottom-center of the board (commonly called “Toasts” by UI designers) that disappear after a few seconds have elapsed.
 <p align="center">
-<img width="160" alt="image20" src="https://user-images.githubusercontent.com/13429117/224430034-3c2b5590-14a5-4b6e-a1df-a5164ce4829b.png">
+<img width="180" alt="image20" src="https://user-images.githubusercontent.com/13429117/224430034-3c2b5590-14a5-4b6e-a1df-a5164ce4829b.png">
 <img width="180" alt="image7" src="https://user-images.githubusercontent.com/13429117/224429993-2f583eb4-93cd-4036-9e0d-e113495898e8.png">
 <img width="160" alt="image16" src="https://user-images.githubusercontent.com/13429117/224430014-6804ca72-16fa-4340-9d9c-df7ca058f440.png">
 <img width="230" alt="image25" src="https://user-images.githubusercontent.com/13429117/224430093-a3029048-e703-46fb-8cfc-cc7bc0a8ad9b.png">
-<img width="160" alt="image24" src="https://user-images.githubusercontent.com/13429117/224430065-73b6fd75-353d-4423-9161-b80c67e661ad.png">
+<img width="180" alt="image24" src="https://user-images.githubusercontent.com/13429117/224430065-73b6fd75-353d-4423-9161-b80c67e661ad.png">
 </p>
 
 ## Server/Room/Board Hierarchy
