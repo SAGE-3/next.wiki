@@ -98,9 +98,12 @@ In addition, to the applications and widgets, the board includes:
 
 ## Server/Room/Board Hierarchy
 The SAGE3 program now supports several servers that are made public by the SAGE3 group in addition to private SAGE3 servers maintained by community members.
-
+<img width="430" alt="image17" src="https://user-images.githubusercontent.com/13429117/224430472-e1eacbbf-5bfa-44dc-a2c8-a35c986cfd27.png">
+<img width="430" alt="image10" src="https://user-images.githubusercontent.com/13429117/224430491-e9ef1c43-c594-4db2-a7cb-ae110166beef.png">
 
 A bookmarking feature allows users of the SAGE3 client quick access to all bookmarked servers, which by default include the public servers maintained by the SAGE3 group (top left). Users can type a url for a SAGE3 server (for example, if it is private) in an input box (top right), the url will be validated and the user will be directed to that server, where they can choose to add a bookmark for future access.
 
 Once a server is selected, the user is prompted to login either with a 3rd party authentication service or as a guest (bottom left). They are then presented with a list of rooms available to them (some rooms may be private) as well as a list of boards for a given selected room (bottom right).
+<img width="430" alt="image26" src="https://user-images.githubusercontent.com/13429117/224430564-a6f63f94-a47f-4919-81b0-58e57ad812fb.png">
+<img width="430" alt="image8" src="https://user-images.githubusercontent.com/13429117/224430608-a02e045b-5fee-4cec-ab9b-3858608647a4.png">
 
