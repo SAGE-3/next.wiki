@@ -74,11 +74,11 @@ In the SAGE3 beta release, boards are controlled using flexible widget panels th
 In addition, to the applications and widgets, the board includes:
 * _**Info**_: The top-left corner of the board displays the names of the current server, room, and board and, for convenience, the top-right displays a clock (local time at the client’s location)
 * _**User Menu**_: The User Menu is permanently attached to the bottom-left corner of the board and will include the name of the user as it was entered to the system.
-<img width="241" alt="image28" src="https://user-images.githubusercontent.com/13429117/224429373-746c7af2-f140-4966-a933-317f21730e70.png">
-<img width="450" alt="image9" src="https://user-images.githubusercontent.com/13429117/224429406-b423960b-f91b-4c1f-a7da-31d53241c2d4.png">
-<img width="571" alt="image5" src="https://user-images.githubusercontent.com/13429117/224429433-2b07e677-59d7-43d4-8359-115580f7fe13.png">
+<img width="120" alt="image28" src="https://user-images.githubusercontent.com/13429117/224429373-746c7af2-f140-4966-a933-317f21730e70.png">
+<img width="275" alt="image9" src="https://user-images.githubusercontent.com/13429117/224429406-b423960b-f91b-4c1f-a7da-31d53241c2d4.png">
+<img width="280" alt="image5" src="https://user-images.githubusercontent.com/13429117/224429433-2b07e677-59d7-43d4-8359-115580f7fe13.png">
 
-The User Menu includes the following features:
+* The User Menu includes the following features:
   * Edit your user Account. Currently, editable properties are: user name, user color, user type (Client or Wall, will determine the shape of the avatar, circle or square respectively, and whether to display a bounding box of the view on the board, which is unique to a Wall.) It will also indicate if you are logged in (show your email) or are identified as a guest.
   * Plugin feature allows every user to add an external web-based application to sage. From this button the user will be able to upload, manage, and remove plugins associated with them.
   * “Dark/Light mode” will flip the general visuals of the SAGE3 program between dark and light.
@@ -86,9 +86,14 @@ The User Menu includes the following features:
   * “Back to Room” will return to the list of rooms with the current room selected.
   * “About” button shows some information about the version of SAGE3, its licensing and website.
 * _**Right Click Menu**_: The SAGE3 beta release currently has a board-level right-click menu (shown here) that appears when clicking an area of the board that does not have an application window. This menu offers some common actions taken from various other panels or menus, and quick application launch. It includes going back to the room, bring controller (will move the main controller to the location of cursor), clear the board, toggle Light/Dark mode, zoom to show all apps on the board, launch a SageCell, a screenshare, a stickie, ot a webview, Reset the view, toggle snap window positions to grid, toggle showing the interface (i.e. main controller and panels), toggle showing app titles. The future purpose of the right click menu might encapsulate board-level AI actions.
-<img width="375" alt="image19" src="https://user-images.githubusercontent.com/13429117/224429633-917fd21f-775d-4f02-91ee-abdcced53f26.png">
+<img width="350" alt="image19" src="https://user-images.githubusercontent.com/13429117/224429633-917fd21f-775d-4f02-91ee-abdcced53f26.png">
 
-Notifications: Various actions will trigger notifications in the form of a little textual message at the bottom-center of the board (commonly called “Toasts” by UI designers) that disappear after a few seconds have elapsed.
+* _**Notifications**_: Various actions will trigger notifications in the form of a little textual message at the bottom-center of the board (commonly called “Toasts” by UI designers) that disappear after a few seconds have elapsed.
+<img width="160" alt="image20" src="https://user-images.githubusercontent.com/13429117/224430034-3c2b5590-14a5-4b6e-a1df-a5164ce4829b.png">
+<img width="180" alt="image7" src="https://user-images.githubusercontent.com/13429117/224429993-2f583eb4-93cd-4036-9e0d-e113495898e8.png">
+<img width="160" alt="image16" src="https://user-images.githubusercontent.com/13429117/224430014-6804ca72-16fa-4340-9d9c-df7ca058f440.png">
+<img width="230" alt="image25" src="https://user-images.githubusercontent.com/13429117/224430093-a3029048-e703-46fb-8cfc-cc7bc0a8ad9b.png">
+<img width="160" alt="image24" src="https://user-images.githubusercontent.com/13429117/224430065-73b6fd75-353d-4423-9161-b80c67e661ad.png">
 
 
 ## Server/Room/Board Hierarchy
