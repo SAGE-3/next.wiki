@@ -364,6 +364,15 @@ Example JSON Response to GET Assets:
             {
             "dateAdded": "2022-11-29T09:43:03.245Z",
             "dateCreated": "2022-11-29T09:43:03.000Z",
+            "derived":
+                {
+                "aspectRatio": 2.54992076069731,
+                "filename": "dist/apps/homebase/assets/ef889e61-c348-4c03-8a09-3e22cfe2f7d7.PNG",
+                "fullSize": "api/assets/static/ef889e61-c348-4c03-8a09-3e22cfe2f7d7-full.jpg",
+                "height": 631,
+                "url": "api/assets/static/ef889e61-c348-4c03-8a09-3e22cfe2f7d7-201.webp",
+                "width": 1609
+                },
             "destination": "dist/apps/homebase/assets",
             "file": "ef889e61-c348-4c03-8a09-3e22cfe2f7d7.PNG",
             "metadata": "ef889e61-c348-4c03-8a09-3e22cfe2f7d7.PNG.json",
@@ -445,15 +454,47 @@ foreach(Asset asset in assetQuery.data)
     string originalfilename = asset.data.originalfilename;
 
     string owner = asset.data.owner;
-
-    // This is the path you would use to get this asset
     string path = asset.data.path;
-
     string zoom = asset.data.zoom;
     long size = asset.data.size;
 }
 ```
 
+#### Getting a Specific Asset
+Once you have the asset information, you can use the 'asset.data.file' field to create a GET request to get that asset:
+
+```
+[url to server]/api/assets/static/[asset.data.file]
+```
+
+In Unity, you can get an asset using Coroutines:
+
+```C#
+void Start()
+{
+    // Example asset path based on data from an AssetQuery:: 
+    string assetURL = "http://localhost:4200/api/assets/static/098c93dd-cc04-4b3b-92e3-5d40acdaad0b.glb"
+    StartCoroutine("GetAssetFromURL", assetURL);
+}
+
+
+IEnumerator GetAssetFromURL(string assetURL)
+{
+    UnityWebRequest www = UnityWebRequest.Get(assetURL);
+
+    // Sets the authorization header (includes same token used to connect to server)
+    www.SetRequestHeader("Authorization", "Bearer " + token);
+
+    // Sends the request
+    yield return www.SendWebRequest();
+
+    if (www.return == UnityWebRequest.Result.Success)
+    {
+        byte[] assetAsBytes = www.downloadHandler.data;
+        // Convert from byte[] based on what the asset is....
+    }
+}
+```
 
 ### GET Apps
 
