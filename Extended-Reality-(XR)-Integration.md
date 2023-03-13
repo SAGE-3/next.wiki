@@ -280,7 +280,180 @@ Example JSON Response to GET Boards:
 }
 ```
 
+Example of using the wsSAGE C# API to access BoardQuery data (compared to original JSON):
+
+```C#
+BoardQuery boardQuery = (BoardQuery)callbackData;
+
+// Iterate through board list
+foreach(Board board in boardQuery.data)
+{
+    long _createdAt = board._createdAt;
+    string _createdBy = board._createdBy;
+    string _id = board._id;
+    string _updatedBy = board._updatedBy;
+
+    string color = board.data.color;
+    string description = board.data.description;
+    bool isPrivate = board.data.isPrivate;
+    string name = board.data.name;
+    string ownerId = board.data.ownerId;
+    string privatePin = board.data.privatePin;
+    string roomId = board.data.roomId;
+}
+```
+
 ### GET Assets
+Similar to how other GET requests (Board, Room) works.
+
+In the SAGE3 C# API, all GET requests require a callback function that will be called when the response to the GET request is received.
+
+```C#
+// Callbacks from SAGEAPI
+Action<object> getAssetsCallback;
+
+void Start()
+{
+    sageAPI = GetComponent<wsSAGE3>();
+
+    // Assign callbacks to a function
+    getAssetsCallback+= GetAssetsCallback;
+
+    // Send the GET request
+    sageAPI.GetAssets(getAssetsCallback);
+}
+
+void GetAssetsCallback(object callbackData)
+{
+    AssetQuery query = (AssetQuery)callbackData;
+
+    // Iterate through board list
+    foreach(Asset asset in query.data)
+    {
+
+    }
+}
+```
+
+When wsSAGE.GetAssets() is called, it sends a websocket GET request to the SAGE3 server in JSON format:
+
+```JSON
+{
+    "route": "/api/assets/",
+    "method": "GET",
+    "id": "8fa971db-d96e-43a9-ac35-250917954428"
+}
+```
+
+Where "id" is an auto generated GUID string which identifies this GET request. This ID is used to match the GET response with the callback function.
+
+Once the GET Assets response is received, wsSAGE will parse the JSON file into a C# object 'AssetQuery' which is an object representation of the original JSON response. The full list of C# Serializable class objects derived from the JSON responses can be found in ([Assets/wsSAGE/SAGEJsonHelper.cs](https://github.com/SAGE-3/sageCSharpUnityAPI/blob/master/Assets/wsSAGE/SAGEJsonHelper.cs)).
+
+Example JSON Response to GET Assets:
+```JSON
+{
+"data":
+    [
+        {
+        "_createdAt": 1669714984516,
+        "_createdBy": "b25d1553-5937-445a-9490-3ae102c6aad5",
+        "_id": "07bcc7b8-5714-47d2-ab70-5aeeecded01c",
+        "_updatedAt": 1669714984516,
+        "_updatedBy": "b25d1553-5937-445a-9490-3ae102c6aad5",
+        "data":
+            {
+            "dateAdded": "2022-11-29T09:43:03.245Z",
+            "dateCreated": "2022-11-29T09:43:03.000Z",
+            "destination": "dist/apps/homebase/assets",
+            "file": "ef889e61-c348-4c03-8a09-3e22cfe2f7d7.PNG",
+            "metadata": "ef889e61-c348-4c03-8a09-3e22cfe2f7d7.PNG.json",
+            "mimetype": "image/png",
+            "originalfilename": "fig 11.PNG",
+            "owner": "b25d1553-5937-445a-9490-3ae102c6aad5",
+            "path": "dist/apps/homebase/assets/ef889e61-c348-4c03-8a09-3e22cfe2f7d7.PNG",
+            "room": "9e78d7d8-e4f8-4277-969d-3ef35851830c",
+            "size": 1374669
+            }
+        },
+        {
+        "_createdAt": 1668050991683,
+        "_createdBy": "42868120-5230-4355-abf0-234b9490f1b2",
+        "_id": "836b9b01-7649-4b54-950a-eb83cb5ec418",
+        "_updatedAt": 1668050991683,
+        "_updatedBy": "42868120-5230-4355-abf0-234b9490f1b2",
+        "data":
+            {
+            "dateAdded": "2022-11-10T03:29:51.618Z",
+            "dateCreated": "2010-09-29T00:37:20.000Z",
+            "derived":
+                {
+                "aspectRatio": 1.77777777777778,
+                "filename": "f21227e2-1a3e-4704-8d52-e270cc75470a.mov",
+                "fullSize": "/api/assets/static/f21227e2-1a3e-4704-8d52-e270cc75470a.mov",
+                "height": 720,
+                "sizes":
+                    [
+                    ],
+                "url": "/api/assets/static/f21227e2-1a3e-4704-8d52-e270cc75470a.mov",
+                "width": 1280
+                },
+            "destination": "dist/apps/homebase/assets",
+            "file": "f21227e2-1a3e-4704-8d52-e270cc75470a.mov",
+            "metadata": "f21227e2-1a3e-4704-8d52-e270cc75470a.mov.json",
+            "mimetype": "video/quicktime",
+            "originalfilename": "CS527_F2010_P1_gingerabbitHD.mov",
+            "owner": "42868120-5230-4355-abf0-234b9490f1b2",
+            "path": "dist/apps/homebase/assets/f21227e2-1a3e-4704-8d52-e270cc75470a.mov",
+            "room": "1b67064a-d40c-4b0c-a6f6-96322c617bea",
+            "size": 81059467
+            }
+        }
+    ],
+"id": "8fa971db-d96e-43a9-ac35-250917954428",
+"success": true
+}
+```
+
+The example above shows two assets: a .png image and a .mov video.
+
+Example of using the wsSAGE C# API to access RoomQuery data (compared to original JSON):
+
+```C#
+AssetQuery assetQuery = (AssetQuery)callbackData;
+
+// Iterate through asset list
+foreach(Asset asset in assetQuery.data)
+{
+    long _createdAt = asset._createdAt;
+    string _createdBy = asset._createdBy;
+    string _id = asset._id;
+    string _updatedBy = asset._updatedBy;
+
+    string dateAdded = asset.data.dateAdded;
+    string dateCreated = asset.data.dateCreated;
+    string destination = asset.data.destination;
+
+    // This is a SAGE3 generated filename used internally
+    // to uniquely identify this asset
+    // I.e. Would be used to access this file from the server
+    string file = asset.data.file;
+
+    string metadata = asset.data.metadata;
+    string mimetype = asset.data.mimetype;
+
+    // This is the original name of the file uploaded
+    string originalfilename = asset.data.originalfilename;
+
+    string owner = asset.data.owner;
+
+    // This is the path you would use to get this asset
+    string path = asset.data.path;
+
+    string zoom = asset.data.zoom;
+    long size = asset.data.size;
+}
+```
+
 
 ### GET Apps
 
