@@ -1,7 +1,3 @@
----
-sidebar_position: 8
----
-
 # SAGE3 API Usage
 
 ## Introduction
