@@ -14,6 +14,8 @@ In the same file, we define the default values for the state object, which is us
 
 The four values (schema, state, init and name) are mandatory and must be exported. The application generator updates the SAGE3 internal structures to include your application. The list of applications is stored in the `apps.json` file, and the application values are added to the files `apps.ts`, `types.ts`, and `initialValues.ts`.
 
+Here is an example of the `index.ts` file, for an application defining a state variable `count` defined as a number with an initial value of 42:
+
 ```
 import { z } from 'zod';
 
