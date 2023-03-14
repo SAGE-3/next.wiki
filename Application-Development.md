@@ -1,3 +1,5 @@
+# Application Development
+
 ## Getting Started
 
 Applications within SAGE3 are similar to an Application on an Operating System. Within SAGE3 Applications exist on `Boards` and can be manipulated by various clients. There are two types of Applications: Plugin Applications and Integrated Applications.
@@ -13,7 +15,7 @@ Currently the best way to develop a new app for SAGE3 is to use the [@sage3/sage
 
 ## Plugin Application
 
-**IMPORTANT!!**
+**IMPORTANT**
 
 The one key thing to ensure are imports in your distributed `index.html` (assets, scripts, styles, etc.) are referenced with relative paths.
 
@@ -59,13 +61,13 @@ export default defineConfig({
 ```
 
 4. Create you app within the src folder. Vite comes with some boiler plate code to get you started.
-5. (OPTIONAL) Install the [@sage3/sageplugin](https://www.npmjs.com/package/@sage3/sageplugin) library.
+5. (OPTIONAL) Install the [@sage3/sageplugin](https://www.npmjs.com/package/@sage3/sageplugin) library. It provides an API to allow the apps developed this way to communicate with the SAGE3 ecosystem.
 
 ```
 npm install @sage3/sageplugin
 ```
 
-6. (OPTIONAL) Utilize the @sage3/sageplugin library. Here is a basic example:
+6. (OPTIONAL) Utilize the @sage3/sageplugin library to communicate with the SAGE3 ecosystem. Here is a basic example to share the state of a counter across mutiple clients:
 
 ```
 // Import the Package
