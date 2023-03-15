@@ -217,7 +217,7 @@ The data stores list contains the following stores:
 - `PresenceStore` to access the presence collection: list all the currently active users and their settings (current board, cursor position, viewport, etc).
 - SAGE3 internal collections: plugin, twilio, panel, message, etc.
 
-Follows the description of a few common operations exposed by the application and UI stores.
+Follows the description of a few common operations exposed by the application, UI, and asset stores.
 
 ### Application Store
 
@@ -263,3 +263,76 @@ The UIStore is defined in `webstack/libs/frontend/src/lib/stores/ui.ts`. It cont
 - Lasso settings: selected apps, lasso mode, lasso selection, lasso selection rectangle, etc
 - Toolbar and context menu positions
 - etc
+
+For instance:
+```jsx
+  // Retrieve the scale of the board (scale: number)
+  const scale = useUIStore((state) => state.scale);
+  // Get the current board current position (x: number, y:number)
+  const boardPosition = useUIStore((state) => state.boardPosition);
+```
+
+### Asset Store
+
+Get all the assets:
+```jsx
+  // Get all the assets: (assets: Asset[])
+  const assets = useAssetStore((state) => state.assets);
+```
+
+The asset schema is defined as follow:
+```ts
+const schema = z.object({
+  file: z.string(),
+  owner: z.string(),
+  room: z.string(),
+  originalfilename: z.string(),
+  path: z.string(),
+  dateCreated: z.string(),
+  dateAdded: z.string(),
+  mimetype: z.string(),
+  destination: z.string(),
+  size: z.number(),
+  metadata: z.string().optional(),
+  derived: z.union([ExtraImageSchema, ExtraPDFSchema]).optional(),
+});
+```
+
+- file: unique filename based on a UUID
+- Owner: who uploaded the file
+- Room: upload room
+- originalfilename: filename at upload time
+- path: directory
+- dateCreated, dateAdded: dates
+- mimetype: file type in mime standard
+- destination: folder
+- size: size in bytes
+- metadata: contains the name of the JSON metadata file in the server. The data is extracted with `EXIFTool` after upload.
+- derived: contains either data for the ImageViewer or the PDFViewer application.
+
+```ts
+// information for derived images
+export const ExtraImageSchema = z.object({
+  fullSize: z.string(),
+  width: z.number(),
+  height: z.number(),
+  aspectRatio: z.number(),
+  filename: z.string(),
+  url: z.string(),
+  sizes: z.array(ImageInfoSchema), // multiple resolutions
+});
+
+// Each image resolution
+export const ImageInfoSchema = z.object({
+  url: z.string(),
+  format: z.string(),
+  size: z.number(),
+  width: z.number(),
+  height: z.number(),
+  channels: z.number(),
+  premultiplied: z.boolean(),
+});
+
+// Information for PDF file: array of pages with array of images (each page at multiple resolutions)
+export const ExtraPDFSchema = z.array(z.array(ImageInfoSchema));
+```
