@@ -118,7 +118,10 @@ return (
 );
 ```
 
-```
+![Screenshot 2023-03-14 at 6 39 12 PM](https://user-images.githubusercontent.com/5595452/225177995-a4c814e0-ebf4-4fb1-96f6-225ac680b18c.jpg)
+
+
+```text
 Important: do not confuse the SAGE3 state of an application instance and a local state that you can maintain using React (with `useState` for instance). The SAGE3 state is stored in the SAGEBase `application` collection and is shared by all the SAGE3 clients. The local state is maintained by React and is not shared by the other SAGE3 clients. The SAGE3 state is updated by calling the `updateState` function provided by SAGE3. The local state is updated by calling the `useState` function provided by React. This is particularly important when you want to update the state of the application from an input element (text box, slider, etc). It is very easy to create endless cycles of update. For instance, if you update the state of the application from an input element, the application will be re-rendered and the input element will be updated with the new state of the application. This will trigger another update of the state of the application, and so on. To avoid this, you should use the `useEffect` hook to update the state of the application only when the value of the input element changes.
 ```
 
@@ -185,6 +188,9 @@ function ToolbarComponent(props: App): JSX.Element {
   );
 }
 ```
+
+![Screenshot 2023-03-14 at 6 40 12 PM](https://user-images.githubusercontent.com/5595452/225178055-dd01c80a-b371-415e-87de-477457625c14.jpg)
+
 
 ## Data Stores
 
