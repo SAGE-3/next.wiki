@@ -64,7 +64,7 @@ In the following examples, the more SAGE3 API calls will be shown in addition to
 ### Connecting to a SAGE3 Server
 Initial connection to a SAGE3 server is done using the wsSAGE3.cs script found in the [sageCSharpUnityAPI](https://github.com/SAGE-3/sageCSharpUnityAPI). The example APITester.scene will automatically connect to a localhost SAGE3 server using the following command:
 
-```C#
+```csharp
 sageAPI.ConnectToSAGE3("localhost:4200", false);
 ```
 
@@ -84,7 +84,7 @@ client = new WebSocket("ws://localhost:4200/api", headers);
 
 With the 'token' read from token.json which looks like:
 
-```JSON
+```json
 {
     "token": "sampletokentext_abcdefg123456789"
 }
