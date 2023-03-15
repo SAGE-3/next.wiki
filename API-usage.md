@@ -299,8 +299,8 @@ const schema = z.object({
 ```
 
 - file: unique filename based on a UUID
-- Owner: who uploaded the file
-- Room: upload room
+- owner: who uploaded the file
+- room: upload room
 - originalfilename: filename at upload time
 - path: directory
 - dateCreated, dateAdded: dates
