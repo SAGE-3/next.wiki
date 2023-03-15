@@ -74,7 +74,7 @@ In addition to specifying the address and secure flag, you will also need to hav
 
 This API call resolves to a websocket connection request with looks like:
 
-```C#
+```csharp
 // Authorization Header read as a JSON string
 Dictionary<string, string> headers = new Dictionary<string, string>();
 headers.Add("Authorization", "Bearer " + token);
@@ -97,7 +97,7 @@ One of the first GET requests you'll probably want to do after connecting to a S
 
 In the SAGE3 C# API, all GET requests require a callback function that will be called when the response to the GET request is received.
 
-```C#
+```csharp
 // Callbacks from SAGEAPI
 Action<object> getRoomsCallback;
 
@@ -127,7 +127,7 @@ void GetRoomsCallback(object callbackData)
 
 When wsSAGE.GetRooms() is called, it sends a websocket GET request to the SAGE3 server in JSON format:
 
-```JSON
+```json
 {
     "route": "/api/rooms/",
     "method": "GET",
@@ -140,7 +140,7 @@ Where "id" is an auto generated GUID string which identifies this GET request. T
 Once the GET Rooms response is received, wsSAGE will parse the JSON file into a C# object 'RoomQuery' which is an object representation of the original JSON response. The full list of C# Serializable class objects derived from the JSON responses can be found in ([Assets/wsSAGE/SAGEJsonHelper.cs](https://github.com/SAGE-3/sageCSharpUnityAPI/blob/master/Assets/wsSAGE/SAGEJsonHelper.cs)).
 
 Example JSON Response to GET Rooms:
-```JSON
+```json
 {
 "data":
     [
@@ -169,7 +169,7 @@ Example JSON Response to GET Rooms:
 
 Example of using the wsSAGE C# API to access RoomQuery data (compared to original JSON):
 
-```C#
+```csharp
 RoomQuery roomQuery = (RoomQuery)callbackData;
 
 // Iterate through room list
@@ -195,7 +195,7 @@ Very similar to how GET Rooms above works.
 
 In the SAGE3 C# API, all GET requests require a callback function that will be called when the response to the GET request is received.
 
-```C#
+```csharp
 // Callbacks from SAGEAPI
 Action<object> getBoardsCallback;
 
@@ -224,7 +224,7 @@ void GetBoardsCallback(object callbackData)
 
 When wsSAGE.GetBoards() is called, it sends a websocket GET request to the SAGE3 server in JSON format:
 
-```JSON
+```json
 {
     "route": "/api/boards/",
     "method": "GET",
@@ -237,7 +237,7 @@ Where "id" is an auto generated GUID string which identifies this GET request. T
 Once the GET Boards response is received, wsSAGE will parse the JSON file into a C# object 'BoardQuery' which is an object representation of the original JSON response. The full list of C# Serializable class objects derived from the JSON responses can be found in ([Assets/wsSAGE/SAGEJsonHelper.cs](https://github.com/SAGE-3/sageCSharpUnityAPI/blob/master/Assets/wsSAGE/SAGEJsonHelper.cs)).
 
 Example JSON Response to GET Boards:
-```JSON
+```json
 {
 "data":
     [
@@ -282,7 +282,7 @@ Example JSON Response to GET Boards:
 
 Example of using the wsSAGE C# API to access BoardQuery data (compared to original JSON):
 
-```C#
+```csharp
 BoardQuery boardQuery = (BoardQuery)callbackData;
 
 // Iterate through board list
@@ -308,7 +308,7 @@ Similar to how other GET requests (Board, Room) works.
 
 In the SAGE3 C# API, all GET requests require a callback function that will be called when the response to the GET request is received.
 
-```C#
+```csharp
 // Callbacks from SAGEAPI
 Action<object> getAssetsCallback;
 
@@ -337,7 +337,7 @@ void GetAssetsCallback(object callbackData)
 
 When wsSAGE.GetAssets() is called, it sends a websocket GET request to the SAGE3 server in JSON format:
 
-```JSON
+```json
 {
     "route": "/api/assets/",
     "method": "GET",
@@ -350,7 +350,7 @@ Where "id" is an auto generated GUID string which identifies this GET request. T
 Once the GET Assets response is received, wsSAGE will parse the JSON file into a C# object 'AssetQuery' which is an object representation of the original JSON response. The full list of C# Serializable class objects derived from the JSON responses can be found in ([Assets/wsSAGE/SAGEJsonHelper.cs](https://github.com/SAGE-3/sageCSharpUnityAPI/blob/master/Assets/wsSAGE/SAGEJsonHelper.cs)).
 
 Example JSON Response to GET Assets:
-```JSON
+```json
 {
 "data":
     [
@@ -427,7 +427,7 @@ The example above shows two assets: a .png image and a .mov video.
 
 Example of using the wsSAGE C# API to access RoomQuery data (compared to original JSON):
 
-```C#
+```csharp
 AssetQuery assetQuery = (AssetQuery)callbackData;
 
 // Iterate through asset list
@@ -469,7 +469,7 @@ Once you have the asset information, you can use the 'asset.data.file' field to 
 
 In Unity, you can get an asset using Coroutines:
 
-```C#
+```csharp
 void Start()
 {
     // Example asset path based on data from an AssetQuery:: 
