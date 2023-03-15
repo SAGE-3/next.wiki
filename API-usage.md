@@ -5,10 +5,29 @@
 - Before you start, make sure you have the SAGE3 backend running. See [Integrated Application](Application-Development.md#integrated-application) for more information.
 - Use the application generator to create a new application. See [Web development](Application-Development.md#web-development) to scaffold a new application with the associated data schema and various source files.
 - The SAGE3 API is a REST/WS API that is used to communicate with the backend. However, most of the functionality is abstracted away in data stores, containing data and functions to operate on specific collections (user, board, rooms, applications, etc).
+- An application is defined by its state (data values stored in the application) and two components, the application window and its toolbar. The state type is specified through an application schema.
 
-## Application State
+## Application
 
-### Definition
+### Application Components
+
+A SAGE3 application defines two components: the application window defined as `AppComponent` and the application toolbar defined as `ToolbarComponent`. The application window is the main component of the application, and is displayed on the board. The application toolbar is displayed below the application window when the application is selected by the user. Both components receive the application state as a React prop and return a React component (`JSX.Element`). The prop is the full application element from the application collection, and contains the application state, as well as the `_id`, `_createdAt`, `_updatedAt`, `_updatedBy` and `_createdBy` fields.
+
+Both the application window and the toolbar must be exported:
+
+```jsx
+function AppComponent(props: App): JSX.Element {
+  return <> </>;
+}
+
+function ToolbarComponent(props: App): JSX.Element {
+  return <> </>;
+}
+
+export default { AppComponent, ToolbarComponent };
+```
+
+### State Definition
 
 We use the [`zod`](https://github.com/colinhacks/zod) library to define the schema of an application, inside the `index.ts` file. The `zod` library is a TypeScript library that allows us to define a schema for an object, and then use the `z.infer` function to infer the Typescript type of the object. This data type is stored as the `state` type, and is used throughout the application. The use of the `zod` library is not mandatory, but it is recommended to use it to ensure that we can export the application state as a schema that can be used by other languages (python, c#, etc). Zod can describe most data types, including arrays, objects, tuples, unions, intersections, and more.
 
@@ -70,24 +89,6 @@ export const SBSchema = z.object({
 ```
 
 As a developer, you can read the values of the `_id`, `_createdAt`, `_updatedAt`, `_updatedBy` and `_createdBy` fields, but you should not modify them. The `_id` field is used to identify the application instance, and is used by the SAGE3 backend to identify the application instance. The `_createdAt`, `_updatedAt`, `_updatedBy` and `_createdBy` fields are used to track the history of the application instance, and are used by the SAGE3 backend to track the history of the application instance.
-
-### Application Components
-
-A SAGE3 application defines two components: the application window defined as `AppComponent` and the application toolbar defined as `ToolbarComponent`. The application window is the main component of the application, and is displayed on the board. The application toolbar is displayed below the application window when the application is selected by the user. Both components receive the application state as a React prop and return a React component (`JSX.Element`). The prop is the full application element from the application collection, and contains the application state, as well as the `_id`, `_createdAt`, `_updatedAt`, `_updatedBy` and `_createdBy` fields.
-
-Both the application window and the toolbar must be exported:
-
-```jsx
-function AppComponent(props: App): JSX.Element {
-  return <> </>;
-}
-
-function ToolbarComponent(props: App): JSX.Element {
-  return <> </>;
-}
-
-export default { AppComponent, ToolbarComponent };
-```
 
 ### Using the state
 
