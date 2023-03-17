@@ -169,10 +169,9 @@ A user can select a monitor or a window to share. The quality of the video is ad
 Because of the associated costs, a session is limit to 75 minutes by default, but another session can be started right away. When the user sharing the screen leaves the board, the session is automatically closed. The user can also close the session manually.
 Multiple users can share their screen at the same time.
 
-![Screenshot 2023-03-07 at 5 09 27 PM](https://user-images.githubusercontent.com/5595452/223581876-2ea5d696-1293-48f2-a225-df95effd7224.jpg)
+![Screenshot 2023-03-17 at 2 26 39 PM](https://user-images.githubusercontent.com/5595452/226020790-e6ef0b2a-bed7-47c9-80e5-a86b6c289dde.jpg)
 
-![Screenshot 2023-03-07 at 5 10 57 PM](https://user-images.githubusercontent.com/5595452/223581896-d05dcd49-4aef-436d-8ad9-47ad533e0ded.jpg)
-
+![Screenshot 2023-03-17 at 2 27 41 PM](https://user-images.githubusercontent.com/5595452/226020829-d18f17f0-5537-4a15-a5eb-15f7093490be.jpg)
 
 ## Seer
 
