@@ -153,6 +153,8 @@ All kind of HTML/CSS/JS applications can be used. The application plugin is uplo
 
 The computational cell application. Python code can be entered in the cell and executed in a Jupyter kernel in the backend. Other languages possible (R, Julia, etc). The results are displayed in the cell: we support most of the cell output formats such as text, markdown, images, PDF, HTML and plotly. The cell can be resized and moved around the board. The cell is synchronized with all users. The code can be downloaded as a '.py' Python file and uploaded to the asset manager. Opening a Python file from the asset manager will open a new cell with the code. A code cell can be duplicated for quick prototyping. The editor used the powerful [Monaco](https://microsoft.github.io/monaco-editor/) editor.
 
+![sage-cell](https://user-images.githubusercontent.com/5595452/226021566-7db34df1-2997-43dd-b319-c81a93fbcb6d.png)
+
 A user can instatiate many kernels in the backend (using the Kernel panel) and switch each cell to any of the available kernels. Execution can be stopped at any time. The cell can be cleared to remove all the output.
 
 ![Screenshot 2023-03-07 at 4 54 08 PM](https://user-images.githubusercontent.com/5595452/223581841-209af909-8cbb-42f7-9fa8-44aeb55a920e.jpg)
