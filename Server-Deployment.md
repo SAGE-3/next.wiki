@@ -595,8 +595,8 @@ This file allows you to configure your server to your specific needs.
       "callbackURL": "/auth/cilogon/redirect"
     }
   },
-  // Namespace for signing uuid v5 keys. Change to a unique value.
-  "namespace": "XXX"
+  // Namespace for signing UUID v5 keys: generate yours or https://www.uuidtools.com/generate/v4
+  "namespace": "XXXXXXXX-XXXX-XXXX-XXXX-XXXXXXXXXXXX"
 }
 ```
 
@@ -749,10 +749,9 @@ To register, use this link: [CILogon Client Registration](https://cilogon.org/oa
 - **Scopes:** Ensure `openid` and `email` are selected.
 - **Refresh Tokens:** No
 
-After Registering the Client you should be shown a `Client Identifier` and `Client Secret`. 
+After Registering the Client you should be shown a `Client Identifier` and `Client Secret`.
 
 <img src="https://user-images.githubusercontent.com/19752298/222251416-0080d9bb-dbde-4e23-94d0-5a7c10fc5302.PNG" alt="arch-detailed"  height="300" />
-
 
 Copy this down somewhere safe. OpenID OIDC should email you at the `contact email` from above within a day or two to confirm your request has been approved.
 
