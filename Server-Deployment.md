@@ -63,6 +63,9 @@ nvm install v18
 # Open Powershell and switch to WSL
 wsl
 
+# Download the file if not done already
+curl -o SAGE3-1.0-linux-amd64.tgz 'https://drive.google.com/uc?export=download&id=1S6q3y8L0OHQxhF2yLXfmL3rSvH6pZjg9'
+
 # Move the downloaded file to your user's home folder
 mv SAGE3-1.0-linux-amd64.tgz ~
 cd ~
