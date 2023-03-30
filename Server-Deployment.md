@@ -31,7 +31,7 @@ The SAGE3 server can be deployed on a Window, Mac or Linux machine with a fully 
 wsl --install -d Ubuntu-22.04
 ```
 
-3. Install NVM within the WSL subsystem
+3. Install Node.js within the WSL subsystem
 
 ```
 # Open Powershell and switch to WSL
@@ -40,21 +40,12 @@ wsl
 # Ensure Curl is installed
 sudo apt-get install curl
 
-# Curl the NVM Installer
-curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/master/install.sh | bash
-
-# Close Powershell and reopen to verify NVM installed
-command -v nvm
-```
-
-3. Install NodeJS within the WSL subsystem
-
-```
-# Open Powershell and switch to WSL
-wsl
-
-# Install Node v18.xx
-nvm install v18
+# Install Node.js repository
+curl -sL https://deb.nodesource.com/setup_18.x | sudo -E bash -
+# Install Node.js
+sudo apt-get install -y nodejs
+# Test
+node -v
 ```
 
 4. Download the [SAGE3 Linux AMD64 Server Package](https://drive.google.com/uc?export=download&id=1S6q3y8L0OHQxhF2yLXfmL3rSvH6pZjg9) and extract it within the WSL subsystem
