@@ -21,12 +21,7 @@ Provides generic information about the SAGE3 server.
       "port": 443,
       "production": true,
       "version": "1.0.0-beta.2",
-      "logins": [
-        "google",
-        "cilogon",
-        "guest",
-        "jwt"
-      ],
+      "logins": [ "google", "cilogon", "guest", "jwt" ],
       "isSage3": true
     }
     ```
@@ -53,8 +48,8 @@ Provides the current server time since epoch.
   - Status: `200`
   - Body:
     ```json
-     {
-       epoch: 1680640733918
+    {
+        "epoch": 1680641516527
      }
     ```
   - Response Fields:
