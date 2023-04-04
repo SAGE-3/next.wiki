@@ -16,7 +16,7 @@ Provides generic information about the SAGE3 server.
       "port": 443,
       "production": true,
       "version": "1.0.0-beta.2",
-      "logins": [ "google", "cilogon", "guest", "jwt" ],
+      "logins": ["google", "cilogon", "guest", "jwt"],
       "isSage3": true
     }
     ```
@@ -27,8 +27,6 @@ Provides generic information about the SAGE3 server.
     - version (`string`): The version of the SAGE3 server code this server is running.
     - logins (`string[]`): The enabled login strategies this server is running. Ex. ("guest" | "google" | "cilogon" | "jwt")
     - isSage3 (`boolean`): Is this a sage3 server? Used to verify if URL is a SAGE3 server incase you need to check before accessing.
-
----
 
 ## `/api/configuration`
 
@@ -48,11 +46,11 @@ Provides generic information about the SAGE3 server, but is behind authencation 
       "port": 443,
       "production": true,
       "version": "1.0.0-beta.2",
-      "logins": [ "google", "cilogon", "guest", "jwt" ],
+      "logins": ["google", "cilogon", "guest", "jwt"],
       "isSage3": true,
       "namespace": "f44c0a66-f1d4-454a-b1ca-00a49782bc27",
       "token": "79602da798f32f1e",
-      "admins":["johedoe@gmail.com"],
+      "admins": ["johedoe@gmail.com"]
     }
     ```
   - Response Fields:
@@ -64,9 +62,7 @@ Provides generic information about the SAGE3 server, but is behind authencation 
     - isSage3 (`boolean`): Is this a sage3 server? Used to verify if URL is a SAGE3 server incase you need to check before accessing.
     - namespace (`string`): Namespace for signing uuid v5 keys.
     - token (`string`): Token to access JupyterLab.
-    - admins (`string[]`): Array of  user's who have admin rights. (emails)
-
----
+    - admins (`string[]`): Array of user's who have admin rights. (emails)
 
 ## `/api/time`
 
@@ -83,13 +79,11 @@ Provides the current server time since epoch.
   - Body:
     ```json
     {
-        "epoch": 1680641516527
+      "epoch": 1680641516527
     }
     ```
   - Response Fields:
     - epoch (`number`): The Server's current time since epoch. (ms)
-
----
 
 ## `/api/files/:id/:token`
 
@@ -108,34 +102,100 @@ Acccess a file from the server's asset collection using the asset's ID and a UUI
   - Status: `200`
   - Response: The file
 
----
+# Applications
 
-## Collections
+The applications collections
 
-### Applications
+## `/api/apps`
 
-`/api/apps/`
+### `GET`
 
-### Assets
+### `POST`
 
-`/api/assets`
+### `PUT`
 
-### Boards
+### `DELETE`
 
-`/api/boards`
+# Assets
 
-### Message
+The assets collections
 
-`/api/message`
+## `/api/assets`
 
-### Presence
+### `GET`
 
-`/api/presence`
+### `POST`
 
-### Rooms
+### `PUT`
 
-`/api/rooms`
+### `DELETE`
 
-### Users
+# Boards
 
-`/api/users`
+The assets collections
+
+## `/api/boards`
+
+### `GET`
+
+### `POST`
+
+### `PUT`
+
+### `DELETE`
+
+# Message
+
+The message collections
+
+## `/api/message`
+
+### `GET`
+
+### `POST`
+
+### `PUT`
+
+### `DELETE`
+
+# Presence
+
+The presence collections
+
+## `/api/presence`
+
+### `GET`
+
+### `POST`
+
+### `PUT`
+
+### `DELETE`
+
+# Rooms
+
+The rooms collections
+
+## `/api/rooms`
+
+### `GET`
+
+### `POST`
+
+### `PUT`
+
+### `DELETE`
+
+# Users
+
+The users collections
+
+## `/api/users`
+
+### `GET`
+
+### `POST`
+
+### `PUT`
+
+### `DELETE`
