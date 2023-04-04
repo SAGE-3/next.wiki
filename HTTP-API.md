@@ -2,6 +2,7 @@
 
 These endpoints are publicly accessible and provide generic information about the server and access to files with a UUIDv5 token.
 
+---
 ## Endpoint: `/api/info`
 
 Provies generic information about the SAGE3 server.
@@ -32,6 +33,7 @@ Provies generic information about the SAGE3 server.
     - logins (`string[]`): The enabled login strategies this server is running. Ex. ("guest" | "google" | "cilogon" | "jwt")
     - isSage3 (`boolean`): Is this a sage3 server? Used to verify if URL is a SAGE3 server incase you need to check before accessing.
 
+---
 ## Endpoint: `/api/time`
 
 Provies the current server time since epoch.
