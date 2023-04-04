@@ -50,7 +50,7 @@ Provides the current server time since epoch.
     ```json
     {
         "epoch": 1680641516527
-     }
+    }
     ```
   - Response Fields:
     - epoch (`number`): The Server's current time since epoch. (ms)
