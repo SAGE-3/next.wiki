@@ -16,15 +16,19 @@ Provides generic information about the SAGE3 server.
 - Response:
   - Body:
     ```json
-     {
-       serverName: "Chicago",
-       port: 443,
-       production: true,
-       version: "1.0",
-       logins: ['guest', 'google', 'jwt', 'cilogon'],
-       isSage3: true
-     }
-    ```
+{
+  "serverName": "Chicago",
+  "port": 443,
+  "production": true,
+  "version": "1.0.0-beta.2",
+  "logins": [
+    "google",
+    "cilogon",
+    "guest",
+    "jwt"
+  ],
+  "isSage3": true
+}    ```
   - Response Fields:
     - serverName (`string`): The name of the server.
     - port (`number`): The port the server is running on.
