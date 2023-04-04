@@ -53,7 +53,7 @@ Provides the current server time since epoch.
   - Response Fields:
     - epoch (`number`): The Server's current time since epoch. (ms)
 
-### Public Files
+## Public Files
 
 `/api/files/:id/:token`
 
