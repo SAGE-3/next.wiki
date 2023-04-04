@@ -23,8 +23,7 @@ Provides generic information about the SAGE3 server.
       "version": "1.0.0-beta.2",
       "logins": [ "google", "cilogon", "guest", "jwt" ],
       "isSage3": true
-    }
-    ```
+    }```
   - Response Fields:
     - serverName (`string`): The name of the server.
     - port (`number`): The port the server is running on.
