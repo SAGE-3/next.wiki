@@ -1,8 +1,10 @@
-## `/api/info`
+# Info
 
 Provides generic information about the SAGE3 server.
 
-### `GET`
+## `GET`
+
+**`/api/info`**
 
 - Headers: `None required`
 - Authentication: `None required`
@@ -28,11 +30,13 @@ Provides generic information about the SAGE3 server.
     - logins (`string[]`): The enabled login strategies this server is running. Ex. ("guest" | "google" | "cilogon" | "jwt")
     - isSage3 (`boolean`): Is this a sage3 server? Used to verify if URL is a SAGE3 server incase you need to check before accessing.
 
-## `/api/configuration`
+# Configuration
 
 Provides generic information about the SAGE3 server, but is behind authencation so provides a little more detail than `/api/info`
 
-### `GET`
+## `GET`
+
+**`/api/configuration`**
 
 - Headers: `None required`
 - Authentication: `Required`
@@ -64,11 +68,13 @@ Provides generic information about the SAGE3 server, but is behind authencation 
     - token (`string`): Token to access JupyterLab.
     - admins (`string[]`): Array of user's who have admin rights. (emails)
 
-## `/api/time`
+# Time
 
 Provides the current server time since epoch.
 
-### `GET`
+## `GET`
+
+**`/api/time`**
 
 - Headers: `None required`
 - Authentication: `None required`
@@ -85,11 +91,13 @@ Provides the current server time since epoch.
   - Response Fields:
     - epoch (`number`): The Server's current time since epoch. (ms)
 
-## `/api/files/:id/:token`
+# Files
 
 Acccess a file from the server's asset collection using the asset's ID and a UUIDv5 token.
 
-### `GET`
+## `GET`
+
+**`/api/files/:id/:token`**
 
 - Route
   - id: The id of the file.
@@ -106,96 +114,24 @@ Acccess a file from the server's asset collection using the asset's ID and a UUI
 
 The applications collections
 
-## `/api/apps`
+## `GET`
 
-### `GET`
+**`/api/apps`**
 
-### `POST`
+**`/api/apps/:id`**
 
-### `PUT`
+## `POST`
 
-### `DELETE`
+**`/api/apps`**
 
-# Assets
+## `PUT`
 
-The assets collections
+**`/api/apps`**
 
-## `/api/assets`
+**`/api/apps/:id`**
 
-### `GET`
+## `DELETE`
 
-### `POST`
+**`/api/apps`**
 
-### `PUT`
-
-### `DELETE`
-
-# Boards
-
-The assets collections
-
-## `/api/boards`
-
-### `GET`
-
-### `POST`
-
-### `PUT`
-
-### `DELETE`
-
-# Message
-
-The message collections
-
-## `/api/message`
-
-### `GET`
-
-### `POST`
-
-### `PUT`
-
-### `DELETE`
-
-# Presence
-
-The presence collections
-
-## `/api/presence`
-
-### `GET`
-
-### `POST`
-
-### `PUT`
-
-### `DELETE`
-
-# Rooms
-
-The rooms collections
-
-## `/api/rooms`
-
-### `GET`
-
-### `POST`
-
-### `PUT`
-
-### `DELETE`
-
-# Users
-
-The users collections
-
-## `/api/users`
-
-### `GET`
-
-### `POST`
-
-### `PUT`
-
-### `DELETE`
+**`/api/apps/:id`**
