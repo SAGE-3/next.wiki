@@ -1,76 +1,96 @@
-# Generic Non Auth Routes
+# HTTP API
 
 These endpoints are publicly accessible and provide generic information about the server and access to files with a UUIDv5 token.
 
-## Server Info
+## Endpoint: `/api/info`
 
-`/api/info`
+Provies generic information about the SAGE3 server.
 
-`GET`
-Will resposd with a JSON Object with the following information:
+### HTTP Method: `GET`
 
-```
-{
-  serverName: // The name of the server.
-  port: // The port the server is running on
-  production: // Is this server a production or development server?
-  version: // The version of the SAGE3 server code this server is running.
-  logins: // The enabled login strategies this server is running. Ex. ("guest" | "google" | "cilogon" | "jwt")[]
-  isSage3: // Is this a sage3 server? Used to verify the URL is a SAGE3 server incase you need to check before accessing.
-}
-```
+- Headers: `None required`
+- Authentication: `None required`
+- Query Paramters: `None required`
+- Body: `None required`
+- Response:
+  - Body:
+    ```
+     {
+       serverName: "Chicago",
+       port: 443,
+       production: true,
+       version: "1.0",
+       logins: ['guest', 'google', 'jwt', 'cilogon'],
+       isSage3: true
+     }
+    ```
+  - Response Fields:
+    - serverName (`string`): The name of the server.
+    - port (`number`): The port the server is running on.
+    - production (`boolean`): Is this server a production or development server?
+    - version (`string`): The version of the SAGE3 server code this server is running.
+    - logins (`string[]`): The enabled login strategies this server is running. Ex. ("guest" | "google" | "cilogon" | "jwt")
+    - isSage3 (`boolean`): Is this a sage3 server? Used to verify if URL is a SAGE3 server incase you need to check before accessing.
 
-## Server Time
+## Endpoint: `/api/time`
 
-`/api/time`
+Provies the current server time since epoch.
 
-`GET`
+### HTTP Method: `GET`
 
-Will responsd with a JSON object with the following information:
+- Headers: `None required`
+- Authentication: `None required`
+- Query Paramters: `None required`
+- Body: `None required`
+- Response:
+  - Status: `200`
+  - Body:
+    ```
+     {
+       epoch: 1680640733918
+     }
+    ```
+  - Response Fields:
+    - epoch (`number`): The Server's current time since epoch. (ms)
 
-```
-{
-  epoch: // The Server's current time. Epoch time.
-}
-```
+---
 
+### Public Files
 
-## Public Files
 `/api/files/:id/:token`
 
 `GET`
 
-Acccess a file from the server's asset collection using the asset's ID and a  UUIDv5 token.
+Acccess a file from the server's asset collection using the asset's ID and a UUIDv5 token.
 
- ---
+---
 
+## Collections
 
-# Collections
-
-## Applications
+### Applications
 
 `/api/apps/`
 
-## Assets
+### Assets
 
 `/api/assets`
 
-## Boards
+### Boards
 
 `/api/boards`
 
-## Message
+### Message
 
 `/api/message`
 
-## Presence
+### Presence
 
 `/api/presence`
 
-## Rooms
+### Rooms
 
 `/api/rooms`
 
-## Users
+### Users
 
 `/api/users`
