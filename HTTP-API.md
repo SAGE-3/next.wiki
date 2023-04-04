@@ -1,8 +1,8 @@
-## Endpoint: `/api/info`
+## `/api/info`
 
 Provides generic information about the SAGE3 server.
 
-### HTTP Method: `GET`
+### `GET`
 
 - Headers: `None required`
 - Authentication: `None required`
@@ -30,11 +30,11 @@ Provides generic information about the SAGE3 server.
 
 ---
 
-## Endpoint: `/api/configuration`
+## `/api/configuration`
 
 Provides generic information about the SAGE3 server, but is behind authencation so provides a little more detail than `/api/info`
 
-### HTTP Method: `GET`
+### `GET`
 
 - Headers: `None required`
 - Authentication: `Required`
@@ -68,11 +68,11 @@ Provides generic information about the SAGE3 server, but is behind authencation 
 
 ---
 
-## Endpoint: `/api/time`
+## `/api/time`
 
 Provides the current server time since epoch.
 
-### HTTP Method: `GET`
+### `GET`
 
 - Headers: `None required`
 - Authentication: `None required`
@@ -91,11 +91,11 @@ Provides the current server time since epoch.
 
 ---
 
-## Endpoint: `/api/files/:id/:token`
+## `/api/files/:id/:token`
 
 Acccess a file from the server's asset collection using the asset's ID and a UUIDv5 token.
 
-### HTTP Method: `GET`
+### `GET`
 
 - Route
   - id: The id of the file.
