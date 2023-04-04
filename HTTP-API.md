@@ -5,7 +5,7 @@ These endpoints are publicly accessible and provide generic information about th
 ---
 ## Endpoint: `/api/info`
 
-Provies generic information about the SAGE3 server.
+Provides generic information about the SAGE3 server.
 
 ### HTTP Method: `GET`
 
@@ -15,7 +15,7 @@ Provies generic information about the SAGE3 server.
 - Body: `None required`
 - Response:
   - Body:
-    ```
+    ```json
      {
        serverName: "Chicago",
        port: 443,
@@ -36,18 +36,18 @@ Provies generic information about the SAGE3 server.
 ---
 ## Endpoint: `/api/time`
 
-Provies the current server time since epoch.
+Provides the current server time since epoch.
 
 ### HTTP Method: `GET`
 
 - Headers: `None required`
 - Authentication: `None required`
-- Query Paramters: `None required`
+- Query Parameters: `None required`
 - Body: `None required`
 - Response:
   - Status: `200`
   - Body:
-    ```
+    ```json
      {
        epoch: 1680640733918
      }
