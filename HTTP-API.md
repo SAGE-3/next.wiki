@@ -205,7 +205,7 @@ type AppSchema = {
     ```json
     {
       "success": true,
-      "message": "Successfully created documents.",
+      "message": "Successfully retrieved the documents.",
       "data": [
         {
           "_id": "5cbfca4c-3636-47a7-a368-57ebe7443818",
@@ -251,7 +251,7 @@ type AppSchema = {
     ```json
     {
       "success": true,
-      "message": "Successfully created documents.",
+      "message": "Successfully retrieved the document.",
       "data": [
         {
           "_id": "5cbfca4c-3636-47a7-a368-57ebe7443818",
