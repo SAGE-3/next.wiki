@@ -328,10 +328,109 @@ type AppSchema = {
 
 **`/api/apps`**
 
+- Request
+  - credentials: `Required`
+  - headers:
+    ```json
+    {
+      "Accept": "application/json",
+      "Content-Type": "application/json"
+    }
+    ```
+  - body: `{"batch": {id: string, update: AppSchema}[]}`
+- Response:
+  - Status: `200` | `500`
+  - Body:
+    ```json
+    {
+      "success": true,
+      "message": "Successfully updated documents.",
+      "data": true
+    }
+    ```
+    - success (`boolean`): True if the request was successful.
+    - message (`string`): A message about requests success or failure.
+    - data (`boolean`): True if the update was successfull.
+
 **`/api/apps/:id`**
+
+- Route
+  - id: The id of the document to update.
+- Request
+  - credentials: `Required`
+  - headers:
+    ```json
+    {
+      "Accept": "application/json",
+      "Content-Type": "application/json"
+    }
+    ```
+  - body: `AppSchema`
+- Response:
+  - Status: `200` | `500`
+  - Body:
+    ```json
+    {
+      "success": true,
+      "message": "Successfully updated the document.",
+      "data": true
+    }
+    ```
+    - success (`boolean`): True if the request was successful.
+    - message (`string`): A message about requests success or failure.
+    - data (`boolean`): True if the update was successfull.
 
 ### `DELETE`
 
 **`/api/apps`**
 
+- Request
+  - credentials: `Required`
+  - headers:
+    ```json
+    {
+      "Accept": "application/json",
+      "Content-Type": "application/json"
+    }
+    ```
+  - body: `{"batch": string[]}`
+- Response:
+  - Status: `200` | `500`
+  - Body:
+    ```json
+    {
+      "success": true,
+      "message": "Successfully retrieved the documents.",
+      "data": true
+    }
+    ```
+    - success (`boolean`): True if the request was successful.
+    - message (`string`): A message about requests success or failure.
+    - data (`boolean`): If the delete was successfull.
+
 **`/api/apps/:id`**
+
+- Route
+  - id: The id of the document to delete.
+- Request
+  - credentials: `Required`
+  - headers:
+    ```json
+    {
+      "Accept": "application/json",
+      "Content-Type": "application/json"
+    }
+    ```
+- Response:
+  - Status: `200` | `500`
+  - Body:
+    ```json
+    {
+      "success": true,
+      "message": "Successfully retrieved the documents.",
+      "data": true
+    }
+    ```
+    - success (`boolean`): True if the request was successful.
+    - message (`string`): A message about requests success or failure.
+    - data (`boolean`): If the delete was successfull.
