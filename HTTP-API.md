@@ -6,10 +6,8 @@ Provides generic information about the SAGE3 server.
 
 **`/api/info`**
 
-- Headers: `None required`
-- Authentication: `None required`
-- Query Paramters: `None required`
-- Body: `None required`
+- Request
+  - No fields required
 - Response:
   - Body:
     ```json
@@ -22,7 +20,6 @@ Provides generic information about the SAGE3 server.
       "isSage3": true
     }
     ```
-  - Response Fields:
     - serverName (`string`): The name of the server.
     - port (`number`): The port the server is running on.
     - production (`boolean`): Is this server a production or development server?
@@ -32,16 +29,14 @@ Provides generic information about the SAGE3 server.
 
 # Configuration
 
-Provides generic information about the SAGE3 server, but is behind authencation so provides a little more detail than `/api/info`
+Provides generic information about the SAGE3 server, but unlike the `info` endpoint this requires `credentials` since it provides more information.
 
 ## `GET`
 
 **`/api/configuration`**
 
-- Headers: `None required`
-- Authentication: `Required`
-- Query Paramters: `None required`
-- Body: `None required`
+- Request
+  - credentials: `Required`
 - Response:
   - Body:
     ```json
@@ -57,7 +52,6 @@ Provides generic information about the SAGE3 server, but is behind authencation 
       "admins": ["johedoe@gmail.com"]
     }
     ```
-  - Response Fields:
     - serverName (`string`): The name of the server.
     - port (`number`): The port the server is running on.
     - production (`boolean`): Is this server a production or development server?
@@ -76,19 +70,18 @@ Provides the current server time since epoch.
 
 **`/api/time`**
 
-- Headers: `None required`
-- Authentication: `None required`
-- Query Parameters: `None required`
-- Body: `None required`
+- Request
+  - No fields required
 - Response:
-  - Status: `200`
+
   - Body:
+
     ```json
     {
       "epoch": 1680641516527
     }
     ```
-  - Response Fields:
+
     - epoch (`number`): The Server's current time since epoch. (ms)
 
 # Files
@@ -102,35 +95,98 @@ Acccess a file from the server's asset collection using the asset's ID and a UUI
 - Route
   - id: The id of the file.
   - token: A UUIDv5 token.
-- Headers: `None required`
-- Authentication: `None required`
-- Query Paramters: `None required`
-- Body: `None required`
+- Request
+  - No fields required
 - Response:
   - Status: `200`
-  - Response: The file
+  - Response: The file requested.
 
-# Applications
+# Collections
 
-The applications collections
+The various collections within SAGE3.
 
-## `GET`
+The SBDocument is the Document within the actual database. The various collections have their own `types` and are on the `data` property.
+
+```typescript
+type SBDocument<Type extends SBJSON> = {
+  _id: string;
+  _createdAt: number;
+  _createdBy: string;
+  _updatedAt: number;
+  _updatedBy: string;
+  data: Type;
+};
+```
+
+## Applications
+
+The applications collections.
+
+```typescript
+type AppSchema = {
+  title: string;
+  roomId: string;
+  boardId: string;
+  position: Position;
+  size: Size;
+  rotation: Rotation;
+  type: AppName;
+  state: AppState;
+  raised: boolean;
+};
+```
+
+### `POST`
+
+**`/api/apps`**
+
+- Request
+  - credentials: `Required`
+  - headers:
+    ```json
+    {
+      "Accept": "application/json",
+      "Content-Type": "application/json"
+    }
+    ```
+  - body: `AppSchema` OR `{"batch": AppSchema[]}`
+- Response:
+  - Status: `200`
+  - Body:
+    ```json
+    {
+      "success": true,
+      "message": "Successfully created documents.",
+      "data":
+        [
+          {
+            "_id": "5cbfca4c-3636-47a7-a368-57ebe7443818",
+            "_createdAt": 1680553407429,
+            "_createdBy": "d725ada3-cb66-4536-aef0-186f0dcae6ab",
+            "_updatedAt": 1680553407429,
+            "_updatedBy": "d725ada3-cb66-4536-aef0-186f0dcae6ab",
+            "data": SBDocument<AppSchema>[],
+          }
+        ]
+    }
+    ```
+    - success (`boolean`): True if the post was successful.
+    - message (`number`): A message about the success of the operation or why it failed.
+    - data (`SBDocument<AppSchema>[]`): An array of the newly added documents.
+
+### `GET`
 
 **`/api/apps`**
 
 **`/api/apps/:id`**
 
-## `POST`
-
-**`/api/apps`**
-
-## `PUT`
+### `PUT`
 
 **`/api/apps`**
 
 **`/api/apps/:id`**
 
-## `DELETE`
+### `DELETE`
 
 **`/api/apps`**
 
