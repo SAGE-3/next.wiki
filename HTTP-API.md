@@ -132,8 +132,8 @@ type AppSchema = {
   position: { x: number; y: number; z: number };
   size: { width: number; height: number; depth: number };;
   rotation: { x: number; y: number; z: number };;
-  type: AppName; // A dynamic list since new apps can be created for SAGE3
-  state: AppState; // Apps delcare their state schema so depends on the app
+  type: AppName;
+  state: AppState;
   raised: boolean;
 };
 ```
