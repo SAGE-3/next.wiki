@@ -181,9 +181,9 @@ type AppSchema = {
       ]
     }
     ```
-    - success (`boolean`): True if the post was successful.
-    - message (`string`): A message about the success of the operation or why it failed.
-    - data (`SBDocument<AppSchema>[] | undefined`): An array of the newly added documents. In the above example we are showing a `Counter` app with its `state` set to: `{"count": 42}`. If the POST was unsuccesful then this will be undefined.
+    - success (`boolean`): True if the request was successful.
+    - message (`string`): A message about requests success or failure.
+    - data (`SBDocument<AppSchema>[] | undefined`): An array of the newly added documents. In the above example we are showing a `Counter` app with its `state` set to: `{"count": 42}`. If the request was unsuccesful then this will be undefined.
 
 ### `GET`
 
@@ -228,13 +228,101 @@ type AppSchema = {
       ]
     }
     ```
-    - success (`boolean`): True if the post was successful.
-    - message (`string`): A message about the success of the operation or why it failed.
-    - data (`SBDocument<AppSchema>[] | undefined`): An array of the requested documents. If the GET was unsuccesful then this will be undefined.
+    - success (`boolean`): True if the request was successful.
+    - message (`string`): A message about requests success or failure.
+    - data (`SBDocument<AppSchema>[] | undefined`): An array of the requested documents. If the request was unsuccesful then this will be undefined.
 
 **`/api/apps/:id`**
 
-**`/api/apps/?query`**
+- Route
+  - id: The id of the document you are requesting.
+- Request
+  - credentials: `Required`
+  - headers:
+    ```json
+    {
+      "Accept": "application/json",
+      "Content-Type": "application/json"
+    }
+    ```
+- Response:
+  - Status: `200` | `500`
+  - Body:
+    ```json
+    {
+      "success": true,
+      "message": "Successfully created documents.",
+      "data": [
+        {
+          "_id": "5cbfca4c-3636-47a7-a368-57ebe7443818",
+          "_createdAt": 1680553407429,
+          "_createdBy": "d725ada3-cb66-4536-aef0-186f0dcae6ab",
+          "_updatedAt": 1680553407429,
+          "_updatedBy": "d725ada3-cb66-4536-aef0-186f0dcae6ab",
+          "data": {
+            "title": "A Counting App",
+            "roomId": "ec3dcbe8-8e0f-4fa8-89e1-b8c9663eae64",
+            "boardId": "678c900a-e9fd-4448-b370-84aed6bf3766",
+            "position": { "x": 0, "y": 0, "z": 0 },
+            "size": { "width": 300, "height": 300, "depth": 0 },
+            "position": { "x": 0, "y": 0, "z": 0 },
+            "type": "Counter",
+            "state": { "count": 42 },
+            "raised": true
+          }
+        }
+      ]
+    }
+    ```
+    - success (`boolean`): True if the request was successful.
+    - message (`string`): A message about requests success or failure.
+    - data (`SBDocument<AppSchema>[] | undefined`): An array of the requested documents. If the request was unsuccesful then this will be undefined.
+
+**`/api/apps/?query=xyz`**
+
+- Route
+  - query: `roomId | boardId | type`
+- Request
+  - credentials: `Required`
+  - headers:
+    ```json
+    {
+      "Accept": "application/json",
+      "Content-Type": "application/json"
+    }
+    ```
+- Response:
+  - Status: `200` | `500`
+  - Body:
+    ```json
+    {
+      "success": true,
+      "message": "Successfully retrieved documents.",
+      "data": [
+        {
+          "_id": "5cbfca4c-3636-47a7-a368-57ebe7443818",
+          "_createdAt": 1680553407429,
+          "_createdBy": "d725ada3-cb66-4536-aef0-186f0dcae6ab",
+          "_updatedAt": 1680553407429,
+          "_updatedBy": "d725ada3-cb66-4536-aef0-186f0dcae6ab",
+          "data": {
+            "title": "A Counting App",
+            "roomId": "ec3dcbe8-8e0f-4fa8-89e1-b8c9663eae64",
+            "boardId": "678c900a-e9fd-4448-b370-84aed6bf3766",
+            "position": { "x": 0, "y": 0, "z": 0 },
+            "size": { "width": 300, "height": 300, "depth": 0 },
+            "position": { "x": 0, "y": 0, "z": 0 },
+            "type": "Counter",
+            "state": { "count": 42 },
+            "raised": true
+          }
+        }
+      ]
+    }
+    ```
+    - success (`boolean`): True if the request was successful.
+    - message (`string`): A message about requests success or failure.
+    - data (`SBDocument<AppSchema>[] | undefined`): An array of the requested documents. If the request was unsuccesful then this will be undefined.
 
 ### `PUT`
 
