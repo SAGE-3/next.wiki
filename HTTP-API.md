@@ -105,7 +105,7 @@ Acccess a file from the server's asset collection using the asset's ID and a UUI
 
 The various collections within SAGE3.
 
-The SBDocument is the Document within the actual database. The various collections have their own `types` and are on the `data` property.
+The SBDocument is the Document within the actual database collections. Documents are just `JSON` objects with the following structure:
 
 ```typescript
 type SBDocument<Type extends SBJSON> = {
@@ -117,6 +117,8 @@ type SBDocument<Type extends SBJSON> = {
   data: Type;
 };
 ```
+
+The various collections have their own `types` and are on the `data` property.
 
 ## Applications
 
