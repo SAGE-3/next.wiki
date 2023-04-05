@@ -122,18 +122,18 @@ The various collections have their own `types` and are on the `data` property.
 
 ## Applications
 
-The applications collections.
+The applications collection contains all of the server's open applications. Opened applications are apps that are currently visiable on a board somewhere.
 
 ```typescript
 type AppSchema = {
   title: string;
   roomId: string;
   boardId: string;
-  position: Position;
-  size: Size;
-  rotation: Rotation;
-  type: AppName;
-  state: AppState;
+  position: { x: number; y: number; z: number };
+  size: { width: number; height: number; depth: number };;
+  rotation: { x: number; y: number; z: number };;
+  type: AppName; // A dynamic list since new apps can be created for SAGE3
+  state: AppState; // Apps delcare their state schema so depends on the app
   raised: boolean;
 };
 ```
@@ -151,9 +151,9 @@ type AppSchema = {
       "Content-Type": "application/json"
     }
     ```
-  - body: `AppSchema` OR `{"batch": AppSchema[]}`
+  - body: `AppSchema` or `{"batch": AppSchema[]}`
 - Response:
-  - Status: `200`
+  - Status: `200` | `500`
   - Body:
     ```json
     {
@@ -182,14 +182,59 @@ type AppSchema = {
     }
     ```
     - success (`boolean`): True if the post was successful.
-    - message (`number`): A message about the success of the operation or why it failed.
-    - data (`SBDocument<AppSchema>[]`): An array of the newly added documents. In the above example we are showing a `Counter` app with its `state` set to: `{"count": 42}`.
+    - message (`string`): A message about the success of the operation or why it failed.
+    - data (`SBDocument<AppSchema>[] | undefined`): An array of the newly added documents. In the above example we are showing a `Counter` app with its `state` set to: `{"count": 42}`. If the POST was unsuccesful then this will be undefined.
 
 ### `GET`
 
 **`/api/apps`**
 
+- Request
+  - credentials: `Required`
+  - headers:
+    ```json
+    {
+      "Accept": "application/json",
+      "Content-Type": "application/json"
+    }
+    ```
+  - body: `Not Required` or `{"batch": string[]}`
+- Response:
+  - Status: `200` | `500`
+  - Body:
+    ```json
+    {
+      "success": true,
+      "message": "Successfully created documents.",
+      "data": [
+        {
+          "_id": "5cbfca4c-3636-47a7-a368-57ebe7443818",
+          "_createdAt": 1680553407429,
+          "_createdBy": "d725ada3-cb66-4536-aef0-186f0dcae6ab",
+          "_updatedAt": 1680553407429,
+          "_updatedBy": "d725ada3-cb66-4536-aef0-186f0dcae6ab",
+          "data": {
+            "title": "A Counting App",
+            "roomId": "ec3dcbe8-8e0f-4fa8-89e1-b8c9663eae64",
+            "boardId": "678c900a-e9fd-4448-b370-84aed6bf3766",
+            "position": { "x": 0, "y": 0, "z": 0 },
+            "size": { "width": 300, "height": 300, "depth": 0 },
+            "position": { "x": 0, "y": 0, "z": 0 },
+            "type": "Counter",
+            "state": { "count": 42 },
+            "raised": true
+          }
+        }
+      ]
+    }
+    ```
+    - success (`boolean`): True if the post was successful.
+    - message (`string`): A message about the success of the operation or why it failed.
+    - data (`SBDocument<AppSchema>[] | undefined`): An array of the requested documents. If the GET was unsuccesful then this will be undefined.
+
 **`/api/apps/:id`**
+
+**`/api/apps/?query`**
 
 ### `PUT`
 
