@@ -116,12 +116,13 @@ The various collections within SAGE3.
 The SBDocument is the Document within the actual database collections. Documents are just `JSON` objects with the following structure:
 
 ```typescript
-type SBDocument<Type extends SBJSON> = {
+type SBDocument = {
   _id: string;
   _createdAt: number;
   _createdBy: string;
   _updatedAt: number;
   _updatedBy: string;
+  // Type refers to the application specific data type, which extends SBJSON
   data: Type;
 };
 ```
@@ -138,10 +139,10 @@ type AppSchema = {
   roomId: string;
   boardId: string;
   position: { x: number; y: number; z: number };
-  size: { width: number; height: number; depth: number };;
-  rotation: { x: number; y: number; z: number };;
-  type: AppName;
-  state: AppState;
+  size: { width: number; height: number; depth: number };
+  rotation: { x: number; y: number; z: number };
+  type: AppName; // Application name: Counter, Stickie, ...
+  state: AppState; // Application-specific data type
   raised: boolean;
 };
 ```
