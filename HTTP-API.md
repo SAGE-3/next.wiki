@@ -95,7 +95,7 @@ Provides the current server time since epoch.
 
 ## Files
 
-Acccess a file from the server's asset collection using the asset's ID and a UUIDv5 token.
+Acccess a file from the server's asset collection using the asset's ID and a UUIDv5 token. This route is used to make an asset publicly accessible: the developer computes a UUIDv5 token using the asset's ID and a secret key (SAGE3's namespace), and then the client can access the asset using the ID and the token.
 
 ### `/api/files/:id/:token`
 
