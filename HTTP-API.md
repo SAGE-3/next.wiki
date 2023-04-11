@@ -1,8 +1,28 @@
-# Info
+# HTTP API
+
+SAGE3 employs a RESTful API for communication between the client and server. The API is built using [Express](https://expressjs.com/) routers. The API is split into two parts, the `public` and `protected` API. The `public` API is accessible to anyone, while the `private` API requires a valid login or a `JWT` token to access.
+
+- Public API
+  - [Info](#info): Provides generic information about the SAGE3 server.
+  - [Time](#time): Provides the current server time since epoch.
+  - [Files](#files): Download a file asset using a UUID token
+- Protected API
+  - users
+  - assets
+  - apps
+  - boards
+  - rooms
+  - presence
+  - message
+  - plugins
+  - configuration
+  - nlp
+
+## Info
 
 Provides generic information about the SAGE3 server.
 
-## `GET`
+### `GET`
 
 **`/api/info`**
 
@@ -27,11 +47,11 @@ Provides generic information about the SAGE3 server.
     - logins (`string[]`): The enabled login strategies this server is running. Ex. ("guest" | "google" | "cilogon" | "jwt")
     - isSage3 (`boolean`): Is this a sage3 server? Used to verify if URL is a SAGE3 server incase you need to check before accessing.
 
-# Configuration
+## Configuration
 
 Provides generic information about the SAGE3 server, but unlike the `info` endpoint this requires `credentials` since it provides more information.
 
-## `GET`
+### `GET`
 
 **`/api/configuration`**
 
@@ -62,11 +82,11 @@ Provides generic information about the SAGE3 server, but unlike the `info` endpo
     - token (`string`): Token to access JupyterLab.
     - admins (`string[]`): Array of user's who have admin rights. (emails)
 
-# Time
+## Time
 
 Provides the current server time since epoch.
 
-## `GET`
+### `GET`
 
 **`/api/time`**
 
@@ -84,11 +104,11 @@ Provides the current server time since epoch.
 
     - epoch (`number`): The Server's current time since epoch. (ms)
 
-# Files
+## Files
 
 Acccess a file from the server's asset collection using the asset's ID and a UUIDv5 token.
 
-## `GET`
+### `GET`
 
 **`/api/files/:id/:token`**
 
@@ -101,7 +121,7 @@ Acccess a file from the server's asset collection using the asset's ID and a UUI
   - Status: `200`
   - Response: The file requested.
 
-# Collections
+## Collections
 
 The various collections within SAGE3.
 
@@ -120,7 +140,7 @@ type SBDocument<Type extends SBJSON> = {
 
 The various collections have their own `types` and are on the `data` property.
 
-## Applications
+### Applications
 
 The applications collection contains all of the server's open applications. Opened applications are apps that are currently visiable on a board somewhere.
 
@@ -138,7 +158,7 @@ type AppSchema = {
 };
 ```
 
-### `POST`
+#### `POST`
 
 **`/api/apps`**
 
@@ -185,7 +205,7 @@ type AppSchema = {
     - message (`string`): A message about requests success or failure.
     - data (`SBDocument<AppSchema>[] | undefined`): An array of the newly added documents. In the above example we are showing a `Counter` app with its `state` set to: `{"count": 42}`. If the request was unsuccesful then this will be undefined.
 
-### `GET`
+#### `GET`
 
 **`/api/apps`**
 
@@ -324,7 +344,7 @@ type AppSchema = {
     - message (`string`): A message about requests success or failure.
     - data (`SBDocument<AppSchema>[] | undefined`): An array of the requested documents. If the request was unsuccesful then this will be undefined.
 
-### `PUT`
+#### `PUT`
 
 **`/api/apps`**
 
@@ -380,7 +400,7 @@ type AppSchema = {
     - message (`string`): A message about requests success or failure.
     - data (`boolean`): True if the update was successfull.
 
-### `DELETE`
+#### `DELETE`
 
 **`/api/apps`**
 
