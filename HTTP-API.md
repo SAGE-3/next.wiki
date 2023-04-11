@@ -149,6 +149,8 @@ type AppSchema = {
 
 #### `/api/apps`
 
+Creates one or more applications (batch mode).
+
 - Method: `POST`
 - Request
   - credentials: `Required`
@@ -194,6 +196,8 @@ type AppSchema = {
     - data (`SBDocument<AppSchema>[] | undefined`): An array of the newly added documents. In the above example we are showing a `Counter` app with its `state` set to: `{"count": 42}`. If the request was unsuccesful then this will be undefined.
 
 #### `/api/apps`
+
+Returns all of the applications, or a selection of applications (batch mode).
 
 - Method: `GET`
 - Request
@@ -241,6 +245,8 @@ type AppSchema = {
 
 #### `/api/apps/:id`
 
+Returns a single application.
+
 - Method: `GET`
 - Route
   - id: The id of the document you are requesting.
@@ -287,6 +293,8 @@ type AppSchema = {
     - data (`SBDocument<AppSchema>[] | undefined`): An array of the requested documents. If the request was unsuccesful then this will be undefined.
 
 #### `/api/apps/?query=xyz`
+
+Returns a selection of applications based on the room, board or type.
 
 - Method: `GET`
 - Route
@@ -336,6 +344,8 @@ type AppSchema = {
 
 #### `/api/apps`
 
+Modify a series of applications (batch mode).
+
 - Method: `PUT`
 - Request
   - credentials: `Required`
@@ -362,6 +372,8 @@ type AppSchema = {
     - data (`boolean`): True if the update was successfull.
 
 #### `/api/apps/:id`
+
+Modify one single application.
 
 - Method: `PUT`
 - Route
@@ -392,6 +404,8 @@ type AppSchema = {
 
 #### `/api/apps`
 
+Delete a series of applications (batch mode).
+
 - Method: `DELETE`
 - Request
   - credentials: `Required`
@@ -418,6 +432,8 @@ type AppSchema = {
     - data (`boolean`): If the delete was successfull.
 
 **`/api/apps/:id`**
+
+Delete one application.
 
 - Method: `DELETE`
 - Route
