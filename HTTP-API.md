@@ -22,10 +22,9 @@ SAGE3 employs a RESTful API for communication between the client and server. The
 
 Provides generic information about the SAGE3 server.
 
-### `GET`
+### `/api/info`
 
-**`/api/info`**
-
+- Method: `GET`
 - Request
   - No fields required
 - Response:
@@ -51,10 +50,9 @@ Provides generic information about the SAGE3 server.
 
 Provides generic information about the SAGE3 server, but unlike the `info` endpoint this requires `credentials` since it provides more information.
 
-### `GET`
+### `/api/configuration`
 
-**`/api/configuration`**
-
+- Method: `GET`
 - Request
   - credentials: `Required`
 - Response:
@@ -86,10 +84,9 @@ Provides generic information about the SAGE3 server, but unlike the `info` endpo
 
 Provides the current server time since epoch.
 
-### `GET`
+### `/api/time`
 
-**`/api/time`**
-
+- Method: `GET`
 - Request
   - No fields required
 - Response:
@@ -108,10 +105,9 @@ Provides the current server time since epoch.
 
 Acccess a file from the server's asset collection using the asset's ID and a UUIDv5 token.
 
-### `GET`
+### `/api/files/:id/:token`
 
-**`/api/files/:id/:token`**
-
+- Method: `GET`
 - Route
   - id: The id of the file.
   - token: A UUIDv5 token.
@@ -158,10 +154,9 @@ type AppSchema = {
 };
 ```
 
-#### `POST`
+#### `/api/apps`
 
-**`/api/apps`**
-
+- Method: `POST`
 - Request
   - credentials: `Required`
   - headers:
@@ -205,10 +200,9 @@ type AppSchema = {
     - message (`string`): A message about requests success or failure.
     - data (`SBDocument<AppSchema>[] | undefined`): An array of the newly added documents. In the above example we are showing a `Counter` app with its `state` set to: `{"count": 42}`. If the request was unsuccesful then this will be undefined.
 
-#### `GET`
+#### `/api/apps`
 
-**`/api/apps`**
-
+- Method: `GET`
 - Request
   - credentials: `Required`
   - headers:
@@ -252,8 +246,9 @@ type AppSchema = {
     - message (`string`): A message about requests success or failure.
     - data (`SBDocument<AppSchema>[] | undefined`): An array of the requested documents. If the request was unsuccesful then this will be undefined.
 
-**`/api/apps/:id`**
+#### `/api/apps/:id`
 
+- Method: `GET`
 - Route
   - id: The id of the document you are requesting.
 - Request
@@ -298,10 +293,12 @@ type AppSchema = {
     - message (`string`): A message about requests success or failure.
     - data (`SBDocument<AppSchema>[] | undefined`): An array of the requested documents. If the request was unsuccesful then this will be undefined.
 
-**`/api/apps/?query=xyz`**
+#### `/api/apps/?query=xyz`
 
+- Method: `GET`
 - Route
   - query: `roomId | boardId | type`
+  - `type` referes to the application type (e.g. `Counter`, `Stickie`, etc).
 - Request
   - credentials: `Required`
   - headers:
@@ -344,10 +341,9 @@ type AppSchema = {
     - message (`string`): A message about requests success or failure.
     - data (`SBDocument<AppSchema>[] | undefined`): An array of the requested documents. If the request was unsuccesful then this will be undefined.
 
-#### `PUT`
+#### `/api/apps`
 
-**`/api/apps`**
-
+- Method: `PUT`
 - Request
   - credentials: `Required`
   - headers:
@@ -372,8 +368,9 @@ type AppSchema = {
     - message (`string`): A message about requests success or failure.
     - data (`boolean`): True if the update was successfull.
 
-**`/api/apps/:id`**
+#### `/api/apps/:id`
 
+- Method: `PUT`
 - Route
   - id: The id of the document to update.
 - Request
@@ -400,10 +397,9 @@ type AppSchema = {
     - message (`string`): A message about requests success or failure.
     - data (`boolean`): True if the update was successfull.
 
-#### `DELETE`
+#### `/api/apps`
 
-**`/api/apps`**
-
+- Method: `DELETE`
 - Request
   - credentials: `Required`
   - headers:
@@ -430,6 +426,7 @@ type AppSchema = {
 
 **`/api/apps/:id`**
 
+- Method: `DELETE`
 - Route
   - id: The id of the document to delete.
 - Request
