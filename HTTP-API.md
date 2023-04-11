@@ -7,16 +7,8 @@ SAGE3 employs a RESTful API for communication between the client and server. The
   - [Time](#time): Provides the current server time since epoch.
   - [Files](#files): Download a file asset using a UUID token
 - Protected API
-  - users
-  - assets
-  - apps
-  - boards
-  - rooms
-  - presence
-  - message
-  - plugins
-  - configuration
-  - nlp
+  - Collections: users, assets, apps, boards, rooms, presence, message, plugins,
+  - Misc: configuration, nlp
 
 ## Info
 
