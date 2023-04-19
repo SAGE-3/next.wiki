@@ -15,7 +15,7 @@ The multi-browser support in the Meta Quest Browsers allows more immersion by su
 
 ### Streaming VR to SAGE3
 
-A standalone application to view SAGE3 assets and applications in VR. Currently works on Oculus Quest2 and displays a list of all the open applications and assets on the SAGE3 client it is configured for (Currently configured for dev server). Can view small models of interest in the application. Works for models up to 73 mB. The ability to render bigger models is still a work in progress. Uses VRTK v4 SDK in order to deploy the application from Unity to Quest2.  
+A standalone application to view SAGE3 assets and applications in VR. Currently works on Oculus Quest2 and displays a list of all the open applications and assets on the SAGE3 client it is configured for (Currently configured for dev server). Can view small models of interest in the application. Works for models up to 102 mB. The ability to render bigger models is still a work in progress. Uses VRTK v4 SDK in order to deploy the application from Unity to Quest2. We can now use the right controller trigger button on both Quest 1 and Quest 2 devices to interact with the application.
 
 ![dnamolecule](https://user-images.githubusercontent.com/19904581/224168828-3b3a0a2d-2505-43f1-96d5-96bf52bceea3.jpg)
 _Fig. 1: A DNA molecule rendered using the SAGE3 VR application in Quest2_
