@@ -14,6 +14,7 @@ The SAGE3 server can be deployed on a Window, Mac or Linux machine with a fully 
 - Optional services:
   - Google OAuth credentials, for authentication
   - CILogin OAuth credentials, for authentication
+  - Apple with 'Sign in with Apple' credentials, for authentication
   - Twilio API registration, for screen sharing
 
 ## Installation
@@ -543,6 +544,7 @@ This file allows you to configure your server to your specific needs.
     // If you enbable them ensure you add the relevant config information below.
     "strategies": [
       "google",
+      "apple",
       "cilogon",
       "guest",
       "jwt"
@@ -565,6 +567,19 @@ This file allows you to configure your server to your specific needs.
       "routeEndpoint": "/auth/google",
       // Callback URL for the google login
       "callbackURL": "/auth/google/redirect"
+    },
+    // Apple configuration
+    "appleConfig": {
+      // It is the service id name
+      "clientID": "",
+      // Your Apple developer team ID
+      "teamID": "",
+      // Key ID
+      "keyID": "",
+      // Private key file location
+      "privateKeyLocation": "./keys/apple-key.p8",
+      "callbackURL": "/auth/apple/redirect",
+      "routeEndpoint": "/auth/apple"
     },
     // JWT configuration
     "jwtConfig": {
@@ -627,6 +642,7 @@ be99c7f9d29e   redis/redis-stack-server:latest   "redis-server /conf/…"   18 h
 Mode> production
 HTTPS> listening on port 443
 Google Login> Setup done
+Apple Login> Setup done
 JWT> Login setup done
 Guest Login> Setup done
 CILogon Login> Setup done
@@ -724,6 +740,40 @@ Test logging into your SAGE3 server using the `Login with Google` button on the 
 <img src="https://user-images.githubusercontent.com/19752298/220174055-dc242c68-7e7c-4fcc-9b1b-d33d8fefd0ab.png" alt="arch-detailed"  height="300" />
 <br />
 <br />
+
+### Apple Login
+
+- Need an Apple Developer Account: https://developer.apple.com/account
+- Documentation:
+  - Official documentation: "Sign in with Apple JS" https://developer.apple.com/documentation/sign_in_with_apple/sign_in_with_apple_js
+  - Module documentation: https://github.com/ananay/apple-auth/blob/master/SETUP.md
+- You will need several items:
+  - Create a new App ID:
+    - Navigate down to "Capabilities", and select "Sign in with Apple".
+  - Create a service ID
+    - Fill out the details, and click configure on "Sign in with Apple".
+      - "Domains and Subdomains": the hostname of your server (e.g. `sage3.hawaii.edu`)
+      - "Return URLs": the URL called back by Apple after login (e.g. https://sage3.hawaii.edu/auth/apple/redirect)
+  - Create a key:
+    - Go to the "Keys" section in your Developer account and create a key and configure on the "Sign in with Apple" option. Click continue and register. Click on `Download` (your only chance) and rename it `apple-key.p8`.
+- Configuring SAGE3:
+
+```json
+    // Apple configuration
+    "appleConfig": {
+      // This is actually called the "Service ID" that you created in the 'Identifiers' section
+      "clientID": "something com.sage3.blabla",
+      // Your Apple developer team ID: 10-character string, upper-case letters and numbers
+      "teamID": "XXXXXXXXXX",
+      // keyID is the identifier for the private key you generated: 10-character string, upper-case letters and numbers
+      "keyID": "XXXXXXXXXX",
+      // Private key file location that you downloaded
+      "privateKeyLocation": "./keys/apple-key.p8",
+      // The URL that Apple will call back after login, no need to change
+      "callbackURL": "/auth/apple/redirect",
+      "routeEndpoint": "/auth/apple"
+    },
+```
 
 ### CILogon
 
