@@ -758,7 +758,7 @@ Test logging into your SAGE3 server using the `Login with Google` button on the 
     - Go to the "Keys" section in your Developer account and create a key and configure on the "Sign in with Apple" option. Click continue and register. Click on `Download` (your only chance) and rename it `apple-key.p8`.
 - Configuring SAGE3:
 
-```json
+```hjson
     // Apple configuration
     "appleConfig": {
       // This is actually called the "Service ID" that you created in the 'Identifiers' section
