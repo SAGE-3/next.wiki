@@ -751,12 +751,15 @@ Test logging into your SAGE3 server using the `Login with Google` button on the 
   - Create a new App ID:
     - Navigate down to "Capabilities", and select "Sign in with Apple".
     - ![app_id](https://github.com/SAGE-3/next/assets/5595452/ed60b9ea-7a6d-42a9-9b1a-37706bbd16f3)
+    - ![app_id2](https://github.com/SAGE-3/next/assets/5595452/72e63b20-3588-4e89-bf3b-c95e7cff6bd9)
   - Create a service ID
     - Fill out the details, and click configure on "Sign in with Apple".
       - "Domains and Subdomains": the hostname of your server (e.g. `sage3.hawaii.edu`)
       - "Return URLs": the URL called back by Apple after login (e.g. https://sage3.hawaii.edu/auth/apple/redirect)
+      - ![web Authentication Configuration](https://github.com/SAGE-3/next/assets/5595452/0d8ac501-c9ff-4500-80f8-c0820f51bfd9)
   - Create a key:
     - Go to the "Keys" section in your Developer account and create a key and configure on the "Sign in with Apple" option. Click continue and register. Click on `Download` (your only chance) and rename it `apple-key.p8`.
+    - ![key](https://github.com/SAGE-3/next/assets/5595452/488a5f00-86f9-4ee7-9224-028c90a0bded)
 - Configuring SAGE3:
 
 ```json5
