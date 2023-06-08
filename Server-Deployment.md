@@ -750,6 +750,7 @@ Test logging into your SAGE3 server using the `Login with Google` button on the 
 - You will need several items:
   - Create a new App ID:
     - Navigate down to "Capabilities", and select "Sign in with Apple".
+    - ![app_id](https://github.com/SAGE-3/next/assets/5595452/ed60b9ea-7a6d-42a9-9b1a-37706bbd16f3)
   - Create a service ID
     - Fill out the details, and click configure on "Sign in with Apple".
       - "Domains and Subdomains": the hostname of your server (e.g. `sage3.hawaii.edu`)
