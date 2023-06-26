@@ -317,6 +317,9 @@ sudo apt-get install docker.io docker-compose-plugin
 # Add the user to the docker group
 sudo usermod -aG docker [username]
 
+# Create the new group
+newgrp docker
+
 # Close terminal and open a new one
 ```
 
