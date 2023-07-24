@@ -74,13 +74,7 @@ You will need a developer certificate for the operating system you want to targe
 
 ### Mac
 
-Using a combination of `electron-packager`, `electron-notarize`  and `electron-installer-dmg` we can installable binaries (DMG file  containing a signed binary application). This is currently automated using GitHub actions on github.com.
-
-```
-npx electron-osx-sign --type=development --signature-flags=library --hardened-runtime \
-  --entitlements=entitlements.mac.plist --entitlements-inherit=entitlements.mac.plist \
-  SAGE3-darwin-arm64/SAGE3.app
-```
+Using a combination of `electron-packager`, `electron-notarize`, `electron-osx-sign`  and `electron-installer-dmg` we can build installable binaries (DMG file  containing a signed binary application). This is currently automated using GitHub actions on github.com.
 
 We use the `update-electron-app` package to trigger an update check, download and restart.
 Internally, that uses the 'autoUpdater' API from Electron to check for an update.
