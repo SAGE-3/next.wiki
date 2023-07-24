@@ -10,10 +10,10 @@
   - https://sage-3.github.io/pdf/SAGE3-2023b.pdf
 
 - What are the included applications ?
- - https://sage-3.github.io/docs/Applications
+  - https://sage-3.github.io/docs/Applications
 
 - What are the keyboard shortcuts available ?
- - https://sage-3.github.io/docs/Shortcuts
+  - https://sage-3.github.io/docs/Shortcuts
 
 - Where can I download the binary client for my machine?
  - https://sage3.sagecommons.org/?page_id=719
