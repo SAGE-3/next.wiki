@@ -1,0 +1,4 @@
+- Sources
+- Build
+- Sign
+- Deploy
