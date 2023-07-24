@@ -3,7 +3,7 @@
   - The top 'Account' menu item allows to check and change some of your user settings (you display name, your default color, you user type as client or wall, your login authority, and check your login expiration (usually from 1 month to 1 year, depending on the server settings).
 
 - Can I be logged in 2 clients at once ?
-  - yes, you should be able to login in multiple clients at once (for instance, in a classroom setting, you can login on the public display client (wall display, TV, projector) and on your laptop. Then, you can share you laptop to the public display using `screensharing`.  Your `presence` values (pointer, viewport) might temporarily confused if you use both keyboard/mouse.
+  - Yes, you should be able to login in multiple clients at once (for instance, in a classroom setting, you can login on the public display client (wall display, TV, projector) and on your laptop. Then, you can share you laptop to the public display using `screensharing`.  Your `presence` values (pointer, viewport) might temporarily confused if you use both keyboard/mouse.
 
 - How to develop or run the Electron client from sources
   - https://github.com/SAGE-3/next/wiki/Electron-client
