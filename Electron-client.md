@@ -69,7 +69,7 @@ npx electron-packager . --platform=win32 --arch=x64 --icon=s3.ico --overwrite
 ## Sign
 
 To distribute binaries, they should be notarized and signed so they can be installed smoothly on users' machines.
-We provide a series of `build_` scripts, that you can use starting points.
+We provide a series of `build_*` scripts, that you can use starting points.
 You will need a developer certificate for the operating system you want to target (macOS developer certificate, Windows developer certificate, ...).
 
 ### Mac
