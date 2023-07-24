@@ -16,7 +16,7 @@
   - https://sage-3.github.io/docs/Shortcuts
 
 - Where can I download the binary client for my machine?
- - https://sage3.sagecommons.org/?page_id=719
+  - https://sage3.sagecommons.org/?page_id=719
 
 - Can I be logged in 2 clients at once ?
   - Yes, you should be able to login in multiple clients at once (for instance, in a classroom setting, you can login on the public display client (wall display, TV, projector) and on your laptop. Then, you can share you laptop to the public display using `screensharing`.  Your `presence` values (pointer, viewport) might temporarily confused if you use both keyboard/mouse.
