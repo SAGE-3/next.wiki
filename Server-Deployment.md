@@ -117,7 +117,7 @@ cd ~/SAGE3-1.0
 
 # Edit .env file with your preferred editor
 vim .env
-HOST=YOUR_SERVERS_HOST_NAME
+SAGE3_SERVER=YOUR_SERVERS_HOST_NAME
 FUNCX_SDK_CLIENT_ID= # This can be ignored for now
 FUNCX_SDK_CLIENT_SECRET= # This can be ignored for now
 TOKEN= # token value copied without “” from: configurations/node/keys/token.json
@@ -247,7 +247,7 @@ cd ~/SAGE3-1.0
 
 # Edit .env file with your preferred editor
 vim .env
-HOST=YOUR_SERVERS_HOST_NAME
+SAGE3_SERVER=YOUR_SERVERS_HOST_NAME
 FUNCX_SDK_CLIENT_ID= # This can be ignored for now
 FUNCX_SDK_CLIENT_SECRET= # This can be ignored for now
 TOKEN= # token value copied without “” from: configurations/node/keys/token.json
@@ -420,7 +420,7 @@ cd ~/SAGE3-1.0
 
 # Edit .env file with your preferred editor
 vim .env
-HOST=YOUR_SERVERS_HOST_NAME
+SAGE3_SERVER=YOUR_SERVERS_HOST_NAME
 FUNCX_SDK_CLIENT_ID= # This can be ignored for now
 FUNCX_SDK_CLIENT_SECRET= # This can be ignored for now
 TOKEN= # token value copied without “” from: configurations/node/keys/token.json
