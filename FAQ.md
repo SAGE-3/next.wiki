@@ -57,7 +57,7 @@ Options:
 - GPU recommendations for tiled display wall?
   - AMD: no idea currently
   - Nvidia for 'many displays'
-    - single slot card: 'NVIDIA RTX A4000' ~ $1,000 (because inexpensive, 4 display-port at 4K 120Hz, mosaic)
-    - dual slot 'maximum perf' expensive: 'NVIDIA RTX A6000' or 'NVIDIA RTX A6000/50000/4500/4000 Ada'
+    - single slot card: 'NVIDIA RTX A4000' ~ $1,000 (because inexpensive, 4 display-port at 4K 120Hz, mosaic). 'Ada' version might be around $1,500 (Summer 2023)
+    - dual slot 'maximum perf' expensive: 'NVIDIA RTX A6000' or 'NVIDIA RTX A6000/50000/4500 Ada'
   - Nvidia for a couple of TVs
     - any GeForce should be Ok, 3080, 4080, ...
