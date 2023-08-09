@@ -1,23 +1,3 @@
-- How to logout from the client or switch login account?
-  - You can logout using the bottom left button labelled with your user name: the bottom menu item is the `logout` action.
-  - The top 'Account' menu item allows to check and change some of your user settings (you display name, your default color, you user type as client or wall, your login authority, and check your login expiration (usually from 1 month to 1 year, depending on the server settings).
-
-- What are the main SAGE3 features?
-  - https://sage-3.github.io/docs/SAGE3-Features
-
-- Is there a Quick Start guide?
-  - https://sage-3.github.io/docs/Quick-Start-Guide
-  - https://sage-3.github.io/pdf/SAGE3-2023b.pdf
-
-- What are the included applications?
-  - https://sage-3.github.io/docs/Applications
-
-- What are the keyboard shortcuts available?
-  - https://sage-3.github.io/docs/Shortcuts
-
-- Where can I download the binary client for my machine?
-  - https://sage3.sagecommons.org/?page_id=719
-
 - Can I be logged in 2 clients at once?
   - Yes, you should be able to login in multiple clients at once (for instance, in a classroom setting, you can login on the public display client (wall display, TV, projector) and on your laptop. Then, you can share you laptop to the public display using `screensharing`.  Your `presence` values (pointer, viewport) might temporarily confused if you use both keyboard/mouse.
 
@@ -53,3 +33,31 @@ Options:
   --width <n>                Window width (int) (default: 1061)
   -h, --help                 display help for command
 ```
+
+- How to logout from the client or switch login account?
+  - You can logout using the bottom left button labelled with your user name: the bottom menu item is the `logout` action.
+  - The top 'Account' menu item allows to check and change some of your user settings (you display name, your default color, you user type as client or wall, your login authority, and check your login expiration (usually from 1 month to 1 year, depending on the server settings).
+
+- What are the main SAGE3 features?
+  - https://sage-3.github.io/docs/SAGE3-Features
+
+- Is there a Quick Start guide?
+  - https://sage-3.github.io/docs/Quick-Start-Guide
+  - https://sage-3.github.io/pdf/SAGE3-2023b.pdf
+
+- What are the included applications?
+  - https://sage-3.github.io/docs/Applications
+
+- What are the keyboard shortcuts available?
+  - https://sage-3.github.io/docs/Shortcuts
+
+- Where can I download the binary client for my machine?
+  - https://sage3.sagecommons.org/?page_id=719
+
+- GPU recommendations for tiled display wall?
+  - AMD: no idea currently
+  - Nvidia for 'many displays'
+    - single slot card: 'NVIDIA RTX A4000' ~ $1,000 (because inexpensive, 4 display-port at 4K 120Hz, mosaic)
+    - dual slot 'maximum perf' expensive: 'NVIDIA RTX A6000' or 'NVIDIA RTX A6000/50000/4500/4000 Ada'
+  - Nvidia for a couple of TVs
+    - any GeForce should be Ok, 3080, 4080, ...
