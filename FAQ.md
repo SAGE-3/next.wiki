@@ -1,4 +1,4 @@
-- Is the content of webview (web content) synchronized across clients ?
+**- Is the content of webview (web content) synchronized across clients ?**
   - No, the content is not synchronized (scrolling, navigation, etc).
   - There's a tech-demo of webview streaming working, but not ready for production
 
