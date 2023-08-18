@@ -1,3 +1,7 @@
+- Is the content of webview (web content) synchronized across clients ?
+ - No, the content is not synchronized (scrolling, navigation, etc).
+ - There's a tech-demo of webview streaming working, but not ready for production
+
 - Can I be logged in 2 clients at once?
   - Yes, you should be able to login in multiple clients at once (for instance, in a classroom setting, you can login on the public display client (wall display, TV, projector) and on your laptop. Then, you can share you laptop to the public display using `screensharing`.  Your `presence` values (pointer, viewport) might temporarily confused if you use both keyboard/mouse.
 
