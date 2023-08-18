@@ -5,10 +5,10 @@
 - **Can I be logged in 2 clients at once?**
   - Yes, you should be able to login in multiple clients at once (for instance, in a classroom setting, you can login on the public display client (wall display, TV, projector) and on your laptop. Then, you can share you laptop to the public display using `screensharing`.  Your `presence` values (pointer, viewport) might temporarily confused if you use both keyboard/mouse.
 
-- How to develop or run the Electron client from sources
+- **How to develop or run the Electron client from sources**
   - https://github.com/SAGE-3/next/wiki/Electron-client
 
-- What are the command line arguments for the Electron client
+- **What are the command line arguments for the Electron client**
 ```
 Usage: electron [options]
 
