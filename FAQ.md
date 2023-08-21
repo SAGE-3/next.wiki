@@ -38,27 +38,27 @@ Options:
   -h, --help                 display help for command
 ```
 
-- How to logout from the client or switch login account?
+- **How to logout from the client or switch login account?**
   - You can logout using the bottom left button labelled with your user name: the bottom menu item is the `logout` action.
   - The top 'Account' menu item allows to check and change some of your user settings (you display name, your default color, you user type as client or wall, your login authority, and check your login expiration (usually from 1 month to 1 year, depending on the server settings).
 
-- What are the main SAGE3 features?
+- **What are the main SAGE3 features?**
   - https://sage-3.github.io/docs/SAGE3-Features
 
-- Is there a Quick Start guide?
+- **Is there a Quick Start guide?**
   - https://sage-3.github.io/docs/Quick-Start-Guide
   - https://sage-3.github.io/pdf/SAGE3-2023b.pdf
 
-- What are the included applications?
+- **What are the included applications?**
   - https://sage-3.github.io/docs/Applications
 
-- What are the keyboard shortcuts available?
+- **What are the keyboard shortcuts available?**
   - https://sage-3.github.io/docs/Shortcuts
 
-- Where can I download the binary client for my machine?
+- **Where can I download the binary client for my machine?**
   - https://sage3.sagecommons.org/?page_id=719
 
-- GPU recommendations for tiled display wall?
+- **GPU recommendations for tiled display wall?**
   - AMD: no idea currently
   - Nvidia for 'many displays'
     - single slot card: 'NVIDIA RTX A4000' ~ $1,000 (because inexpensive, 4 display-port at 4K 120Hz, mosaic). 'Ada' version might be around $1,500 (Summer 2023)
