@@ -1,6 +1,6 @@
 # Quick Start Guide
 
-This guide is for beta Version 1.0.0-beta.12 (2023).
+This guide is for version 1.0.8 (2023).
 
 ## PDF
 
