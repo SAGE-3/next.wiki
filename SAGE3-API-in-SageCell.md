@@ -1,31 +1,33 @@
 # SAGE3 API in SageCell
 
-![Screenshot 2023-09-20 at 6 42 20 PM](https://github.com/SAGE-3/next/assets/5595452/c61ac9f2-f09c-4d83-8d7e-7639f49c5a7a)
-
-![Screenshot 2023-09-20 at 6 42 07 PM](https://github.com/SAGE-3/next/assets/5595452/471faf55-be44-471b-bdbe-c0d0b19cfc4e)
-
-![Screenshot 2023-09-20 at 6 39 48 PM](https://github.com/SAGE-3/next/assets/5595452/0a945348-5691-48d8-b18c-b2c3d5cee527)
-
-![Screenshot 2023-09-20 at 6 39 00 PM](https://github.com/SAGE-3/next/assets/5595452/74cba8bd-db69-4534-afc5-2fd952e568b2)
-
-![Screenshot 2023-09-20 at 6 32 22 PM](https://github.com/SAGE-3/next/assets/5595452/746cd300-49e2-4b24-885e-4fcb93ccf33d)
-
-![Screenshot 2023-09-20 at 6 31 19 PM](https://github.com/SAGE-3/next/assets/5595452/bd5fb63b-5446-4990-8e2e-c6bb4fbc7671)
-
-![Screenshot 2023-09-20 at 6 30 27 PM](https://github.com/SAGE-3/next/assets/5595452/e52b129a-5467-4b62-bf7d-755a6cc3174f)
-
-![Screenshot 2023-09-20 at 6 29 37 PM](https://github.com/SAGE-3/next/assets/5595452/26cb28f4-b485-4643-b90f-ec44aa044897)
-
-![Screenshot 2023-09-20 at 6 28 44 PM](https://github.com/SAGE-3/next/assets/5595452/0dea571c-ecff-4fcb-9e61-696d2b6a8571)
-
-![Screenshot 2023-09-20 at 6 28 33 PM](https://github.com/SAGE-3/next/assets/5595452/9dbb89f3-6786-46d4-bd88-52eeca18eb08)
-
-![Screenshot 2023-09-20 at 6 28 22 PM](https://github.com/SAGE-3/next/assets/5595452/a0d62571-a808-414b-a426-8fecea6ddd71)
-
-![Screenshot 2023-09-20 at 6 27 58 PM](https://github.com/SAGE-3/next/assets/5595452/225a24fe-d175-40e8-86ec-f608de65e795)
-
-![Screenshot 2023-09-20 at 6 27 51 PM](https://github.com/SAGE-3/next/assets/5595452/a2bb45ca-0b04-4bba-8aa1-cfa230b5ea52)
+![Screenshot 2023-09-20 at 6 27 36 PM](https://github.com/SAGE-3/next/assets/5595452/e059b5cb-e5e8-4d2e-8a9f-58c12d4fd72c)
 
 ![Screenshot 2023-09-20 at 6 27 43 PM](https://github.com/SAGE-3/next/assets/5595452/33fda038-74f4-43ae-a77a-740eae03c0b6)
 
-![Screenshot 2023-09-20 at 6 27 36 PM](https://github.com/SAGE-3/next/assets/5595452/e059b5cb-e5e8-4d2e-8a9f-58c12d4fd72c)
+![Screenshot 2023-09-20 at 6 27 51 PM](https://github.com/SAGE-3/next/assets/5595452/a2bb45ca-0b04-4bba-8aa1-cfa230b5ea52)
+
+![Screenshot 2023-09-20 at 6 27 58 PM](https://github.com/SAGE-3/next/assets/5595452/225a24fe-d175-40e8-86ec-f608de65e795)
+
+![Screenshot 2023-09-20 at 6 28 22 PM](https://github.com/SAGE-3/next/assets/5595452/a0d62571-a808-414b-a426-8fecea6ddd71)
+
+![Screenshot 2023-09-20 at 6 28 33 PM](https://github.com/SAGE-3/next/assets/5595452/9dbb89f3-6786-46d4-bd88-52eeca18eb08)
+
+![Screenshot 2023-09-20 at 6 28 44 PM](https://github.com/SAGE-3/next/assets/5595452/0dea571c-ecff-4fcb-9e61-696d2b6a8571)
+
+![Screenshot 2023-09-20 at 6 29 37 PM](https://github.com/SAGE-3/next/assets/5595452/26cb28f4-b485-4643-b90f-ec44aa044897)
+
+![Screenshot 2023-09-20 at 6 30 27 PM](https://github.com/SAGE-3/next/assets/5595452/e52b129a-5467-4b62-bf7d-755a6cc3174f)
+
+![Screenshot 2023-09-20 at 6 31 19 PM](https://github.com/SAGE-3/next/assets/5595452/bd5fb63b-5446-4990-8e2e-c6bb4fbc7671)
+
+![Screenshot 2023-09-20 at 6 32 22 PM](https://github.com/SAGE-3/next/assets/5595452/746cd300-49e2-4b24-885e-4fcb93ccf33d)
+
+
+![Screenshot 2023-09-20 at 6 39 00 PM](https://github.com/SAGE-3/next/assets/5595452/74cba8bd-db69-4534-afc5-2fd952e568b2)
+
+![Screenshot 2023-09-20 at 6 39 48 PM](https://github.com/SAGE-3/next/assets/5595452/0a945348-5691-48d8-b18c-b2c3d5cee527)
+
+![Screenshot 2023-09-20 at 6 42 07 PM](https://github.com/SAGE-3/next/assets/5595452/471faf55-be44-471b-bdbe-c0d0b19cfc4e)
+
+![Screenshot 2023-09-20 at 6 42 20 PM](https://github.com/SAGE-3/next/assets/5595452/c61ac9f2-f09c-4d83-8d7e-7639f49c5a7a)
+
