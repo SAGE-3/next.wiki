@@ -8,7 +8,7 @@ The SAGE API is now (partially) exposed in SageCell in Python. That means you ca
 
 The first thing to do is to create a Python kernel to run your code. For this, open the 'Kernel' panel from the main menubar. You can move this panel any where on the board. It also sticks to the sides of the window if you resize the SAGE3 client.
 
-![Screenshot 2023-09-20 at 6 27 36 PM](https://github.com/SAGE-3/next/assets/5595452/e059b5cb-e5e8-4d2e-8a9f-58c12d4fd72c){: width="50%"}
+![Screenshot 2023-09-20 at 6 27 36 PM](https://github.com/SAGE-3/next/assets/5595452/e059b5cb-e5e8-4d2e-8a9f-58c12d4fd72c){: width="200px"}
 
 By default, no kernel are running. You can create public and private kernels to execute your code. Click the 'Create Kernel' button
 and select a kernel type and an alias for your kernel. A private kernel can be only used by you. Also, kernels can only be used in
