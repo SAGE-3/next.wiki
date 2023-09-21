@@ -2,7 +2,7 @@
 
 ## Introduction
 
-The SAGE API is now (partially) exposed in SageCell in python. That means you can access all the content of the board, create apps, move and resize apps, get state of the apps and modify them, open assets, and more.
+The SAGE API is now (partially) exposed in SageCell in Python. That means you can access all the content of the board, create apps, move and resize apps, get state of the apps and modify them, open assets, and more. The kernels are managed by SAGE3's internel JupyterLab instance.
 
 ## Setup
 
@@ -19,9 +19,9 @@ the board they have been created in.
 ![Screenshot 2023-09-20 at 6 27 51 PM](https://github.com/SAGE-3/next/assets/5595452/a2bb45ca-0b04-4bba-8aa1-cfa230b5ea52)
 
 Now your new kernel is listed in the 'Kernel' panel. Three buttons are available for each kernel:
- - Create cell
- - Restart kernel
- - Delete kernel
+ - Create cell: will create a 'SageCell' application linked to this kernel of execution. Multiple SageCell can share the same kernel of execution
+ - Restart kernel: restart the Jupyter kernel, if stuck for instane
+ - Delete kernel: delete the kernel from the Jupyter server
 
 ![Screenshot 2023-09-20 at 6 27 58 PM](https://github.com/SAGE-3/next/assets/5595452/225a24fe-d175-40e8-86ec-f608de65e795)
 
