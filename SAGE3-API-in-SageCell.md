@@ -162,3 +162,23 @@ for _, app in applist:
 
 ![Screenshot 2023-09-20 at 6 42 20 PM](https://github.com/SAGE-3/next/assets/5595452/c61ac9f2-f09c-4d83-8d7e-7639f49c5a7a)
 
+## API
+
+The current objects and functions:
+ - PySage3 class: main SAGE3 object
+ - create_app
+ - delete_app
+ - update_size
+ - update_position
+ - update_rotation
+ - list_assets
+ - get_public_url
+ - get_apps
+ - get_apps_by_room
+ - get_apps_by_board
+ - get_smartbits
+ - get_smartbits_by_type
+ - get_types_count
+
+Reference: https://github.com/SAGE-3/next/blob/dev/foresight/foresight/Sage3Sugar/pysage3.py
+
