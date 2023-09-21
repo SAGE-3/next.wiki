@@ -23,7 +23,7 @@ Now your new kernel is listed in the 'Kernel' panel. Three buttons are available
  - **Restart kernel**: restart the Jupyter kernel, if stuck for instane
  - **Delete kernel**: delete the kernel from the Jupyter server
 
-## Running
+## Coding
 
 Clicking 'Create Cell' in the 'Kernel' panel, creates a SageCell in the center of the view. The cell is linked to the kernel. You can see the kernel alias (name) in the top of the cell, or when selecting the application, you see the kernel name in the application toolbar. You can switch kernel by selecting another kernel in the pulldown menu.
 
