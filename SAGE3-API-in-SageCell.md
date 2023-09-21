@@ -44,6 +44,18 @@ To enable the SAGE3 API inside a cell, you need to import a utility package (PyS
  and the identifier of the cell you are running in). This is facilitated by the context menu (right-click) in the cell. 'Insert board Variables) just adds the above mentioned variables. The 'Setup SAGE API' clears the cell and adds all the needed code to start interacting 
 with the board.
 
+```typescript
+# Import dependencies
+from foresight.config import config as conf, prod_type
+from foresight.Sage3Sugar.pysage3 import PySage3
+# Context variables
+room_id = 'ea45732f-36ce-4cc8-8e07-f6536c4e8779'
+board_id = '9e87bff1-6946-44eb-87b4-3bb167cb1a7c'
+app_id = 'e83cc1b7-9d81-4a11-b012-b65abd93c9fb'
+# Create a handle to the SAGE3 system
+ps3 = PySage3(conf, prod_type)
+```
+
 ![Screenshot 2023-09-20 at 6 28 44 PM](https://github.com/SAGE-3/next/assets/5595452/0dea571c-ecff-4fcb-9e61-696d2b6a8571)
 
 The PySage3 API gets you a handle to a series of functions to query the SAGE3 system (more functions will be added over time).
