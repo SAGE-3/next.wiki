@@ -37,6 +37,10 @@ You can type python code in the cell and evaluate the code by pressing 'Shift-En
 The results are shown in the pane below the code. We use the docker image 'jupyter/datascience-notebook' with Python 3.9 and
 a variety of python packages are pre-installed (matplotlib, plotly, etc).
 
+To enable the SAGE3 API inside a cell, you need to import a utility package (PySage3) and a few variables (the room and board identifiers
+ and the identifier of the cell you are running in). This is facilitated by the context menu (right-click) in the cell. 'Insert board Variables) just adds the above mentioned variables. The 'Setup SAGE API' clears the cell and adds all the needed code to start interacting 
+with the board.
+
 ![Screenshot 2023-09-20 at 6 28 33 PM](https://github.com/SAGE-3/next/assets/5595452/9dbb89f3-6786-46d4-bd88-52eeca18eb08)
 
 ![Screenshot 2023-09-20 at 6 28 44 PM](https://github.com/SAGE-3/next/assets/5595452/0dea571c-ecff-4fcb-9e61-696d2b6a8571)
