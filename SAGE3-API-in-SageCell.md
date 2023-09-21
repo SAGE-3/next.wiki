@@ -60,7 +60,22 @@ ps3 = PySage3(conf, prod_type)
 
 The PySage3 API gets you a handle to a series of functions to query the SAGE3 system (more functions will be added over time).
 
+For instance, to get the list of running applications (smartbits are utility objects to interact with an application):
+```python
+ps3.get_smartbits(room_id, board_id)
+```
+
 ![Screenshot 2023-09-20 at 6 29 37 PM](https://github.com/SAGE-3/next/assets/5595452/26cb28f4-b485-4643-b90f-ec44aa044897)
+
+To get information about the current 'cell' application, iterate over the application list and match to the 'app_id' provided:
+```python
+for _, app in applist:
+    if app.app_id == app_id:
+        cell = app
+        psize = [cell.data.position.x, cell.data.position.y, cell.data.size.width, cell.data.size.height]
+print('Cell position and size', psize)
+```
+
 
 ![Screenshot 2023-09-20 at 6 30 27 PM](https://github.com/SAGE-3/next/assets/5595452/e52b129a-5467-4b62-bf7d-755a6cc3174f)
 
