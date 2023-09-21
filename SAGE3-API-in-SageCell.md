@@ -18,6 +18,11 @@ the board they have been created in.
 
 ![Screenshot 2023-09-20 at 6 27 51 PM](https://github.com/SAGE-3/next/assets/5595452/a2bb45ca-0b04-4bba-8aa1-cfa230b5ea52)
 
+Now your new kernel is listed in the 'Kernel' panel. Three buttons are available for each kernel:
+ - Create cell
+ - Restart kernel
+ - Delete kernel
+
 ![Screenshot 2023-09-20 at 6 27 58 PM](https://github.com/SAGE-3/next/assets/5595452/225a24fe-d175-40e8-86ec-f608de65e795)
 
 ![Screenshot 2023-09-20 at 6 28 22 PM](https://github.com/SAGE-3/next/assets/5595452/a0d62571-a808-414b-a426-8fecea6ddd71)
