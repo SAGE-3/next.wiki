@@ -19,9 +19,13 @@ the board they have been created in.
 ![Screenshot 2023-09-20 at 6 27 51 PM](https://github.com/SAGE-3/next/assets/5595452/a2bb45ca-0b04-4bba-8aa1-cfa230b5ea52)
 
 Now your new kernel is listed in the 'Kernel' panel. Three buttons are available for each kernel:
- - Create cell: will create a 'SageCell' application linked to this kernel of execution. Multiple SageCell can share the same kernel of execution
- - Restart kernel: restart the Jupyter kernel, if stuck for instane
- - Delete kernel: delete the kernel from the Jupyter server
+ - **Create cell**: will create a 'SageCell' application linked to this kernel of execution. Multiple SageCell can share the same kernel of execution
+ - **Restart kernel**: restart the Jupyter kernel, if stuck for instane
+ - **Delete kernel**: delete the kernel from the Jupyter server
+
+# Running
+
+Clicking 'Create Cell' in the 'Kernel' panel, creates a SageCell in the center of the view. The cell is linked to the kernel. You can see the kernel alias (name) in the top of the cell, or when selecting the application, you see the kernel name in the application toolbar. You can switch kernel by selecting another kernel in the pulldown menu.
 
 ![Screenshot 2023-09-20 at 6 27 58 PM](https://github.com/SAGE-3/next/assets/5595452/225a24fe-d175-40e8-86ec-f608de65e795)
 
