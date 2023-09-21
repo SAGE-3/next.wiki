@@ -99,8 +99,23 @@ if info['success']:
 
 ![Screenshot 2023-09-20 at 6 31 19 PM](https://github.com/SAGE-3/next/assets/5595452/bd5fb63b-5446-4990-8e2e-c6bb4fbc7671)
 
+You can decide to delete the new application
+```python
+ps3.delete_app(app1)
+```
+
 ![Screenshot 2023-09-20 at 6 32 22 PM](https://github.com/SAGE-3/next/assets/5595452/746cd300-49e2-4b24-885e-4fcb93ccf33d)
 
+Various positions around the cell can be defined as:
+```python
+stickie_w = 600
+stickie_h = 200
+pad = 20
+right = {'x': psize[0] + psize[2] + pad, 'y': psize[1], 'z': 0}
+above = {'x': psize[0], 'y': psize[1] - stickie_h - pad, 'z': 0}
+left = {'x': psize[0] - stickie_w - pad, 'y': psize[1], 'z': 0}
+below = {'x': psize[0], 'y': psize[1] + psize[3] + pad, 'z': 0}
+```
 
 ![Screenshot 2023-09-20 at 6 39 00 PM](https://github.com/SAGE-3/next/assets/5595452/74cba8bd-db69-4534-afc5-2fd952e568b2)
 
