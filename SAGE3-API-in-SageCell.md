@@ -76,8 +76,26 @@ for _, app in applist:
 print('Cell position and size', psize)
 ```
 
-
 ![Screenshot 2023-09-20 at 6 30 27 PM](https://github.com/SAGE-3/next/assets/5595452/e52b129a-5467-4b62-bf7d-755a6cc3174f)
+
+Having the position and size of the current application (cell), you can now create application on the canvas around the cell
+
+```python
+# Setup a new position
+stickie_w = 600
+stickie_h = 200
+pad = 20
+# Position to the right of the current app
+right = {'x': psize[0] + psize[2] + pad, 'y': psize[1], 'z': 0}
+# Create a stickie application
+state = {"text": "Some python....", 'color': 'yellow', 'fontSize': '24'}
+# Call to SAGE3 API
+res = ps3.create_app(room_id, board_id, 'Stickie', state, {'size': {'width': stickie_w, 'height': stickie_h, 'depth': 0}, 'position': right})
+info = res.json()
+if info['success']:
+    # Save the ID of the application
+    app1 = info['data'][0]['_id']
+```
 
 ![Screenshot 2023-09-20 at 6 31 19 PM](https://github.com/SAGE-3/next/assets/5595452/bd5fb63b-5446-4990-8e2e-c6bb4fbc7671)
 
