@@ -119,9 +119,46 @@ below = {'x': psize[0], 'y': psize[1] + psize[3] + pad, 'z': 0}
 
 ![Screenshot 2023-09-20 at 6 39 00 PM](https://github.com/SAGE-3/next/assets/5595452/74cba8bd-db69-4534-afc5-2fd952e568b2)
 
+You can search an asset and open the matching viewing application. For instance, opening an ImageViewer application
+for an image file. Remember that each application class has different state values required. Refer to the documentation
+for more information.
+
+```python
+# Get the assets available in this room (shared across boards)
+assets = ps3.list_assets(room_id)
+
+for f in assets:
+    if f["mimetype"] == "image/jpeg":
+        if f["filename"] == "000000000139.jpg":
+            assetid = f["_id"]
+            state = {"assetid": assetid}
+            ps3.create_app(room_id, board_id, "ImageViewer", state, {'size': {'width': 600, 'height': 400, 'depth': 0}, 'position': below})
+```
+
+
 ![Screenshot 2023-09-20 at 6 39 48 PM](https://github.com/SAGE-3/next/assets/5595452/0a945348-5691-48d8-b18c-b2c3d5cee527)
 
+```python
+for f in assets:
+    if f["mimetype"] == "image/jpeg":
+        if f["filename"] == "000000000285.jpg":
+            assetid = f["_id"]
+            state = {"assetid": assetid}
+            ps3.create_app(room_id, board_id, "ImageViewer", state, {'size': {'width': 400, 'height': 400, 'depth': 0}, 'position': right})
+```
+
 ![Screenshot 2023-09-20 at 6 42 07 PM](https://github.com/SAGE-3/next/assets/5595452/471faf55-be44-471b-bdbe-c0d0b19cfc4e)
+
+You can move and resize applications. For instance here, we are scaling the size of each stickies by a factor of 2, and moving
+each one 100 pixels right and 100 pixels down.
+
+```python
+for _, app in applist:
+    if app.data.type == "Stickie":
+        print(app.app_id, 'text:', app.state.text)
+        ps3.update_size(app, app.data.size.width*2, app.data.size.height*2, app.data.size.depth)
+        ps3.update_position(app, app.data.position.x+100, app.data.position.y+100, app.data.position.z)
+```
 
 ![Screenshot 2023-09-20 at 6 42 20 PM](https://github.com/SAGE-3/next/assets/5595452/c61ac9f2-f09c-4d83-8d7e-7639f49c5a7a)
 
