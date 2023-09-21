@@ -27,11 +27,15 @@ Now your new kernel is listed in the 'Kernel' panel. Three buttons are available
 
 Clicking 'Create Cell' in the 'Kernel' panel, creates a SageCell in the center of the view. The cell is linked to the kernel. You can see the kernel alias (name) in the top of the cell, or when selecting the application, you see the kernel name in the application toolbar. You can switch kernel by selecting another kernel in the pulldown menu.
 
-The cell is empty by default. You can also create cells by uploading (drag/drop) python files (with the extension .py). The python files are stored in the asset manager for later use.
-
 ![Screenshot 2023-09-20 at 6 27 58 PM](https://github.com/SAGE-3/next/assets/5595452/225a24fe-d175-40e8-86ec-f608de65e795)
 
+The cell is empty by default. You can also create cells by uploading (drag/drop) python files (with the extension .py). The python files are stored in the asset manager for later use.
+
 ![Screenshot 2023-09-20 at 6 28 22 PM](https://github.com/SAGE-3/next/assets/5595452/a0d62571-a808-414b-a426-8fecea6ddd71)
+
+You can type python code in the cell and evaluate the code by pressing 'Shift-Enter' or the 'Execute' button on the left.
+The results are shown in the pane below the code. We use the docker image 'jupyter/datascience-notebook' with Python 3.9 and
+a variety of python packages are pre-installed (matplotlib, plotly, etc).
 
 ![Screenshot 2023-09-20 at 6 28 33 PM](https://github.com/SAGE-3/next/assets/5595452/9dbb89f3-6786-46d4-bd88-52eeca18eb08)
 
