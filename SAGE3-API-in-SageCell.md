@@ -171,6 +171,8 @@ for f in assets:
         print('Frame> ', frame)
 ```
 
+![Screenshot 2023-09-24 at 1 24 04 PM](https://github.com/SAGE-3/next/assets/5595452/e4f4b0f8-ddfc-494c-8267-61cf0361d79a)
+
 ### Move and resize applications
 
 ![Screenshot 2023-09-20 at 6 42 07 PM](https://github.com/SAGE-3/next/assets/5595452/471faf55-be44-471b-bdbe-c0d0b19cfc4e)
