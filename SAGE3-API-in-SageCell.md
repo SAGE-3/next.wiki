@@ -219,20 +219,37 @@ for app in apps:
 
 The current objects and functions:
  - PySage3 class: main SAGE3 object
+   - `def __init__(self, conf, prod_type)`
  - create_app
+   - `def create_app(self, room_id, board_id, app_type, state, app=None)`
  - delete_app
+   - `def delete_app(self, app_id)`
  - update_size
+   - `def update_size(self, app, width=None, height=None, depth=None)`
  - update_position
+   - `def update_position(self, app, x=None, y=None, z=None)`
  - update_rotation
+   - `def update_rotation(self, app, x=None, y=None, z=None)`
  - list_assets
+   - `def list_assets(self, room_id=None)`
  - get_public_url
+   - `def get_public_url(self, asset_id)`
  - get_app
+   - `def get_app(self, app_id: str = None) -> dict`
  - get_apps
+   - `def get_apps(self, room_id: str = None, board_id: str = None) -> List[dict]`
  - get_apps_by_room
+   - `def get_apps_by_room(self, room_id: str = None) -> List[dict]`
  - get_apps_by_board
+   - `def get_apps_by_board(self, board_id: str = None) -> List[dict]`
  - get_smartbits
+   - `def get_smartbits(self, room_id: str = None, board_id: str = None) -> dict`
  - get_smartbits_by_type
+   - `def get_smartbits_by_type(self, app_type: str, room_id: str = None, board_id: str = None) -> list`
  - get_types_count
+   - `def get_types_count(self, apps: list = None) -> dict`
+ - clean_up
+   - `def clean_up(self)`
 
 Reference: https://github.com/SAGE-3/next/blob/dev/foresight/foresight/Sage3Sugar/pysage3.py
 
