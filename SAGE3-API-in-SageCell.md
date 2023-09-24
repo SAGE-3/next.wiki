@@ -25,6 +25,8 @@ Now your new kernel is listed in the 'Kernel' panel. Three buttons are available
 
 ## Coding
 
+### Python Kernel
+
 Clicking 'Create Cell' in the 'Kernel' panel, creates a SageCell in the center of the view. The cell is linked to the kernel. You can see the kernel alias (name) in the top of the cell, or when selecting the application, you see the kernel name in the application toolbar. You can switch kernel by selecting another kernel in the pulldown menu.
 
 ![Screenshot 2023-09-20 at 6 27 58 PM](https://github.com/SAGE-3/next/assets/5595452/225a24fe-d175-40e8-86ec-f608de65e795)
@@ -37,6 +39,7 @@ You can type python code in the cell and evaluate the code by pressing 'Shift-En
 The results are shown in the pane below the code. We use the docker image 'jupyter/datascience-notebook' with Python 3.9 and
 a variety of python packages are pre-installed (matplotlib, plotly, etc).
 
+### API Setup
 
 ![Screenshot 2023-09-20 at 6 28 33 PM](https://github.com/SAGE-3/next/assets/5595452/9dbb89f3-6786-46d4-bd88-52eeca18eb08)
 
@@ -60,6 +63,8 @@ ps3 = PySage3(conf, prod_type)
 
 The PySage3 API gets you a handle to a series of functions to query the SAGE3 system (more functions will be added over time).
 
+### API Usage
+
 For instance, to get the list of running applications (smartbits are utility objects to interact with an application):
 ```python
 ps3.get_smartbits(room_id, board_id)
@@ -77,6 +82,8 @@ print('Cell position and size', psize)
 ```
 
 ![Screenshot 2023-09-20 at 6 30 27 PM](https://github.com/SAGE-3/next/assets/5595452/e52b129a-5467-4b62-bf7d-755a6cc3174f)
+
+### Create an application
 
 Having the position and size of the current application (cell), you can now create application on the canvas around the cell
 
@@ -106,6 +113,8 @@ ps3.delete_app(app1)
 
 ![Screenshot 2023-09-20 at 6 32 22 PM](https://github.com/SAGE-3/next/assets/5595452/746cd300-49e2-4b24-885e-4fcb93ccf33d)
 
+### Application positioning
+
 Various positions around the cell can be defined as:
 ```python
 stickie_w = 600
@@ -118,6 +127,8 @@ below = {'x': psize[0], 'y': psize[1] + psize[3] + pad, 'z': 0}
 ```
 
 ![Screenshot 2023-09-20 at 6 39 00 PM](https://github.com/SAGE-3/next/assets/5595452/74cba8bd-db69-4534-afc5-2fd952e568b2)
+
+### Opening an asset
 
 You can search an asset and open the matching viewing application. For instance, opening an ImageViewer application
 for an image file. Remember that each application class has different state values required. Refer to the documentation
@@ -134,18 +145,33 @@ for f in assets:
             state = {"assetid": assetid}
             ps3.create_app(room_id, board_id, "ImageViewer", state, {'size': {'width': 600, 'height': 400, 'depth': 0}, 'position': below})
 ```
-
-
 ![Screenshot 2023-09-20 at 6 39 48 PM](https://github.com/SAGE-3/next/assets/5595452/0a945348-5691-48d8-b18c-b2c3d5cee527)
 
+
+### Opening a data file
+
+You upload data files into the asset manager, such as CSV files. Then, you can load the data into a Pandas dataframe.
+
 ```python
+# load panda library
+import pandas as pd
+
+# Get the assets available in this room (shared across boards)
+assets = ps3.list_assets(room_id)
+
 for f in assets:
-    if f["mimetype"] == "image/jpeg":
-        if f["filename"] == "000000000285.jpg":
-            assetid = f["_id"]
-            state = {"assetid": assetid}
-            ps3.create_app(room_id, board_id, "ImageViewer", state, {'size': {'width': 400, 'height': 400, 'depth': 0}, 'position': right})
+    if f["filename"] == 'airtravel.csv':
+        print('Asset:', f["_id"], 'filename:', f['filename'], 'size:', f['size'], 'type:', f['mimetype'])
+        # the asset I want to retrieve
+        assetid = f["_id"]
+        # build the url
+        url = ps3.get_public_url(assetid)
+        # load the dataframe
+        frame = pd.read_csv(url)
+        print('Frame> ', frame)
 ```
+
+### Move and resize applications
 
 ![Screenshot 2023-09-20 at 6 42 07 PM](https://github.com/SAGE-3/next/assets/5595452/471faf55-be44-471b-bdbe-c0d0b19cfc4e)
 
