@@ -185,7 +185,6 @@ each one 100 pixels right and 100 pixels down.
 applist = ps3.get_smartbits(room_id, board_id)
 for _, app in applist:
     if app.data.type == "Stickie":
-        print(app.app_id, 'text:', app.state.text)
         ps3.update_size(app, app.data.size.width*2, app.data.size.height*2, app.data.size.depth)
         ps3.update_position(app, app.data.position.x+100, app.data.position.y+100, app.data.position.z)
 ```
@@ -213,6 +212,7 @@ for app in apps:
             app["data"]["state"]["p"], app["data"]["state"]["a"], app["data"]["state"]["d"])
 ```
 
+![Screenshot 2023-09-24 at 4 24 47 PM](https://github.com/SAGE-3/next/assets/5595452/30c1588a-8d51-4f8c-a7fc-c11f42c68341)
 
 
 ## API
