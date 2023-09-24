@@ -74,6 +74,7 @@ ps3.get_smartbits(room_id, board_id)
 
 To get information about the current 'cell' application, iterate over the application list and match to the 'app_id' provided:
 ```python
+applist = ps3.get_smartbits(room_id, board_id)
 for _, app in applist:
     if app.app_id == app_id:
         cell = app
@@ -181,6 +182,7 @@ You can move and resize applications. For instance here, we are scaling the size
 each one 100 pixels right and 100 pixels down.
 
 ```python
+applist = ps3.get_smartbits(room_id, board_id)
 for _, app in applist:
     if app.data.type == "Stickie":
         print(app.app_id, 'text:', app.state.text)
@@ -189,6 +191,29 @@ for _, app in applist:
 ```
 
 ![Screenshot 2023-09-20 at 6 42 20 PM](https://github.com/SAGE-3/next/assets/5595452/c61ac9f2-f09c-4d83-8d7e-7639f49c5a7a)
+
+### Get applications state
+
+Get the list of application in a board, and then list the state object for each one.
+
+```python
+apps = ps3.get_apps(room_id, board_id)
+for app in apps:
+    print("App:", app["_id"], app["data"]["type"])
+    if app["data"]["type"] == "Stickie":
+        print("   data> text:", app["data"]["state"]["text"])
+    if app["data"]["type"] == "SageCell":
+        print("   data> language:", app["data"]["state"]["language"])
+    if app["data"]["type"] == "ImageViewer":
+        print("   data> asset:", app["data"]["state"]["assetid"])
+    if app["data"]["type"] == "PDFViewer":
+        print("   data> page#:", app["data"]["state"]["currentPage"])
+    if app["data"]["type"] == "GLTFViewer":
+        print("   data> P/A/D:",
+            app["data"]["state"]["p"], app["data"]["state"]["a"], app["data"]["state"]["d"])
+```
+
+
 
 ## API
 
@@ -201,6 +226,7 @@ The current objects and functions:
  - update_rotation
  - list_assets
  - get_public_url
+ - get_app
  - get_apps
  - get_apps_by_room
  - get_apps_by_board
