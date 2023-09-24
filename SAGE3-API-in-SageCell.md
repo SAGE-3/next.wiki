@@ -193,7 +193,7 @@ for _, app in applist:
 
 ### Get applications state
 
-Get the list of application in a board, and then list the state object for each one.
+Get the list of application in a board, and then list the state object for each one. Each application has a different state object, so explore with caution.
 
 ```python
 apps = ps3.get_apps(room_id, board_id)
