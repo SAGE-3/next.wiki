@@ -49,22 +49,22 @@ sudo apt-get install -y nodejs
 node -v
 ```
 
-4. Download the [SAGE3 Linux AMD64 Server Package](https://drive.google.com/uc?export=download&id=1S6q3y8L0OHQxhF2yLXfmL3rSvH6pZjg9) and extract it within the WSL subsystem
+4. Download the [SAGE3 Linux AMD64 Server Package](https://github.com/SAGE-3/next/releases/download/server-1.1/SAGE3-1.1-linux-amd64.tgz) and extract it within the WSL subsystem
 
 ```
 # Open Powershell and switch to WSL
 wsl
 
 # Download the file if not done already
-curl -o SAGE3-1.0-linux-amd64.tgz 'https://drive.google.com/uc?export=download&id=1S6q3y8L0OHQxhF2yLXfmL3rSvH6pZjg9'
+curl -LJO https://github.com/SAGE-3/next/releases/download/server-1.1/SAGE3-1.1-linux-amd64.tgz
 
 # Move the downloaded file to your user's home folder
-mv SAGE3-1.0-linux-amd64.tgz ~
+mv SAGE3-1.1-linux-amd64.tgz ~
 cd ~
 
 # Extract file
-tar xvfz SAGE3-1.0-linux-amd64.tgz
-cd SAGE3-1.0
+tar xvfz SAGE3-1.1-linux-amd64.tgz
+cd SAGE3-1.1
 ```
 
 5. Copy your SSL Certificates to the configurations folder. There should be two files, your PRIVATE key and the CERTIFICATE file
@@ -74,8 +74,8 @@ cd SAGE3-1.0
 wsl
 
 # Copy SSL Certs to the SAGE3 Keys folder. Remember these names for a later step.
-cp PRIVATE_KEY_FILE ~/SAGE3-1.0/configurations/node/keys
-cp CERTIFICATE_FILE ~/SAGE3-1.0/configurations/node/keys
+cp PRIVATE_KEY_FILE ~/SAGE3-1.1/configurations/node/keys
+cp CERTIFICATE_FILE ~/SAGE3-1.1/configurations/node/keys
 ```
 
 6. Copy the SSL Files to the JupyterLab Folder
@@ -85,7 +85,7 @@ cp CERTIFICATE_FILE ~/SAGE3-1.0/configurations/node/keys
 wsl
 
 # Change to the SAGE3 Server Directory
-cd ~/SAGE3-1.0
+cd ~/SAGE3-1.1
 
 # Copy SSL Files
 cp ./configurations/node/keys/PRIVATE_KEY_FILE ./configurations/jupyter/conf/keys/private-key.key
@@ -99,7 +99,7 @@ cp ./configurations/node/keys/CERTIFICATE_FILE ./configurations/jupyter/conf/key
 wsl
 
 # Switch to the SAGE3 Node Keys Directory
-cd ~/SAGE3-1.0/configurations/node/keys
+cd ~/SAGE3-1.1/configurations/node/keys
 
 # Generate JWT Keys and Token
 ./genJWT_keys.sh
@@ -113,7 +113,7 @@ cd ~/SAGE3-1.0/configurations/node/keys
 wsl
 
 # Change directory to the SAGE3 Server Folder
-cd ~/SAGE3-1.0
+cd ~/SAGE3-1.1
 
 # Edit .env file with your preferred editor
 vim .env
@@ -130,7 +130,7 @@ TOKEN= # token value copied without “” from: configurations/node/keys/token.
 wsl
 
 # Change directory to the SAGE3 Server Node Folder
-cd ~/SAGE3-1.0/configurations
+cd ~/SAGE3-1.1/configurations
 
 # Edit the sage3-prod.hjson file with your preferred editor
 # The file is documented with instructions.
@@ -146,7 +146,7 @@ vim sage3-prod.hjson
 wsl
 
 # Change to the SAGE3 Server Directory
-cd ~/SAGE3-1.0
+cd ~/SAGE3-1.1
 
 # Pull images
 docker compose pull
@@ -165,7 +165,7 @@ Pulling jupyter      ... done
 wsl
 
 # Change to the SAGE3 Server Directory
-cd ~/SAGE3-1.0
+cd ~/SAGE3-1.1
 
 # Start Server
 ./GO
@@ -186,19 +186,19 @@ cd ~/SAGE3-1.0
 
 3. Download a SAGE3 server package:
 
-- [SAGE3 Linux AMD64 Server Package for Intel CPUs](https://drive.google.com/uc?export=download&id=1S6q3y8L0OHQxhF2yLXfmL3rSvH6pZjg9) and extract it
-- [SAGE3 Linux ARM64 Server Package for Arm CPUs](https://drive.google.com/uc?export=download&id=1jyaEpn3m7L7uI1oj67wLZUff_9bKd-fx) and extract it
+- [SAGE3 Linux AMD64 Server Package for Intel CPUs](https://github.com/SAGE-3/next/releases/download/server-1.1/SAGE3-1.1-linux-amd64.tgz) and extract it
+- [SAGE3 macOS ARM64 Server Package for Arm CPUs](https://github.com/SAGE-3/next/releases/download/server-1.1/SAGE3-1.1-macos-arm64.tgz) and extract it
 
 ```
 # Open a Terminal
 
 # Move the downloaded file to your user's home folder
-mv SAGE3-1.0-linux-arm64.tgz ~
+mv SAGE3-1.1-linux-arm64.tgz ~
 cd ~
 
 # Extract file
-tar xvfz SAGE3-1.0-linux-arm64.tgz
-cd SAGE3-1.0
+tar xvfz SAGE3-1.1-linux-arm64.tgz
+cd SAGE3-1.1
 ```
 
 4. Copy your SSL Certificates to the configurations folder. There should be two files, your PRIVATE key and the CERTIFICATE file
@@ -207,8 +207,8 @@ cd SAGE3-1.0
 # Open a Terminal
 
 # Copy SSL Certs to the SAGE3 Keys folder. Remember these names for a later step.
-cp PRIVATE_KEY_FILE ~/SAGE3-1.0/configurations/node/keys
-cp CERTIFICATE_FILE ~/SAGE3-1.0/configurations/node/keys
+cp PRIVATE_KEY_FILE ~/SAGE3-1.1/configurations/node/keys
+cp CERTIFICATE_FILE ~/SAGE3-1.1/configurations/node/keys
 ```
 
 5. Copy the SSL Files to the JupyterLab Folder
@@ -217,7 +217,7 @@ cp CERTIFICATE_FILE ~/SAGE3-1.0/configurations/node/keys
 # Open a Terminal
 
 # Change to the SAGE3 Server Directory
-cd ~/SAGE3-1.0
+cd ~/SAGE3-1.1
 
 # Copy SSL Files
 cp ./configurations/node/keys/PRIVATE_KEY_FILE ./configurations/jupyter/conf/keys/private-key.key
@@ -230,7 +230,7 @@ cp ./configurations/node/keys/CERTIFICATE_FILE ./configurations/jupyter/conf/key
 # Open a Terminal
 
 # Switch to the SAGE3 Node Keys Directory
-cd ~/SAGE3-1.0/configurations/node/keys
+cd ~/SAGE3-1.1/configurations/node/keys
 
 # Generate JWT Keys and Token
 ./genJWT_keys.sh
@@ -243,7 +243,7 @@ cd ~/SAGE3-1.0/configurations/node/keys
 # Open a Terminal
 
 # Change directory to the SAGE3 Server Folder
-cd ~/SAGE3-1.0
+cd ~/SAGE3-1.1
 
 # Edit .env file with your preferred editor
 vim .env
@@ -259,7 +259,7 @@ TOKEN= # token value copied without “” from: configurations/node/keys/token.
 # Open a Terminal
 
 # Change directory to the SAGE3 Server Node Folder
-cd ~/SAGE3-1.0/configurations
+cd ~/SAGE3-1.1/configurations
 
 # Edit the sage3-prod.hjson file with your preferred editor
 # The file is documented with instructions.
@@ -274,7 +274,7 @@ vim sage3-prod.hjson
 # Open a Terminal
 
 # Change to the SAGE3 Server Directory
-cd ~/SAGE3-1.0
+cd ~/SAGE3-1.1
 
 # Pull images
 docker compose pull
@@ -292,7 +292,7 @@ Pulling jupyter      ... done
 # Open a Terminal
 
 # Change to the SAGE3 Server Directory
-cd ~/SAGE3-1.0
+cd ~/SAGE3-1.1
 
 # Start Server
 ./GO
@@ -360,18 +360,18 @@ node -v
 
 3. Download a SAGE3 server package:
 
-- [SAGE3 Linux AMD64 Server Package for Intel CPUs](https://drive.google.com/uc?export=download&id=1S6q3y8L0OHQxhF2yLXfmL3rSvH6pZjg9) and extract it
+- [SAGE3 Linux AMD64 Server Package for Intel CPUs](https://github.com/SAGE-3/next/releases/download/server-1.1/SAGE3-1.1-linux-amd64.tgz) and extract it
 
 ```
 # Open a Terminal
 
 # Move the downloaded file to your user's home folder
-mv SAGE3-1.0-linux-arm64.tgz ~
+mv SAGE3-1.1-linux-arm64.tgz ~
 cd ~
 
 # Extract file
-tar xvfz SAGE3-1.0-linux-arm64.tgz
-cd SAGE3-1.0
+tar xvfz SAGE3-1.1-linux-arm64.tgz
+cd SAGE3-1.1
 ```
 
 4. Copy your SSL Certificates to the configurations folder. There should be two files, your PRIVATE key and the CERTIFICATE file
@@ -380,8 +380,8 @@ cd SAGE3-1.0
 # Open a Terminal
 
 # Copy SSL Certs to the SAGE3 Keys folder. Remember these names for a later step.
-cp PRIVATE_KEY_FILE ~/SAGE3-1.0/configurations/node/keys
-cp CERTIFICATE_FILE ~/SAGE3-1.0/configurations/node/keys
+cp PRIVATE_KEY_FILE ~/SAGE3-1.1/configurations/node/keys
+cp CERTIFICATE_FILE ~/SAGE3-1.1/configurations/node/keys
 ```
 
 5. Copy the SSL Files to the JupyterLab Folder
@@ -390,7 +390,7 @@ cp CERTIFICATE_FILE ~/SAGE3-1.0/configurations/node/keys
 # Open a Terminal
 
 # Change to the SAGE3 Server Directory
-cd ~/SAGE3-1.0
+cd ~/SAGE3-1.1
 
 # Copy SSL Files
 cp ./configurations/node/keys/PRIVATE_KEY_FILE ./configurations/jupyter/conf/keys/private-key.key
@@ -403,7 +403,7 @@ cp ./configurations/node/keys/CERTIFICATE_FILE ./configurations/jupyter/conf/key
 # Open a Terminal
 
 # Switch to the SAGE3 Node Keys Directory
-cd ~/SAGE3-1.0/configurations/node/keys
+cd ~/SAGE3-1.1/configurations/node/keys
 
 # Generate JWT Keys and Token
 ./genJWT_keys.sh
@@ -416,7 +416,7 @@ cd ~/SAGE3-1.0/configurations/node/keys
 # Open a Terminal
 
 # Change directory to the SAGE3 Server Folder
-cd ~/SAGE3-1.0
+cd ~/SAGE3-1.1
 
 # Edit .env file with your preferred editor
 vim .env
@@ -432,7 +432,7 @@ TOKEN= # token value copied without “” from: configurations/node/keys/token.
 # Open a Terminal
 
 # Change directory to the SAGE3 Server Node Folder
-cd ~/SAGE3-1.0/configurations
+cd ~/SAGE3-1.1/configurations
 
 # Edit the sage3-prod.hjson file with your preferred editor
 # The file is documented with instructions.
@@ -445,7 +445,7 @@ vim sage3-prod.hjson
 # Open a Terminal
 
 # Change to the SAGE3 Server Directory
-cd ~/SAGE3-1.0
+cd ~/SAGE3-1.1
 
 # Pull images
 docker compose pull
@@ -463,7 +463,7 @@ Pulling jupyter      ... done
 # Open a Terminal
 
 # Change to the SAGE3 Server Directory
-cd ~/SAGE3-1.0
+cd ~/SAGE3-1.1
 
 # Start Server
 ./GO
