@@ -237,6 +237,8 @@ for app in apps:
         ps3.update_tags(app["_id"], all)
 ```
 
+![Screenshot 2023-09-28 at 12 38 55 PM](https://github.com/SAGE-3/next/assets/5595452/4c312d1d-1473-4172-aaeb-beac6e47507e)
+
 ## API
 
 The current objects and functions:
