@@ -214,6 +214,28 @@ for app in apps:
 
 ![Screenshot 2023-09-24 at 4 24 47 PM](https://github.com/SAGE-3/next/assets/5595452/30c1588a-8d51-4f8c-a7fc-c11f42c68341)
 
+### Get applications tags
+
+SAGE3 maintains a collection called 'Insight' that stores tags for each application. Tags are just strings stored in an array. You can get the tags for a specific application, or all the tags for all the applications in the board.
+
+```python
+# All the tags for all the apps
+alltags = ps3.get_alltags()
+print("Tags for the apps:", alltags)
+
+# Get and update the tags for Stickies
+for app in apps:
+    print("App:", app["_id"], app["data"]["type"])
+    tags = ps3.get_tags(app["_id"])
+    print("   tags:", tags)
+    if app["data"]["type"] == "Stickie":
+        # add new labels
+        all = tags + ["text", "stickie"]
+        # remove duplicates
+        all = list(set(all))
+        # Send the new tags to the server
+        ps3.update_tags(app["_id"], all)
+```
 
 ## API
 
@@ -250,6 +272,13 @@ The current objects and functions:
    - `def get_types_count(self, apps: list = None) -> dict`
  - clean_up
    - `def clean_up(self)`
+ - get_tags
+   - `def get_tags(self, app_id)`
+ - update_tags
+   - `def update_tags(self, app_id, tags)`
+ - get_alltags
+   - `def get_alltags(self)`
+
 
 Reference: https://github.com/SAGE-3/next/blob/dev/foresight/foresight/Sage3Sugar/pysage3.py
 
