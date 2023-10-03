@@ -28,9 +28,7 @@ The SAGE3 server can be deployed on a Window, Mac or Linux machine with a fully 
 # Open Powershell
 wsl --install -d Ubuntu-22.04
 ```
-  - (optional) You can install Visual Studio Code with the WSL extension to edit some files inside WSL.
-
-    - [Visual Code WSL Extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-wsl)
+  - (optional) You can install [Visual Studio Code WSL Extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-wsl) to edit files inside WSL.
 
 3. Install Node.js within the WSL subsystem
 
@@ -135,11 +133,13 @@ cd ~/SAGE3-1.1
 # Pull images
 sudo docker compose pull
 
-# Might take a while but results should be:
+# Might take a while but the results should be similar to:
 Pulling redis-server ... done
 Pulling node-server  ... done
 Pulling python       ... done
 Pulling jupyter      ... done
+Pulling fluentd      ... done
+pulling fastapi      ... done
 ```
 
 11. Start the Server
