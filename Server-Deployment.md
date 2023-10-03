@@ -28,10 +28,9 @@ The SAGE3 server can be deployed on a Window, Mac or Linux machine with a fully 
 # Open Powershell
 wsl --install -d Ubuntu-22.04
 ```
+  - (optional) You can install Visual Studio Code with the WSL extension to edit some files inside WSL.
 
-3. (optional) You can install Visual Studio Code with the WSL extension to edit some files inside WSL.
-
-[Visual Code WSL Extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-wsl)
+    - [Visual Code WSL Extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-wsl)
 
 3. Install Node.js within the WSL subsystem
 
