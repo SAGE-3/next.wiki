@@ -24,13 +24,14 @@ The SAGE3 server can be deployed on a Window, Mac or Linux machine with a fully 
 1. Install [Docker Desktop for Windows](https://www.docker.com/products/docker-desktop/)
 
 2. Install Windows Subsystem for Linux WSL using distribution Ubuntu 22.04
-
-3. (optional) You can install Visual Studio Code with the WSL extension to edit some files inside WSL.
-
 ```
 # Open Powershell
 wsl --install -d Ubuntu-22.04
 ```
+
+3. (optional) You can install Visual Studio Code with the WSL extension to edit some files inside WSL.
+
+[Visual Code WSL Extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-wsl)
 
 3. Install Node.js within the WSL subsystem
 
@@ -78,21 +79,7 @@ cp PRIVATE_KEY_FILE ~/SAGE3-1.1/configurations/node/keys
 cp CERTIFICATE_FILE ~/SAGE3-1.1/configurations/node/keys
 ```
 
-6. Copy the SSL Files to the JupyterLab Folder
-
-```
-# Open Powershell and switch to WSL
-wsl
-
-# Change to the SAGE3 Server Directory
-cd ~/SAGE3-1.1
-
-# Copy SSL Files
-cp ./configurations/node/keys/PRIVATE_KEY_FILE ./configurations/jupyter/conf/keys/private-key.key
-cp ./configurations/node/keys/CERTIFICATE_FILE ./configurations/jupyter/conf/keys/certificate.crt
-```
-
-7. Generate JWT Keys and Token
+6. Generate JWT Keys and Token
 
 ```
 # Open Powershell and switch to WSL
@@ -106,7 +93,7 @@ cd ~/SAGE3-1.1/configurations/node/keys
 ./genJWT_token.sh
 ```
 
-8. Edit the `.env` File
+7. Edit the `.env` File
 
 ```
 # Open Powershell and switch to WSL
@@ -118,28 +105,26 @@ cd ~/SAGE3-1.1
 # Edit .env file with your preferred editor
 vim .env
 SAGE3_SERVER=YOUR_SERVERS_HOST_NAME
-FUNCX_SDK_CLIENT_ID= # This can be ignored for now
-FUNCX_SDK_CLIENT_SECRET= # This can be ignored for now
 TOKEN= # token value copied without “” from: configurations/node/keys/token.json
 ```
 
-9. Edit the Configuration file `sage3-prod.hjson`
+8. Edit the Configuration file `sage3-prod.hjson`
 
 ```
 # Open Powershell and switch to WSL
 wsl
 
 # Change directory to the SAGE3 Server Node Folder
-cd ~/SAGE3-1.1/configurations
+cd ~/SAGE3-1.1/configurations/node
 
 # Edit the sage3-prod.hjson file with your preferred editor
 # The file is documented with instructions.
 vim sage3-prod.hjson
 ```
 
-10. Start Docker Desktop within Windows
+9. Start Docker Desktop within Windows
 
-11. Pull the Docker Images
+10. Pull the Docker Images
 
 ```
 # Open Powershell and switch to WSL
@@ -149,7 +134,7 @@ wsl
 cd ~/SAGE3-1.1
 
 # Pull images
-docker compose pull
+sudo docker compose pull
 
 # Might take a while but results should be:
 Pulling redis-server ... done
@@ -158,7 +143,7 @@ Pulling python       ... done
 Pulling jupyter      ... done
 ```
 
-12. Start the Server
+11. Start the Server
 
 ```
 # Open Powershell and switch to WSL
