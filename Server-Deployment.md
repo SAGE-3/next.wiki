@@ -195,20 +195,8 @@ cp PRIVATE_KEY_FILE ~/SAGE3-1.1/configurations/node/keys
 cp CERTIFICATE_FILE ~/SAGE3-1.1/configurations/node/keys
 ```
 
-5. Copy the SSL Files to the JupyterLab Folder
 
-```
-# Open a Terminal
-
-# Change to the SAGE3 Server Directory
-cd ~/SAGE3-1.1
-
-# Copy SSL Files
-cp ./configurations/node/keys/PRIVATE_KEY_FILE ./configurations/jupyter/conf/keys/private-key.key
-cp ./configurations/node/keys/CERTIFICATE_FILE ./configurations/jupyter/conf/keys/certificate.crt
-```
-
-6. Generate JWT Keys and Token
+5. Generate JWT Keys and Token
 
 ```
 # Open a Terminal
@@ -221,7 +209,7 @@ cd ~/SAGE3-1.1/configurations/node/keys
 ./genJWT_token.sh
 ```
 
-7. Edit the `.env` File
+6. Edit the `.env` File
 
 ```
 # Open a Terminal
@@ -237,7 +225,7 @@ FUNCX_SDK_CLIENT_SECRET= # This can be ignored for now
 TOKEN= # token value copied without “” from: configurations/node/keys/token.json
 ```
 
-8. Edit the Configuration file `sage3-prod.hjson`
+7. Edit the Configuration file `sage3-prod.hjson`
 
 ```
 # Open a Terminal
@@ -250,9 +238,9 @@ cd ~/SAGE3-1.1/configurations
 vim sage3-prod.hjson
 ```
 
-9. Start Docker Desktop for macOS
+8. Start Docker Desktop for macOS
 
-10. Pull the Docker Images
+9. Pull the Docker Images
 
 ```
 # Open a Terminal
@@ -263,14 +251,16 @@ cd ~/SAGE3-1.1
 # Pull images
 docker compose pull
 
-# Might take a while but results should be:
+# Might take a while but the results should be similar to:
 Pulling redis-server ... done
 Pulling node-server  ... done
 Pulling python       ... done
 Pulling jupyter      ... done
+Pulling fluentd      ... done
+pulling fastapi      ... done
 ```
 
-11. Start the Server
+10. Start the Server
 
 ```
 # Open a Terminal
