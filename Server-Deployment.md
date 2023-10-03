@@ -513,6 +513,18 @@ This file allows you to configure your server to your specific needs.
     "url": "redis://redis-server:6379"
   },
 
+  // Fluentd log configuration
+  "fluentd": {
+    "server": "fluentd-server",
+    "port": 24224,
+    "databaseLevel": "partial" // all | partial | none
+  },
+
+  // Fastapi python server
+  "fastapi": {
+    "url": "http://fastapi:8000"
+  },
+
  // External Services
  "services": {
     // To enable screen sharing you must register for a Twilio account.
@@ -525,6 +537,12 @@ This file allows you to configure your server to your specific needs.
       apiKey: "",
       // API Secret
       apiSecret: ""
+    },
+    "openai": {
+      // API Key
+      "apiKey": "",
+      // Model name: gpt-3.5-turbo, gpt-4, davinci, ...
+      "model": "gpt-3.5-turbo"
     }
   },
 
@@ -533,8 +551,8 @@ This file allows you to configure your server to your specific needs.
     // Enable Plugins. Allows uploading of Webapps.
     plugins: true,
     // Which Apps to enable.  Available Apps:
-    // ChartMaker, LeafLet, JupyterLab, Notepad, SageCell, KernelDashboard, Stickie, Screenshare, Webview
-    apps: ["ChartMaker", "LeafLet", "Notepad", "SageCell", "KernelDashboard", "Stickie", "Screenshare", "Webview"],
+    // ChartMaker, JupyterLab, Notepad, SageCell, Stickie, Screenshare, Webview
+    apps: ["Chat", "MapGL", "Notepad", "SageCell", "Stickie", "Screenshare", "Webview"],
   },
 
   // Auth Configuration
