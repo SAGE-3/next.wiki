@@ -2,6 +2,7 @@
   - Only the HTTPS port (443) is required to be open. All the communications are initiated with over HTTPS using TLS 1.2.  We use HTTPS calls, secure Websocket communication and peer-to-peer communications (WebRTC), all initiated over HTTPS. Screen-sharing is mediated through a commercial entity (Twilio, for signaling through VPN and such), also over HTTPS.
   - We rely on  delegated authentication services for login: we mostly support Google auth and CILogon which supports a long list of universities and institutions. It's mostly based on a OpenID Connect (OAuth 2.0) interface. Test at: https://test.cilogon.org/
   - We have a simple PIN code system to limit access to some rooms and boards (SHA-1 hash) which should not be considered as a strong password.
+  - In the configuration file, you can specify the email of several admin-level users, who can access an administrative page for maintenance and debugging.
 
 - **Is the content of webview (web content) synchronized across clients ?**
   - No, the content is not synchronized (scrolling, navigation, etc).
