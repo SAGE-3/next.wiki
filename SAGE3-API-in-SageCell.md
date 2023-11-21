@@ -67,12 +67,14 @@ The PySage3 API gets you a handle to a series of functions to query the SAGE3 sy
 
 For instance, to get the list of running applications (smartbits are utility objects to interact with an application):
 ```python
-ps3.get_smartbits(room_id, board_id)
+smartbits = ps3.get_smartbits(room_id, board_id)
+for _, sm in smartbits:
+    print(sm.app_id, sm.data.type, sm.state)
 ```
 
 ![Screenshot 2023-09-20 at 6 29 37 PM](https://github.com/SAGE-3/next/assets/5595452/26cb28f4-b485-4643-b90f-ec44aa044897)
 
-To get information about the current 'cell' application, iterate over the application list and match to the 'app_id' provided:
+To get information about an application, iterate over the application list and match to the 'app_id' provided:
 ```python
 applist = ps3.get_smartbits(room_id, board_id)
 for _, app in applist:
@@ -193,7 +195,13 @@ for _, app in applist:
 
 ### Get applications state
 
-Get the list of application in a board, and then list the state object for each one. Each application has a different state object, so explore with caution.
+Get the list of application in a board, and then list the state object for each one. Each application has a different state object, so explore with caution. You can use the 'get_smartbits' function to get the list of applications which are managed as smartbits (state defined with `pydantic`). The low level API is `get_apps` which returns a list of dictionaries.
+
+```python
+smartbits = ps3.get_smartbits(room_id, board_id)
+for _, sm in smartbits:
+    print(sm.app_id, sm.data.type, sm.state)
+```
 
 ```python
 apps = ps3.get_apps(room_id, board_id)
@@ -239,6 +247,21 @@ for app in apps:
 
 ![Screenshot 2023-09-28 at 12 38 55 PM](https://github.com/SAGE-3/next/assets/5595452/4c312d1d-1473-4172-aaeb-beac6e47507e)
 
+### Uploading a file
+
+Use the `upload_file` function to upload a file to the asset manager. The file is uploaded to the room's asset manager. The function returns the asset ID of the uploaded file. Pass the room ID, the filename, and the file content as a string.
+
+```python
+filedata = """time, revenue, cost
+t1, 20,  155
+t2, 130, 20
+t3, 10, 25
+t4, 20, 30
+t5, 10, 112
+"""
+ps3.upload_file(room_id, "test.csv", filedata)
+```
+
 ## API
 
 The current objects and functions:
@@ -280,6 +303,9 @@ The current objects and functions:
    - `def update_tags(self, app_id, tags)`
  - get_alltags
    - `def get_alltags(self)`
+ - upload_file
+   - `def upload_file(self, room_id, filename, filedata)`
+
 
 
 Reference: https://github.com/SAGE-3/next/blob/dev/foresight/foresight/Sage3Sugar/pysage3.py
