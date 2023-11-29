@@ -1,4 +1,4 @@
-- **On macOS, what to do if I can get to the SAGE3 window (the client disappeared)?**
+- **On macOS, what to do if I can't get to the SAGE3 window (the client disappeared)?**
   - You can go to the menu bar and select 'File / Clear Preferences on Quit' and quit the SAGE3 client and relaunch it. The preferences should have been cleaned, and you can restart fresh.
 ![Screenshot 2023-11-29 at 11 43 02 AM](https://github.com/SAGE-3/next/assets/5595452/be1cc871-6b4d-457f-a736-314fa9b6e762)
 - **What ports need to be open for communication with the SAGE3 server, what encryption and protocols are used and what authentication?**
