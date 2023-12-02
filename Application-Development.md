@@ -24,7 +24,7 @@ The one key thing to ensure are imports in your distributed `index.html` (assets
 
 The Vite example here configures this in step 3, with the `vite.config.js` file, so you don't have to worry about it. If you use your own framework you will have to ensure the paths are relative.
 
-### Webapp
+### Webapp in Typescript
 
 You do not have to use the @sage3/sageplugin library, but without it you will not be able to sync state across clients. Using the @sage3/sageplugin library enables developers to leverage SAGE3 to sync state for their Plugin App across clients.
 
@@ -117,6 +117,66 @@ npm run build
 
 9. Zip the `sage3_plugin_app` folder using your Operating System's tools.
 10. Skip to the `Upload` Section.
+
+
+### Webapp in plain Javascript
+
+If you would rather use plain Javascript instead of Typescript, you can follow the steps below.
+You do not have to use the @sage3/sageplugin library, but without it you will not be able to sync state across clients. The @sage3/sageplugin library enables developers to leverage SAGE3 to sync state for their Plugin App across clients.
+
+Find a complete example here: https://github.com/SAGE-3/plugins/tree/main/counter-js
+
+1. Create a new folder for you plugin app and copy your HTML, CSS, and JS files into it. For instance:
+  - index.html
+  - index.js
+  - style.css
+
+Make sure your HTML file has relative paths to your JS and CSS files, so they can be referenced correctly when the app is uploaded to SAGE3. Load your JS as a module, so you can use ES6 imports.
+
+```
+    <script type="module" src="index.js"></script>
+```
+
+2. (OPTIONAL) Include the [@sage3/sageplugin](https://www.npmjs.com/package/@sage3/sageplugin) library in your `index.js` file. It provides an API to allow the apps developed this way to communicate with the SAGE3 ecosystem.
+
+```
+import { SAGE3Plugin } from "https://unpkg.com/@sage3/sageplugin@0.0.15/src/lib/sageplugin.js";
+```
+
+This load the sageplugin from a CDN server, so you do not have to install it locally.
+
+3. (OPTIONAL) Utilize the @sage3/sageplugin library to communicate with the SAGE3 ecosystem. Here is a basic example to share the state of a counter across mutiple clients:
+
+```
+// The local variable we are syncing
+let counter = 0;
+
+// Intialize the SAGE3Plugin.
+// Only intalize once. Utilize it as a singleton throughout your app.
+const s3api = new SAGE3Plugin();
+
+// Subscribe to updates from the SAGE3 server when other clients update the state.
+s3api.subscribeToUpdates((state) => {
+  if (state.data.state.count) {
+    // update the local counter value
+    counter = state.data.state.count;
+    // update the DOM
+    counterValue.innerHTML = counter;
+  }
+});
+
+// To increment the value of counter
+incrementBtn.addEventListener("click", () => {
+  counter++;
+  counterValue.innerHTML = counter;
+  // Push an update to the SAGE3 server.
+  s3api.update({ state: { count: counter } });
+});
+```
+
+4. Zip your application folder using your Operating System's tools.
+5. Skip to the `Upload` Section.
+
 
 ### Unity
 
