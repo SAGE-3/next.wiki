@@ -3,7 +3,11 @@
   - Install the latest version of the client.
   - as root, create a file in `/etc/apparmor.d/`:
     - file name can/should be (?) the path to the application binary: for instance `home.luc.SAGE3-linux-x64.SAGE3`
-    - the file content is copied from the Chrome one, adjusted for the binary path:
+    - the file content is copied from the Chrome one, adjusted for the binary path (see below)
+  - Then add the file into AppArmor:
+    - as root: `sudo apparmor_parser -r /etc/apparmor.d/home.luc.SAGE3-linux-x64.SAGE3`
+  - Go back to the SAGE3 folder and run './SAGE3'
+
 ```
 abi <abi/4.0>,
 include <tunables/global>
@@ -12,9 +16,7 @@ include <tunables/global>
   userns,
 }
 ```
-  - Then add the file into AppArmor:
-    - as root: `sudo apparmor_parser -r /etc/apparmor.d/home.luc.SAGE3-linux-x64.SAGE3`
-  - Go back to the SAGE3 folder and run './SAGE3'
+
 - **On macOS, what to do if I can't get to the SAGE3 window (the client disappeared)?**
   - You can go to the menu bar and select 'File / Clear Preferences on Quit' and quit the SAGE3 client and relaunch it. The preferences should have been cleaned, and you can restart fresh.
 ![Screenshot 2023-11-29 at 11 43 02 AM](https://github.com/SAGE-3/next/assets/5595452/be1cc871-6b4d-457f-a736-314fa9b6e762)
