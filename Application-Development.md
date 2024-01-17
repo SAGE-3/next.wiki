@@ -247,10 +247,11 @@ To develop the web application you will need to run the frontend and backend in 
 
 1. Open a Terminal and navigate to the `webstack` folder.
 2. Run `yarn install` to install the dependencies.
-3. Run `yarn start` to start the development server. The server is an Express-based web server running on port 3333 by default.
-4. Open a second Terminal and navigate to the `webstack` folder.
-5. Run `yarn webapp` to run the React development server, which runs on port 4200 by default. This server will proxy requests to the backend server.
-6. Open a browser and navigate to `http://localhost:4200`. You should see the SAGE3 login page.
+3. The first time setting your development environment, run `yarn stage` to deploy some files to the dev server.
+4. Run `yarn start` to start the development server. The server is an Express-based web server running on port 3333 by default.
+5. Open a second Terminal and navigate to the `webstack` folder.
+6. Run `yarn webapp` to run the React development server, which runs on port 4200 by default. This server will proxy requests to the backend server.
+7. Open a browser and navigate to `http://localhost:4200`. You should see the SAGE3 login page.
 
 Note: depending on your operating system, you can open Terminal applications as described above, or use VsCode's built-in Terminal.
 
