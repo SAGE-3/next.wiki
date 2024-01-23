@@ -18,6 +18,22 @@
 
 ## Answers
 
+- **How can I check my certificate file?**
+  - A PEM certificate file is a text file structured as follows:
+  - A PEM encoded file includes Base64 data. The private key is prefixed with a "-----BEGIN PRIVATE KEY-----" line and postfixed with an "-----END PRIVATE KEY-----". Certificates are prefixed with a "-----BEGIN CERTIFICATE-----" line and postfixed with an "-----END CERTIFICATE-----" line. Between 'BEGIN' and 'END' blocks (you can have a chain of certificate) you have base64 data encoding the values.
+  - You can run the following command to see the list of subjects and issuing authorities from your certificate file:
+    - `openssl crl2pkcs7 -nocrl -certfile **[CERT FILE]** | openssl pkcs7 -print_certs -noout`
+
+```
+-----BEGIN CERTIFICATE-----
+XXXXX
+-----END CERTIFICATE-----
+-----BEGIN CERTIFICATE-----
+YYYYY
+-----END CERTIFICATE-----
+```
+
+
 - **How can I check that my SSL certificate matches my private key?**
   - You can run openssl commands to verify the modulus of each file is the same
   - For the certificate file: `openssl x509 -noout -modulus [CERT FILE]`
