@@ -1,3 +1,9 @@
+- **How can I check that my SSL certificate matches my private key?**
+  - You can run openssl commands to verify the modulus of each file is the same
+  - For the certificate file: `openssl x509 -noout -modulus [CERT FILE]`
+  - For the key file: `openssl rsa -noout -modulus -in [KEY FILE]`
+  - The output of each command should be EXACTLY the same
+
 - **Can I run the SAGE3 client on Linux while AppArmor is enabled?**
   - It seems that Ubuntu 23.x and 24.x have AppArmor enabled and it causes issues with Chrome/Electron based application using sandboxes.
   - Install the latest version of the client.
