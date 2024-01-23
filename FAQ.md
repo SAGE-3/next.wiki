@@ -1,3 +1,23 @@
+## Questions
+
+- **How can I check that my SSL certificate matches my private key?**
+- **Can I run the SAGE3 client on Linux while AppArmor is enabled?**
+- **On macOS, what to do if I can't get to the SAGE3 window (the client disappeared)?**
+- **What ports need to be open for communication with the SAGE3 server, what encryption and protocols are used and what authentication?**
+- **Is the content of webview (web content) synchronized across clients ?**
+- **Can I be logged in 2 clients at once?**
+- **How to develop or run the Electron client from sources**
+- **What are the command line arguments for the Electron client**
+- **How to logout from the client or switch login account?**
+- **What are the main SAGE3 features?**
+- **Is there a Quick Start guide?**
+- **What are the included applications?**
+- **What are the keyboard shortcuts available?**
+- **Where can I download the binary client for my machine?**
+- **GPU recommendations for tiled display wall?**
+
+## Answers
+
 - **How can I check that my SSL certificate matches my private key?**
   - You can run openssl commands to verify the modulus of each file is the same
   - For the certificate file: `openssl x509 -noout -modulus [CERT FILE]`
