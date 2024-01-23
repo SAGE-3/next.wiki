@@ -1,5 +1,11 @@
 ## Questions
 
+- **How to understand the applications placement on a large wall (or board) from my laptop?**
+- **On a public information display, can I hide the user interface (menu, panels, ...)?**
+- **During a class or a large meeting, there might be a lot of cursor activity and it can be distracting?**
+- **Can I display images for transparency, like a PNG file a transparent background?**
+- **On a public information display, can I hide the user interface (menu, panels, ...)?**
+- **During a class or a large meeting, there might be a lot of cursor activity and it can be distracting?**
 - **How can I check my SSL certificate file for the HTTPS web server?**
 - **How can I check that my SSL certificate matches my private key?**
 - **Can I run the SAGE3 client on Linux while AppArmor is enabled?**
@@ -19,6 +25,25 @@
 
 ## Answers
 
+- **How to understand the applications placement on a large wall (or board) from my laptop?**
+  - You should select the type 'Wall' on the user connected to the wall (or public display). In the home page or inside a board, select the user menu at the bottom left of the screen and select the menu 'Account'. In the popup, switch the 'Type' from 'Client' to 'Wall', and select 'Update'. Now all the remote users will have an representation of the 'wall' viewport (it is updated interactively). Moreover, the icon at the bottom left is now a 'grid' icon.
+
+![wall](https://github.com/SAGE-3/next/assets/5595452/6a1741ae-c4c4-42c1-8bc3-3248235b4efa)
+
+- **On a public information display, can I hide the user interface (menu, panels, ...)?**
+  - Yes, you can hide most of the UI: inside a board, using the right-click menu and deselect ‘Show Interface’. Other clients will still see the UI.
+
+![Screenshot 2024-01-22 at 6 36 03 PM](https://github.com/SAGE-3/next/assets/5595452/cad47934-aa93-40ae-8caa-66122f183bbd)
+
+
+- **During a class or a large meeting, there might be a lot of cursor activity and it can be distracting?**
+  - You can hide cursors when this becomes distracting: using the right-click menu and deselect ‘Show Presence’. The local mouse cursor will still be visible.
+
+![Screenshot 2024-01-22 at 6 36 03 PM](https://github.com/SAGE-3/next/assets/5595452/cad47934-aa93-40ae-8caa-66122f183bbd)
+
+- **Can I display images for transparency, like a PNG file a transparent background?**
+  - No, currently images always have a gray background added. We are currently working on adding support for transparency.
+
 - **How can I check my SSL certificate file for the HTTPS web server?**
   - A PEM encoded file includes Base64 data. The private key is prefixed with a "-----BEGIN PRIVATE KEY-----" line and postfixed with an "-----END PRIVATE KEY-----". Certificates are prefixed with a "-----BEGIN CERTIFICATE-----" line and postfixed with an "-----END CERTIFICATE-----" line. Between 'BEGIN' and 'END' blocks (you can have a chain of certificate) you have base64 data encoding the values.
   - You can run the following command to see the list of subjects and issuing authorities from your certificate file:
@@ -32,7 +57,6 @@ XXXXX
 YYYYY
 -----END CERTIFICATE-----
 ```
-
 
 - **How can I check that my SSL certificate matches my private key?**
   - You can run openssl commands to verify the modulus of each file is the same
