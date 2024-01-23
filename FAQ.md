@@ -1,5 +1,6 @@
 ## Questions
 
+- **How can I check my SSL certificate file for the HTTPS web server?**
 - **How can I check that my SSL certificate matches my private key?**
 - **Can I run the SAGE3 client on Linux while AppArmor is enabled?**
 - **On macOS, what to do if I can't get to the SAGE3 window (the client disappeared)?**
@@ -18,8 +19,7 @@
 
 ## Answers
 
-- **How can I check my certificate file?**
-  - A PEM certificate file is a text file structured as follows:
+- **How can I check my SSL certificate file for the HTTPS web server?**
   - A PEM encoded file includes Base64 data. The private key is prefixed with a "-----BEGIN PRIVATE KEY-----" line and postfixed with an "-----END PRIVATE KEY-----". Certificates are prefixed with a "-----BEGIN CERTIFICATE-----" line and postfixed with an "-----END CERTIFICATE-----" line. Between 'BEGIN' and 'END' blocks (you can have a chain of certificate) you have base64 data encoding the values.
   - You can run the following command to see the list of subjects and issuing authorities from your certificate file:
     - `openssl crl2pkcs7 -nocrl -certfile **[CERT FILE]** | openssl pkcs7 -print_certs -noout`
