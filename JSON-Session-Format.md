@@ -1,3 +1,7 @@
+# JSON Session Format
+
+## Schemas
+
 Here is defined the file format to store the content of a board, including asset definitions and application states. 
 
 The base of the schema for the collection (`zod` definition):
@@ -50,6 +54,7 @@ So the `s3json` file format for now is defined as an array of assets and an arra
   "apps": []
 }
 ```
+## Assets
 
 Assets are pre-defined because they are loaded by some applications. An asset is:
 ```ts
@@ -60,7 +65,9 @@ Assets are pre-defined because they are loaded by some applications. An asset is
 }
 ```
 
-Applications are dumped from the data collections:
+## Applications
+
+Applications are dumped from the data collection:
 ```json
     {
       "_id": "cdd91b9e-5baa-410d-9b99-07c41c6c2af5",
@@ -96,6 +103,8 @@ Applications are dumped from the data collections:
       }
     },
 ```
+
+## Example
 
 Hence a full example of a `.s3json` file is:
 ```json
