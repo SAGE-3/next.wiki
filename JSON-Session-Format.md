@@ -1,4 +1,4 @@
-File format to store the content of a board. 
+File format to store the content of a board, including asset definitions and application states. 
 
 Base of the schema for the collection:
 ```ts
