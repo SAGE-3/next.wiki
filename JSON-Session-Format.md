@@ -17,11 +17,11 @@ export type AppSchema = {
   title: string;
   roomId: string;
   boardId: string;
-  position: Position;
-  size: Size;
-  rotation: Rotation;
-  type: AppName;
-  state: AppState;
+  position: Position;    // { x: z.number(), y: z.number(), z: z.number() }
+  size: Size;            // { width: z.number(), height: z.number(), depth: z.number() }
+  rotation: Rotation;    // { x: z.number(), y: z.number(), z: z.number() }
+  type: AppName;         // string for all the apps
+  state: AppState;       // Application specific schema
   raised: boolean;
   dragging: boolean;
   pinned: boolean;
