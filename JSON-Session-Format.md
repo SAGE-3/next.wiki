@@ -40,9 +40,5 @@ export const schema = z.object({
   fontSize: z.number(),
   color: z.string(),
   lock: z.boolean(),
-  executeInfo: z.object({
-    executeFunc: z.string(),
-    params: z.any(),
-  }),
 });
 ```
