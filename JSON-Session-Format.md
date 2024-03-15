@@ -20,7 +20,7 @@ export type AppSchema = {
   position: Position;    // { x: z.number(), y: z.number(), z: z.number() }
   rotation: Rotation;    // { x: z.number(), y: z.number(), z: z.number() }
   size: Size;            // { width: z.number(), height: z.number(), depth: z.number() }
-  type: AppName;         // string for all the apps
+  type: AppName;         // string, set of all the application names
   state: AppState;       // Application specific schema
   raised: boolean;
   dragging: boolean;
