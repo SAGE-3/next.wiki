@@ -10,3 +10,39 @@ export const SBSchema = z.object({
   _createdBy: z.string(),
 });
 ```
+
+The, a application instance schema is:
+```ts
+export type AppSchema = {
+  title: string;
+  roomId: string;
+  boardId: string;
+  position: Position;
+  size: Size;
+  rotation: Rotation;
+  type: AppName;
+  state: AppState;
+  raised: boolean;
+  dragging: boolean;
+  pinned: boolean;
+};
+```
+
+The application collection stores a union of `SBSchema` and `AppSchema`:
+```ts
+export type App = SBDoc & { data: AppSchema };
+```
+
+Each application defines its own `AppState`. For instance, the `Stickie` application schema is:
+```ts
+export const schema = z.object({
+  text: z.string(),
+  fontSize: z.number(),
+  color: z.string(),
+  lock: z.boolean(),
+  executeInfo: z.object({
+    executeFunc: z.string(),
+    params: z.any(),
+  }),
+});
+```
