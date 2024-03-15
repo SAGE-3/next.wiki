@@ -1,6 +1,6 @@
-File format to store the content of a board, including asset definitions and application states. 
+Here is defined the file format to store the content of a board, including asset definitions and application states. 
 
-Base of the schema for the collection:
+The base of the schema for the collection (`zod` definition):
 ```ts
 export const SBSchema = z.object({
   _id: z.string(),
@@ -11,7 +11,7 @@ export const SBSchema = z.object({
 });
 ```
 
-The, a application instance schema is:
+The application instance schema is:
 ```ts
 export type AppSchema = {
   title: string;
