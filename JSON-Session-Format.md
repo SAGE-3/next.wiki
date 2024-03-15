@@ -52,7 +52,7 @@ So the `s3json` file format for now is defined as an array of assets and an arra
 ```
 
 Assets are pre-defined because they are loaded by some applications. An asset is:
-```json
+```ts
     {
       "id": "3ab878bf-e001-4cfa-b845-39fe31627df8",  // UUID
       "url": "http://example.com/file.jpg",          // a public URL where it can be downloaded
