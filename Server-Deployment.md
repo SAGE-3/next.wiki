@@ -312,7 +312,7 @@ docker run --rm hello-world
 # It deletes the container after it is done
 ```
 
-2. Install NodeJS 18.xx
+2. Install NodeJS 20.xx
 
 - Installation using NodeSource repository
 
@@ -362,7 +362,7 @@ cp CERTIFICATE_FILE ~/SAGE3-1.2/configurations/node/keys
 # Open a Terminal
 
 # Switch to the SAGE3 Node Keys Directory
-cd ~/SAGE3-1.1/configurations/node/keys
+cd ~/SAGE3-1.2/configurations/node/keys
 
 # Generate JWT Keys and Token
 ./genJWT_keys.sh
@@ -375,7 +375,7 @@ cd ~/SAGE3-1.1/configurations/node/keys
 # Open a Terminal
 
 # Change directory to the SAGE3 Server Folder
-cd ~/SAGE3-1.1
+cd ~/SAGE3-1.2
 
 # Edit .env file with your preferred editor
 vim .env
@@ -389,7 +389,7 @@ TOKEN= # token value copied without “” from: configurations/node/keys/token.
 # Open a Terminal
 
 # Change directory to the SAGE3 Server Node Folder
-cd ~/SAGE3-1.1/configurations
+cd ~/SAGE3-1.2/configurations
 
 # Edit the sage3-prod.hjson file with your preferred editor
 # The file is documented with instructions.
@@ -402,7 +402,7 @@ vim sage3-prod.hjson
 # Open a Terminal
 
 # Change to the SAGE3 Server Directory
-cd ~/SAGE3-1.1
+cd ~/SAGE3-1.2
 
 # Pull images
 docker compose pull
@@ -422,7 +422,7 @@ pulling fastapi      ... done
 # Open a Terminal
 
 # Change to the SAGE3 Server Directory
-cd ~/SAGE3-1.1
+cd ~/SAGE3-1.2
 
 # Start Server
 ./GO
