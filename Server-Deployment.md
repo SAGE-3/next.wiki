@@ -502,6 +502,15 @@ This file allows you to configure your server to your specific needs.
       "apiKey": "",
       // Model name: gpt-3.5-turbo, gpt-4, davinci, ...
       "model": "gpt-3.5-turbo"
+    },
+    "codellama": {
+      "url": "https://arcade.evl.uic.edu/codellama",
+      "apiKey": "",
+      "max_tokens": 400
+    },
+    "yolo": {
+      "url": "https://arcade.evl.uic.edu/yolov8",
+      "apiKey": ""
     }
   },
 
@@ -510,8 +519,7 @@ This file allows you to configure your server to your specific needs.
     // Enable Plugins. Allows uploading of Webapps.
     plugins: true,
     // Which Apps to enable.  Available Apps:
-    // ChartMaker, JupyterLab, Notepad, SageCell, Stickie, Screenshare, Webview
-    apps: ["Chat", "MapGL", "Notepad", "SageCell", "Stickie", "Screenshare", "Webview"],
+    apps: ["Chat", "ChartMaker", "CodeEditor", "MapGL", "Notepad", "SageCell", "Stickie", "Screenshare", "Webview", "Poll", "Hawaii Mesonet"]
   },
 
   // Auth Configuration
@@ -536,6 +544,11 @@ This file allows you to configure your server to your specific needs.
     "guestConfig": {
       // Endpoint for the guest login. No need to change this
       "routeEndpoint": "/auth/guest"
+    },
+    // Spectator configuration
+    "spectatorConfig": {
+      // Endpoint for the spectator login. No need to change this
+      "routeEndpoint": "/auth/spectator"
     },
     // Google configuration
     "googleConfig": {
