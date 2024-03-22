@@ -40,29 +40,29 @@ wsl
 sudo apt-get install curl
 
 # Install Node.js repository
-curl -sL https://deb.nodesource.com/setup_18.x | sudo -E bash -
+curl -sL https://deb.nodesource.com/setup_20.x | sudo -E bash -
 # Install Node.js
 sudo apt-get install -y nodejs
 # Test
 node -v
 ```
 
-4. Download the [SAGE3 Linux AMD64 Server Package](https://github.com/SAGE-3/next/releases/download/server-1.1/SAGE3-1.1-linux-amd64.tgz) and extract it within the WSL subsystem
+4. Download the [SAGE3 Linux AMD64 Server Package](https://github.com/SAGE-3/next/releases/download/server-1.2/SAGE3-1.2-linux-amd64.tgz) and extract it within the WSL subsystem
 
 ```
 # Open Powershell and switch to WSL
 wsl
 
 # Download the file if not done already
-curl -LJO https://github.com/SAGE-3/next/releases/download/server-1.1/SAGE3-1.1-linux-amd64.tgz
+curl -LJO https://github.com/SAGE-3/next/releases/download/server-1.2/SAGE3-1.2-linux-amd64.tgz
 
 # Move the downloaded file to your user's home folder
-mv SAGE3-1.1-linux-amd64.tgz ~
+mv SAGE3-1.2-linux-amd64.tgz ~
 cd ~
 
 # Extract file
-tar xvfz SAGE3-1.1-linux-amd64.tgz
-cd SAGE3-1.1
+tar xvfz SAGE3-1.2-linux-amd64.tgz
+cd SAGE3-1.2
 ```
 
 5. Copy your SSL Certificates to the configurations folder. There should be two files, your PRIVATE key and the CERTIFICATE file
@@ -72,8 +72,8 @@ cd SAGE3-1.1
 wsl
 
 # Copy SSL Certs to the SAGE3 Keys folder. Remember these names for later when setting up the configuration file (step 8).
-cp PRIVATE_KEY_FILE ~/SAGE3-1.1/configurations/node/keys
-cp CERTIFICATE_FILE ~/SAGE3-1.1/configurations/node/keys
+cp PRIVATE_KEY_FILE ~/SAGE3-1.2/configurations/node/keys
+cp CERTIFICATE_FILE ~/SAGE3-1.2/configurations/node/keys
 ```
 
 6. Generate JWT Keys and Token
@@ -83,7 +83,7 @@ cp CERTIFICATE_FILE ~/SAGE3-1.1/configurations/node/keys
 wsl
 
 # Switch to the SAGE3 Node Keys Directory
-cd ~/SAGE3-1.1/configurations/node/keys
+cd ~/SAGE3-1.2/configurations/node/keys
 
 # Generate JWT Keys and Token
 ./genJWT_keys.sh
@@ -97,7 +97,7 @@ cd ~/SAGE3-1.1/configurations/node/keys
 wsl
 
 # Change directory to the SAGE3 Server Folder
-cd ~/SAGE3-1.1
+cd ~/SAGE3-1.2
 
 # Edit .env file with your preferred editor
 vim .env
@@ -112,7 +112,7 @@ TOKEN= # token value copied without “” from: configurations/node/keys/token.
 wsl
 
 # Change directory to the SAGE3 Server Node Folder
-cd ~/SAGE3-1.1/configurations/node
+cd ~/SAGE3-1.2/configurations/node
 
 # Edit the sage3-prod.hjson file with your preferred editor
 # The file is documented with instructions.
@@ -128,7 +128,7 @@ vim sage3-prod.hjson
 wsl
 
 # Change to the SAGE3 Server Directory
-cd ~/SAGE3-1.1
+cd ~/SAGE3-1.2
 
 # Pull images
 sudo docker compose pull
@@ -149,7 +149,7 @@ pulling fastapi      ... done
 wsl
 
 # Change to the SAGE3 Server Directory
-cd ~/SAGE3-1.1
+cd ~/SAGE3-1.2
 
 # Start Server
 ./GO
@@ -164,25 +164,25 @@ cd ~/SAGE3-1.1
 
 - Make sure to select the architecture (M1 or Intel) that matches your machine
 
-2. Install NodeJS 18.xx
+2. Install NodeJS 20.xx
 
-- Navigate to [NodeJS Downloads](https://nodejs.org/en/download/) and download the latest v18.x of NodeJS for your machine
+- Navigate to [NodeJS Downloads](https://nodejs.org/en/download/) and download the latest v20.x of NodeJS for your machine
 
 3. Download a SAGE3 server package:
 
-- [SAGE3 Linux AMD64 Server Package for Intel CPUs](https://github.com/SAGE-3/next/releases/download/server-1.1/SAGE3-1.1-linux-amd64.tgz) and extract it
-- [SAGE3 macOS ARM64 Server Package for Arm CPUs](https://github.com/SAGE-3/next/releases/download/server-1.1/SAGE3-1.1-macos-arm64.tgz) and extract it
+- [SAGE3 Linux AMD64 Server Package for Intel CPUs](https://github.com/SAGE-3/next/releases/download/server-1.2/SAGE3-1.2-linux-amd64.tgz) and extract it
+- [SAGE3 macOS ARM64 Server Package for Arm CPUs](https://github.com/SAGE-3/next/releases/download/server-1.2/SAGE3-1.2-macos-arm64.tgz) and extract it
 
 ```
 # Open a Terminal
 
 # Move the downloaded file to your user's home folder
-mv SAGE3-1.1-linux-arm64.tgz ~
+mv SAGE3-1.2-linux-arm64.tgz ~
 cd ~
 
 # Extract file
-tar xvfz SAGE3-1.1-linux-arm64.tgz
-cd SAGE3-1.1
+tar xvfz SAGE3-1.2-linux-arm64.tgz
+cd SAGE3-1.2
 ```
 
 4. Copy your SSL Certificates to the configurations folder. There should be two files, your PRIVATE key and the CERTIFICATE file
@@ -191,8 +191,8 @@ cd SAGE3-1.1
 # Open a Terminal
 
 # Copy SSL Certs to the SAGE3 Keys folder. Remember these names for later when setting up the configuration file (step 7).
-cp PRIVATE_KEY_FILE ~/SAGE3-1.1/configurations/node/keys
-cp CERTIFICATE_FILE ~/SAGE3-1.1/configurations/node/keys
+cp PRIVATE_KEY_FILE ~/SAGE3-1.2/configurations/node/keys
+cp CERTIFICATE_FILE ~/SAGE3-1.2/configurations/node/keys
 ```
 
 
@@ -202,7 +202,7 @@ cp CERTIFICATE_FILE ~/SAGE3-1.1/configurations/node/keys
 # Open a Terminal
 
 # Switch to the SAGE3 Node Keys Directory
-cd ~/SAGE3-1.1/configurations/node/keys
+cd ~/SAGE3-1.2/configurations/node/keys
 
 # Generate JWT Keys and Token
 ./genJWT_keys.sh
@@ -215,7 +215,7 @@ cd ~/SAGE3-1.1/configurations/node/keys
 # Open a Terminal
 
 # Change directory to the SAGE3 Server Folder
-cd ~/SAGE3-1.1
+cd ~/SAGE3-1.2
 
 # Edit .env file with your preferred editor
 vim .env
@@ -229,7 +229,7 @@ TOKEN= # token value copied without “” from: configurations/node/keys/token.
 # Open a Terminal
 
 # Change directory to the SAGE3 Server Node Folder
-cd ~/SAGE3-1.1/configurations
+cd ~/SAGE3-1.2/configurations
 
 # Edit the sage3-prod.hjson file with your preferred editor
 # The file is documented with instructions.
@@ -244,7 +244,7 @@ vim sage3-prod.hjson
 # Open a Terminal
 
 # Change to the SAGE3 Server Directory
-cd ~/SAGE3-1.1
+cd ~/SAGE3-1.2
 
 # Pull images
 docker compose pull
@@ -264,7 +264,7 @@ pulling fastapi      ... done
 # Open a Terminal
 
 # Change to the SAGE3 Server Directory
-cd ~/SAGE3-1.1
+cd ~/SAGE3-1.2
 
 # Start Server
 ./GO
@@ -319,7 +319,7 @@ docker run --rm hello-world
 ```
 # Open a Terminal
 
-curl -fsSL https://deb.nodesource.com/setup_18.x | sudo -E bash -
+curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
 sudo apt-get install -y nodejs
 ```
 
@@ -332,18 +332,18 @@ node -v
 
 3. Download a SAGE3 server package:
 
-- [SAGE3 Linux AMD64 Server Package for Intel CPUs](https://github.com/SAGE-3/next/releases/download/server-1.1/SAGE3-1.1-linux-amd64.tgz) and extract it
+- [SAGE3 Linux AMD64 Server Package for Intel CPUs](https://github.com/SAGE-3/next/releases/download/server-1.2/SAGE3-1.2-linux-amd64.tgz) and extract it
 
 ```
 # Open a Terminal
 
 # Move the downloaded file to your user's home folder
-mv SAGE3-1.1-linux-arm64.tgz ~
+mv SAGE3-1.2-linux-arm64.tgz ~
 cd ~
 
 # Extract file
-tar xvfz SAGE3-1.1-linux-arm64.tgz
-cd SAGE3-1.1
+tar xvfz SAGE3-1.2-linux-arm64.tgz
+cd SAGE3-1.2
 ```
 
 4. Copy your SSL Certificates to the configurations folder. There should be two files, your PRIVATE key and the CERTIFICATE file
@@ -352,8 +352,8 @@ cd SAGE3-1.1
 # Open a Terminal
 
 # Copy SSL Certs to the SAGE3 Keys folder. Remember these names for later when setting up the configuration file (step 7).
-cp PRIVATE_KEY_FILE ~/SAGE3-1.1/configurations/node/keys
-cp CERTIFICATE_FILE ~/SAGE3-1.1/configurations/node/keys
+cp PRIVATE_KEY_FILE ~/SAGE3-1.2/configurations/node/keys
+cp CERTIFICATE_FILE ~/SAGE3-1.2/configurations/node/keys
 ```
 
 5. Generate JWT Keys and Token
