@@ -1,5 +1,6 @@
 ## Questions
 
+- **How to get the PowerPoint presenter view on my laptop during screen sharing?**
 - **How to understand the applications placement on a large wall (or board) from my laptop?**
 - **On a public information display, can I hide the user interface (menu, panels, ...)?**
 - **During a class or a large meeting, there might be a lot of cursor activity and it can be distracting?**
@@ -24,6 +25,9 @@
 - **GPU recommendations for tiled display wall?**
 
 ## Answers
+
+- **How to get the PowerPoint presenter view on my laptop during screen sharing?**
+  - in PowerPoint, there is button on the “slide show” ribbon called “Presenter View”. When you press it, PPT opens 3 windows:  presenter view, slideshow view, and regular editor view. In SAGE3, you just share the slideshow view window. Then bring the presenter view forward on the laptop and give the presentation. It should also work for Zoom a presentation.
 
 - **How to understand the applications placement on a large wall (or board) from my laptop?**
   - You should select the type 'Wall' on the user connected to the wall (or public display). In the home page or inside a board, select the user menu at the bottom left of the screen and select the menu 'Account'. In the popup, switch the 'Type' from 'Client' to 'Wall', and select 'Update'. Now all the remote users will have an representation of the 'wall' viewport (it is updated interactively). Moreover, the icon at the bottom left is now a 'grid' icon.
