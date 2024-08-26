@@ -71,9 +71,28 @@ Each service has a folder inside the ‘configuration’ directory.
       * Google, CILogin, …  
     * Namespace  
       * Copy the key from old configuration
-
-|   // Feedback URL   "feedback": {     "url": "http://sage3-server-status.cis230038.projects.jetstream-cloud.org:3000/feedback"   },  ‘services”: {    ….     "chat": {       "url": "https://arcade.evl.uic.edu/llama",       "model": "llama3",       "max\_tokens": 2048,       "apiKey": ""     },    …. }   "features": {     plugins: true,      apps: \["Chat", "CodeEditor", "MapGL", "Notepad", "SageCell", "Stickie", "Screenshare", "Webview", "Poll", "TLDraw", "Calculator", "Hawaii Mesonet", "JupyterLab"\],   }, |
-| :---- |
+    * Feedback URL
+      * "feedback": {     "url": "http://sage3-server-status.cis230038.projects.jetstream-cloud.org:3000/feedback"   }, 
+    * Services:
+```
+ …
+ "services”: {
+      …
+      "chat": {
+         "url": "https://arcade.evl.uic.edu/llama",
+         "model": "llama3",
+         "max_tokens": 2048,
+         "apiKey": ""
+      },
+      …
+   } 
+  …
+  "features": {
+      "plugins": true,
+      "apps": ["Chat", "CodeEditor", "MapGL", "Notepad", "SageCell", "Stickie", "Screenshare", "Webview", "Poll", "TLDraw", "Calculator", "Hawaii Mesonet", "JupyterLab"],
+  },
+  …
+```
 
 * Your assets (images, PDF, movies, …) are in the \`assets\` sub folder.  
   * Files to save if you want to backup your server.  
