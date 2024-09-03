@@ -785,7 +785,7 @@ To register, use this link: [CILogon Client Registration](https://cilogon.org/oa
 - **Client Name:** The Client Name is displayed to end-users on the Identity Provider selection page.
 - **Contact Email:** This email address is used for operational notices regarding your client and for validating your affiliation. A mailing list address for your operations team is recommended.
 - **Home URL:** URL of the Server (Ex. https://sage3.manoa.hawaii.edu)
-- **Callback URLs:** To ensure CILogon redirects back to the SAGE3 server after the user logins, postfix your server URL with: `/auth/cilogon/redirect`. (Ex. https://sage3.manoa.hawaii.edu/auth/cilogon.redirect)
+- **Callback URLs:** To ensure CILogon redirects back to the SAGE3 server after the user logins, postfix your server URL with: `/auth/cilogon/redirect`. (Ex. https://sage3.manoa.hawaii.edu/auth/cilogon/redirect)
 - **Client Type:** Confidential
 - **Scopes:** Ensure `openid` and `email` are selected.
 - **Refresh Tokens:** No
