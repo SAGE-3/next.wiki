@@ -14,11 +14,79 @@ For new developers, here are the steps to get started with the development of SA
 - Terminal knowledge
 - WSL2 (Windows Subsystem for Linux) if you are on Windows
 
-You will need three Terminal windows open on your desktop or within your code editor.
+### WSL2 and Docker Desktop
+
+On Windows, it is recommended to use WSL2 to run the development environment. WSL2 is a Linux environment that runs on Windows. It is faster than the previous version of WSL and it is compatible with Docker Desktop.
+
+In a Windows terminal, enable WSL2 by running the following command:
+
+```powershell
+wsl --install   # Answer yes to all the prompts
+```
+
+Reboot the PC after the installation is complete. Upon reboot, answer the prompts to set up a new user and password for the WSL2 environment.
+
+Now you can open WSL terminal by typing `wsl` in the command prompt or by opening the Ubuntu terminal from the start menu.
+
+Update the Ubuntu packages:
+
+```bash
+sudo apt-get update
+sudo apt-get upgrade
+```
+
+Install Docker Desktop for Windows and enable WSL2 integration. Docker Desktop for Windows can be downloaded from the Docker website: [Docker Desktop](https://www.docker.com/products/docker-desktop). You can find the WSL documentation [here](https://docs.docker.com/desktop/windows/wsl/). Restart the PC after the Docker installation is complete.
+
+Open Docker Desktop and skip the registration questions. Check if there are any updated available. Make sure to close your WSL terminal before you start the update. Also, 'Enable Start Docker Desktop when you sign in'. Select 'WSL 2 base engine' as the default engine (it should be the default option).
+
+To prove that Docker is working, open a WSL terminal and type:
+
+```bash
+docker ps
+docker images
+docker run hello-world
+```
+
+Install Visual Studio Code in Windows and install the 'Remote - WSL' extension. This extension allows you to open a WSL terminal in VSCode. You should see the WSL installation on the left sidear inside the 'Remote Explorer' tab.
+
+On the WSL, we need to install a few software packages:
+
+```bash
+sudo apt-get install -y curl git
+curl -fsSL https://deb.nodesource.com/setup_20.x -o nodesource_setup.sh
+sudo -E bash nodesource_setup.sh
+sudo apt-get install -y nodejs
+```
+
+To verify that Node.js is installed, type:
+
+```bash
+node -v
+```
+
+To install Yarn, a Nodejs package manager, type:
+
+```bash
+sudo npm install --global yarn
+```
+
+### MacOS
+
+- Install Docker Desktop for Mac
+  - [Docker.com](https://www.docker.com/)
+  - Select the right version for your Mac: Apple Silicon or Intel
+- Install Node.js
+  - Download the LTS version 20.xx of Node.js from the Node.js website
+  - [https://nodejs.org/en/download/prebuilt-binaries](https://nodejs.org/en/download/prebuilt-binaries)
+  - Make sure to install the LTS version (20.xx) and the right architecture (Apple Silicon or Intel, i.e. arm64 or x64).
+- Install yarn using npm in a Terminal window:
+  - `npm install --global yarn`
 
 ## Get the code
 
 The development occurs in the 'dev' branch of the repository. The main branch is for production code only.
+
+On Windowsm, make sure to install the SAGE3 source code inside the WSL environment. Once in a WSL terminal, you can change folder with the 'cd' command that will return you to your home directory.
 
 In a terminal window, clone the repository and checkout the 'dev' branch:
 
