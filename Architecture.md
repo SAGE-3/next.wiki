@@ -1,4 +1,5 @@
 # Overview
+
 SAGE3 utilizes [NodeJs](https://nodejs.dev/en/) as the server-side platform, [React](https://reactjs.org) as a single page application frontend, and [Redis](https://redis.io) as the real time in-memory database. Redis is known for its performance and scalability, making it an ideal choice for realtime applications like SAGE3. NodeJs is used to serve the React web application and provide a simple and intuitive API to access the database through an interface called SAGEBase. SAGEBase utilizes REDIS as a non-relational database and stores data as JSON-like documents in collections. These design choices provide a flexible and scalable solution for managing data, with fast and efficient access to data stored in the database. 
 
 Within the SAGE3 codebase we have 3 core components. 
@@ -45,6 +46,7 @@ Homebase also enables clients to upload files to the server using standard HTTP 
 <img src="https://user-images.githubusercontent.com/19752298/217699862-cb335f9a-4489-4a3d-87da-e1cab46af04a.png"  height="300" />
 
 The HTTP/Websocket code is located here:
+
 ```
 /webstack/apps/homebase/src/api
 /webstack/libs/backend/src/libs/generics
