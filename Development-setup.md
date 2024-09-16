@@ -88,7 +88,7 @@ sudo npm install --global yarn
   - [Docker.com](https://www.docker.com/)
 - Install Node.js
 
-``bash
+```bash
 sudo apt-get install -y curl git
 curl -fsSL https://deb.nodesource.com/setup_20.x -o nodesource_setup.sh
 sudo -E bash nodesource_setup.sh
