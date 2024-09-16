@@ -82,6 +82,25 @@ sudo npm install --global yarn
 - Install yarn using npm in a Terminal window:
   - `npm install --global yarn`
 
+### Linux - Ubuntu
+
+- Install Docker CE
+  - [Docker.com](https://www.docker.com/)
+- Install Node.js
+
+``bash
+sudo apt-get install -y curl git
+curl -fsSL https://deb.nodesource.com/setup_20.x -o nodesource_setup.sh
+sudo -E bash nodesource_setup.sh
+sudo apt-get install -y nodejs
+```
+
+- Install yarn using npm in a Terminal window:
+  - `npm install --global yarn`
+- Install dependecies for the 'canvas' package in Node.js
+  - [Github](https://github.com/Automattic/node-canvas)
+  - `sudo apt-get install build-essential libcairo2-dev libpango1.0-dev libjpeg-dev libgif-dev librsvg2-dev`
+
 ## Get the code
 
 The development occurs in the 'dev' branch of the repository. The main branch is for production code only.
