@@ -98,7 +98,7 @@ sudo apt-get install -y nodejs
 - Install yarn using npm in a Terminal window:
   - `npm install --global yarn`
 - Install dependecies for the 'canvas' package in Node.js
-  - [Github https://github.com/Automattic/node-canvas](https://github.com/Automattic/node-canvas)
+  - [https://github.com/Automattic/node-canvas](https://github.com/Automattic/node-canvas)
   - `sudo apt-get install build-essential libcairo2-dev libpango1.0-dev libjpeg-dev libgif-dev librsvg2-dev`
 
 ## Get the code
