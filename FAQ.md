@@ -1,5 +1,6 @@
 ## Questions
 
+- **What is the upload file size limit?**
 - **How to get the PowerPoint presenter view on my laptop during screen sharing?**
 - **How to understand the applications placement on a large wall (or board) from my laptop?**
 - **On a public information display, can I hide the user interface (menu, panels, ...)?**
@@ -25,6 +26,9 @@
 - **GPU recommendations for tiled display wall?**
 
 ## Answers
+
+- **What is the upload file size limit?**
+  - Currently PDF files are limited to 100MB (to avoid rendering issues with very large files) and all other files are limited to 5GB. Let us know if you need larger files. We might make the limit configurable in the future.
 
 - **How to get the PowerPoint presenter view on my laptop during screen sharing?**
   - in PowerPoint, there is button on the “slide show” ribbon called “Presenter View”. When you press it, PPT opens 3 windows:  presenter view, slideshow view, and regular editor view. In SAGE3, you just share the slideshow view window. Then bring the presenter view forward on the laptop and give the presentation. It should also work for Zoom a presentation.
