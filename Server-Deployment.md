@@ -1,6 +1,26 @@
 # Server Deployment
 
-The SAGE3 server can be deployed on a Window, Mac or Linux machine with a fully qualified name and a SSL certificate to support HTTPS.
+**Updated January 2025**
+
+The SAGE3 server can be deployed on a Window, Mac or Linux machine with a fully qualified name and a SSL certificate to support HTTPS. It includes a series of containers running the services required for the SAGE3 platform (using docker compose).
+
+- For reference, SAGE3 is composed of  
+  - \`redis-server\`: in-memory database  
+  - \`node-server\`: web server  
+  - \`fluentd-server\`: logging server  
+  - \`kernelserver\`: jupyter kernel management  
+  - \`jupyter\`: jupyter server  
+  - \`chromadb\`: Vector database for AI services  
+  - \`seer\`: Python backend for AI services  
+
+To update a server, here are the files to keep/move/backup:
+
+- Your assets (images, PDF, movies, …) are in the `configurations/node/assets` sub folder.
+  - Files to save if you want to backup your server.
+- Your plugins are in the `configurations/node/plugins` sub folder.
+  - Files to save if you want to backup your server.
+- The database data (rooms, boards, users, …) is in `configurations/redis/data/dump.rdb` file
+  - File to save if you want to backup your server.
 
 ## Requirements
 
@@ -16,8 +36,174 @@ The SAGE3 server can be deployed on a Window, Mac or Linux machine with a fully 
   - CILogin OAuth credentials, for authentication
   - Apple with 'Sign in with Apple' credentials, for authentication
   - Twilio API registration, for screen sharing
+  - OpenAI API key, for AI services
 
 ## Installation
+
+Linux is the main platform for SAGE3 production deployment. MacOS and Windows are supported for development and testing. The following instructions are for Linux, MacOS, and Windows.
+
+### Linux
+
+We are mostly using Ubuntu, but the instructions should be similar for other distributions.
+
+1. Install Docker for ubuntu
+
+- Do not install `Docker Desktop` for Ubuntu. Instead, install `Docker Engine` for Ubuntu
+- Have a `sudo` capable user account (not root)
+
+```bash
+# Open a Terminal
+
+# Install docker
+sudo apt-get install docker.io docker-compose-plugin
+
+# Add the user to the docker group
+sudo usermod -aG docker [username]
+
+# Create the new group
+newgrp docker
+
+# Close terminal and open a new one
+```
+
+- Test docker installation
+
+```bash
+# Open a Terminal
+
+# Check docker status
+docker ps
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+
+# Run the test container hello-world
+docker run --rm hello-world
+
+# It pulls hello-world image
+# It runs the image
+# It deletes the container after it is done
+```
+
+2. Install NodeJS 20.xx
+
+- Installation using NodeSource repository
+
+```bash
+# Open a Terminal
+
+curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
+sudo apt-get install -y nodejs
+```
+
+- Test NodeJS installation
+
+```bash
+# Open a Terminal
+node -v
+```
+
+3. Download a SAGE3 server package:
+
+- [SAGE3 Linux AMD64 Server Package for Intel CPUs](https://github.com/SAGE-3/next/releases/download/server-1.4/SAGE3-1.4-linux-amd64.tgz) and extract it.
+
+```bash
+# Open a Terminal
+
+# Move the downloaded file to your user's home folder
+mv SAGE3-1.4-linux-amd64.tgz ~
+cd ~
+
+# Extract file
+tar xvfz SAGE3-1.4-linux-amd64.tgz
+cd SAGE3-1.4
+```
+
+4. Copy your SSL Certificates to the configurations folder. There should be two files, your PRIVATE key and the CERTIFICATE file
+
+```bash
+# Open a Terminal
+
+# Copy SSL Certs to the SAGE3 Keys folder. Remember these names for later when setting up the configuration file (step 7).
+cp PRIVATE_KEY_FILE ~/SAGE3-1.4/configurations/node/keys
+cp CERTIFICATE_FILE ~/SAGE3-1.4/configurations/node/keys
+```
+
+5. Generate JWT Keys and Token
+
+```bash
+# Open a Terminal
+
+# Switch to the SAGE3 Node Keys Directory
+cd ~/SAGE3-1.4/configurations/node/keys
+
+# Generate JWT Keys and Token
+./genJWT_keys.sh
+./genJWT_token.sh
+```
+
+6. Edit the `.env` File
+
+```bash
+# Open a Terminal
+
+# Change directory to the SAGE3 Server Folder
+cd ~/SAGE3-1.4
+
+# Edit .env file and add the name of your server and the token you just generated. Leave other variables as is.
+vim .env
+SAGE3_SERVER=YOUR_SERVERS_HOST_NAME
+TOKEN= # token value copied without “” from: configurations/node/keys/token.json
+CHROMA_SERVER_AUTHN_CREDENTIALS=...
+CHROMA_CLIENT_AUTH_CREDENTIALS=...
+```
+
+7. Edit the Configuration file `sage3-prod.hjson`
+
+```bash
+# Open a Terminal
+
+# Change directory to the SAGE3 Server Node Folder
+cd ~/SAGE3-1.4/configurations
+
+# Edit the sage3-prod.hjson file with your preferred editor
+# The file is documented with instructions.
+vim sage3-prod.hjson
+```
+
+9. Pull the Docker Images
+
+```bash
+# Open a Terminal
+
+# Change to the SAGE3 Server Directory
+cd ~/SAGE3-1.4
+
+# Pull images
+docker compose pull
+
+# Might take a while but results should be:
+ ✔ redis-server Pulled                                                                            0.3s 
+ ✔ node-server Pulled                                                                             0.3s 
+ ✔ seer Pulled                                                                                    0.3s 
+ ✔ fluentd-server Pulled                                                                          0.3s 
+ ✔ jupyter Pulled                                                                                 1.1s 
+ ✔ chromadb Pulled                                                                                0.3s 
+ ✔ kernelserver Pulled                                                                            0.2s 
+```
+
+10. Start the Server
+
+```bash
+# Open a Terminal
+
+# Change to the SAGE3 Server Directory
+cd ~/SAGE3-1.4
+
+# Start Server
+./GO
+
+# To Stop the Server
+./STOP
+```
 
 ### Windows
 
@@ -47,22 +233,22 @@ sudo apt-get install -y nodejs
 node -v
 ```
 
-4. Download the [SAGE3 Linux AMD64 Server Package](https://github.com/SAGE-3/next/releases/download/server-1.2/SAGE3-1.2-linux-amd64.tgz) and extract it within the WSL subsystem
+4. Download the [SAGE3 Linux AMD64 Server Package](https://github.com/SAGE-3/next/releases/download/server-1.4/SAGE3-1.4-linux-amd64.tgz) and extract it within the WSL subsystem
 
 ```
 # Open Powershell and switch to WSL
 wsl
 
 # Download the file if not done already
-curl -LJO https://github.com/SAGE-3/next/releases/download/server-1.2/SAGE3-1.2-linux-amd64.tgz
+curl -LJO https://github.com/SAGE-3/next/releases/download/server-1.4/SAGE3-1.4-linux-amd64.tgz
 
 # Move the downloaded file to your user's home folder
-mv SAGE3-1.2-linux-amd64.tgz ~
+mv SAGE3-1.4-linux-amd64.tgz ~
 cd ~
 
 # Extract file
-tar xvfz SAGE3-1.2-linux-amd64.tgz
-cd SAGE3-1.2
+tar xvfz SAGE3-1.4-linux-amd64.tgz
+cd SAGE3-1.4
 ```
 
 5. Copy your SSL Certificates to the configurations folder. There should be two files, your PRIVATE key and the CERTIFICATE file
@@ -72,8 +258,8 @@ cd SAGE3-1.2
 wsl
 
 # Copy SSL Certs to the SAGE3 Keys folder. Remember these names for later when setting up the configuration file (step 8).
-cp PRIVATE_KEY_FILE ~/SAGE3-1.2/configurations/node/keys
-cp CERTIFICATE_FILE ~/SAGE3-1.2/configurations/node/keys
+cp PRIVATE_KEY_FILE ~/SAGE3-1.4/configurations/node/keys
+cp CERTIFICATE_FILE ~/SAGE3-1.4/configurations/node/keys
 ```
 
 6. Generate JWT Keys and Token
@@ -83,7 +269,7 @@ cp CERTIFICATE_FILE ~/SAGE3-1.2/configurations/node/keys
 wsl
 
 # Switch to the SAGE3 Node Keys Directory
-cd ~/SAGE3-1.2/configurations/node/keys
+cd ~/SAGE3-1.4/configurations/node/keys
 
 # Generate JWT Keys and Token
 ./genJWT_keys.sh
@@ -97,7 +283,7 @@ cd ~/SAGE3-1.2/configurations/node/keys
 wsl
 
 # Change directory to the SAGE3 Server Folder
-cd ~/SAGE3-1.2
+cd ~/SAGE3-1.4
 
 # Edit .env file with your preferred editor
 vim .env
@@ -112,7 +298,7 @@ TOKEN= # token value copied without “” from: configurations/node/keys/token.
 wsl
 
 # Change directory to the SAGE3 Server Node Folder
-cd ~/SAGE3-1.2/configurations/node
+cd ~/SAGE3-1.4/configurations/node
 
 # Edit the sage3-prod.hjson file with your preferred editor
 # The file is documented with instructions.
@@ -128,7 +314,7 @@ vim sage3-prod.hjson
 wsl
 
 # Change to the SAGE3 Server Directory
-cd ~/SAGE3-1.2
+cd ~/SAGE3-1.4
 
 # Pull images
 sudo docker compose pull
@@ -149,7 +335,7 @@ pulling fastapi      ... done
 wsl
 
 # Change to the SAGE3 Server Directory
-cd ~/SAGE3-1.2
+cd ~/SAGE3-1.4
 
 # Start Server
 ./GO
@@ -170,19 +356,19 @@ cd ~/SAGE3-1.2
 
 3. Download a SAGE3 server package:
 
-- [SAGE3 Linux AMD64 Server Package for Intel CPUs](https://github.com/SAGE-3/next/releases/download/server-1.2/SAGE3-1.2-linux-amd64.tgz) and extract it
-- [SAGE3 macOS ARM64 Server Package for Arm CPUs](https://github.com/SAGE-3/next/releases/download/server-1.2/SAGE3-1.2-macos-arm64.tgz) and extract it
+- [SAGE3 macOS ARM64 Server Package for Arm CPUs](https://github.com/SAGE-3/next/releases/download/server-1.4/SAGE3-1.4-macos-arm64.tgz) and extract it
+- [SAGE3 Linux AMD64 Server Package for Intel CPUs](https://github.com/SAGE-3/next/releases/download/server-1.4/SAGE3-1.4-linux-amd64.tgz) and extract it
 
 ```
 # Open a Terminal
 
 # Move the downloaded file to your user's home folder
-mv SAGE3-1.2-linux-arm64.tgz ~
+mv SAGE3-1.4-linux-arm64.tgz ~
 cd ~
 
 # Extract file
-tar xvfz SAGE3-1.2-linux-arm64.tgz
-cd SAGE3-1.2
+tar xvfz SAGE3-1.4-linux-arm64.tgz
+cd SAGE3-1.4
 ```
 
 4. Copy your SSL Certificates to the configurations folder. There should be two files, your PRIVATE key and the CERTIFICATE file
@@ -191,8 +377,8 @@ cd SAGE3-1.2
 # Open a Terminal
 
 # Copy SSL Certs to the SAGE3 Keys folder. Remember these names for later when setting up the configuration file (step 7).
-cp PRIVATE_KEY_FILE ~/SAGE3-1.2/configurations/node/keys
-cp CERTIFICATE_FILE ~/SAGE3-1.2/configurations/node/keys
+cp PRIVATE_KEY_FILE ~/SAGE3-1.4/configurations/node/keys
+cp CERTIFICATE_FILE ~/SAGE3-1.4/configurations/node/keys
 ```
 
 
@@ -202,7 +388,7 @@ cp CERTIFICATE_FILE ~/SAGE3-1.2/configurations/node/keys
 # Open a Terminal
 
 # Switch to the SAGE3 Node Keys Directory
-cd ~/SAGE3-1.2/configurations/node/keys
+cd ~/SAGE3-1.4/configurations/node/keys
 
 # Generate JWT Keys and Token
 ./genJWT_keys.sh
@@ -215,7 +401,7 @@ cd ~/SAGE3-1.2/configurations/node/keys
 # Open a Terminal
 
 # Change directory to the SAGE3 Server Folder
-cd ~/SAGE3-1.2
+cd ~/SAGE3-1.4
 
 # Edit .env file with your preferred editor
 vim .env
@@ -229,7 +415,7 @@ TOKEN= # token value copied without “” from: configurations/node/keys/token.
 # Open a Terminal
 
 # Change directory to the SAGE3 Server Node Folder
-cd ~/SAGE3-1.2/configurations
+cd ~/SAGE3-1.4/configurations
 
 # Edit the sage3-prod.hjson file with your preferred editor
 # The file is documented with instructions.
@@ -244,18 +430,19 @@ vim sage3-prod.hjson
 # Open a Terminal
 
 # Change to the SAGE3 Server Directory
-cd ~/SAGE3-1.2
+cd ~/SAGE3-1.4
 
 # Pull images
 docker compose pull
 
 # Might take a while but the results should be similar to:
-Pulling redis-server ... done
-Pulling node-server  ... done
-Pulling python       ... done
-Pulling jupyter      ... done
-Pulling fluentd      ... done
-pulling fastapi      ... done
+ ✔ redis-server Pulled                                                                            0.3s 
+ ✔ node-server Pulled                                                                             0.3s 
+ ✔ seer Pulled                                                                                    0.3s 
+ ✔ fluentd-server Pulled                                                                          0.3s 
+ ✔ jupyter Pulled                                                                                 1.1s 
+ ✔ chromadb Pulled                                                                                0.3s 
+ ✔ kernelserver Pulled                                                                            0.2s 
 ```
 
 10. Start the Server
@@ -264,165 +451,7 @@ pulling fastapi      ... done
 # Open a Terminal
 
 # Change to the SAGE3 Server Directory
-cd ~/SAGE3-1.2
-
-# Start Server
-./GO
-
-# To Stop the Server
-./STOP
-```
-
-### Ubuntu
-
-1. Install Docker for ubuntu
-
-- Do not install `Docker Desktop` for Ubuntu. Instead, install `Docker Engine` for Ubuntu
-- Have a `sudo` capable user account (not root)
-
-```
-# Open a Terminal
-
-# Install docker
-sudo apt-get install docker.io docker-compose-plugin
-
-# Add the user to the docker group
-sudo usermod -aG docker [username]
-
-# Create the new group
-newgrp docker
-
-# Close terminal and open a new one
-```
-
-- Test docker installation
-
-```
-# Open a Terminal
-
-# Check docker status
-docker ps
-CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
-
-# Run the test container hello-world
-docker run --rm hello-world
-
-# It pulls hello-world image
-# It runs the image
-# It deletes the container after it is done
-```
-
-2. Install NodeJS 20.xx
-
-- Installation using NodeSource repository
-
-```
-# Open a Terminal
-
-curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
-sudo apt-get install -y nodejs
-```
-
-- Test NodeJS installation
-
-```
-# Open a Terminal
-node -v
-```
-
-3. Download a SAGE3 server package:
-
-- [SAGE3 Linux AMD64 Server Package for Intel CPUs](https://github.com/SAGE-3/next/releases/download/server-1.2/SAGE3-1.2-linux-amd64.tgz) and extract it
-
-```
-# Open a Terminal
-
-# Move the downloaded file to your user's home folder
-mv SAGE3-1.2-linux-arm64.tgz ~
-cd ~
-
-# Extract file
-tar xvfz SAGE3-1.2-linux-arm64.tgz
-cd SAGE3-1.2
-```
-
-4. Copy your SSL Certificates to the configurations folder. There should be two files, your PRIVATE key and the CERTIFICATE file
-
-```
-# Open a Terminal
-
-# Copy SSL Certs to the SAGE3 Keys folder. Remember these names for later when setting up the configuration file (step 7).
-cp PRIVATE_KEY_FILE ~/SAGE3-1.2/configurations/node/keys
-cp CERTIFICATE_FILE ~/SAGE3-1.2/configurations/node/keys
-```
-
-5. Generate JWT Keys and Token
-
-```
-# Open a Terminal
-
-# Switch to the SAGE3 Node Keys Directory
-cd ~/SAGE3-1.2/configurations/node/keys
-
-# Generate JWT Keys and Token
-./genJWT_keys.sh
-./genJWT_token.sh
-```
-
-6. Edit the `.env` File
-
-```
-# Open a Terminal
-
-# Change directory to the SAGE3 Server Folder
-cd ~/SAGE3-1.2
-
-# Edit .env file with your preferred editor
-vim .env
-SAGE3_SERVER=YOUR_SERVERS_HOST_NAME
-TOKEN= # token value copied without “” from: configurations/node/keys/token.json
-```
-
-7. Edit the Configuration file `sage3-prod.hjson`
-
-```
-# Open a Terminal
-
-# Change directory to the SAGE3 Server Node Folder
-cd ~/SAGE3-1.2/configurations
-
-# Edit the sage3-prod.hjson file with your preferred editor
-# The file is documented with instructions.
-vim sage3-prod.hjson
-```
-
-9. Pull the Docker Images
-
-```
-# Open a Terminal
-
-# Change to the SAGE3 Server Directory
-cd ~/SAGE3-1.2
-
-# Pull images
-docker compose pull
-
-# Might take a while but results should be:
-Pulling redis-server ... done
-Pulling node-server  ... done
-Pulling python       ... done
-Pulling jupyter      ... done
-Pulling fluentd      ... done
-pulling fastapi      ... done
-```
-
-10. Start the Server
-
-```
-# Open a Terminal
-
-# Change to the SAGE3 Server Directory
-cd ~/SAGE3-1.2
+cd ~/SAGE3-1.4
 
 # Start Server
 ./GO
@@ -440,7 +469,7 @@ Make sure to stop the server (./STOP) before editing the file, and restart the s
 
 This file allows you to configure your server to your specific needs.
 
-```
+```json
 {
    // Is the server in production mode.
    // Leave as true if you are deploying your server.
@@ -479,9 +508,24 @@ This file allows you to configure your server to your specific needs.
     "databaseLevel": "partial" // all | partial | none
   },
 
-  // Fastapi python server
-  "fastapi": {
-    "url": "http://fastapi:8000"
+  // Webserver configuration
+  "webserver": {
+    "logLevel": "all", // all | partial | none,
+    "uploadLimit": "5GB" // file upload size limit in string, optional units: KB, MB, GB, TB
+  },
+
+  // Fastapi python server for kernels
+  "kernels": {
+    "url": "http://kernelserver:8000"
+  },
+  // Fastapi python server for agents
+  "agents": {
+    "url": "http://seer:9999"
+  },
+
+  // Feedback URL
+  "feedback": {
+    "url": "http://sage3-server-status.cis230038.projects.jetstream-cloud.org:3000/feedback"
   },
 
  // External Services
@@ -500,8 +544,14 @@ This file allows you to configure your server to your specific needs.
     "openai": {
       // API Key
       "apiKey": "",
-      // Model name: gpt-3.5-turbo, gpt-4, davinci, ...
-      "model": "gpt-3.5-turbo"
+      // Model name: gpt-3.5-turbo, gpt-4, gpt-4o-mini, ...
+      "model": "gpt-4o-mini"
+    },
+    "llama": {
+      "url": "https://arcade.evl.uic.edu/llama32-11B-vision",
+      "model": "meta/llama-3.2-11b-vision-instruct",
+      "apiKey": "",
+      "max_tokens": 1000
     },
     "codellama": {
       "url": "https://arcade.evl.uic.edu/codellama",
@@ -519,7 +569,7 @@ This file allows you to configure your server to your specific needs.
     // Enable Plugins. Allows uploading of Webapps.
     plugins: true,
     // Which Apps to enable.  Available Apps:
-    apps: ["Chat", "ChartMaker", "CodeEditor", "MapGL", "Notepad", "SageCell", "Stickie", "Screenshare", "Webview", "Poll", "Hawaii Mesonet"]
+    apps: ["Chat", "CodeEditor", "MapGL", "Notepad", "SageCell", "Stickie", "Screenshare", "Webview", "Poll", "TLDraw", "Calculator", "Hawaii Mesonet"]
   },
 
   // Auth Configuration
@@ -535,11 +585,12 @@ This file allows you to configure your server to your specific needs.
       "apple",
       "cilogon",
       "guest",
+      "spectator",
       "jwt"
     ],
     // A List of emails to enable those users to be admins.
     // This will enable a ADMIN page for these users.
-    "admins": [],
+    "admins": [ "toto@example.com", "john@google.com" ],
     // Guest configuration
     "guestConfig": {
       // Endpoint for the guest login. No need to change this
@@ -602,35 +653,65 @@ This file allows you to configure your server to your specific needs.
 }
 ```
 
+### AI Configuration
+
+- Put your OpenAI key to be used on your server. You can create a key and allocate a budget at (OpenAI)[https://platform.openai.com/api-keys].
+- You can use any of the OpenAI models available. The model name can be found at the OpenAI website.
+- When processing PDF files, we use the OpenAI embedded model. PDF analysis might not work without an OpenAI key at this time (January 2025).
+- The Llama model is hosted at the University of Illinois at Chicago. You can use the model without an API key.
+- To disable AI, leave the openai apiKey empty and leave the llama url empty.
+
+```json
+    "openai": {
+      // API Key
+      "apiKey": "",
+      // Model name: gpt-3.5-turbo, gpt-4, gpt-4o-mini, ...
+      "model": "gpt-4o-mini"
+    },
+    "llama": {
+      "url": "https://arcade.evl.uic.edu/llama32-11B-vision",
+      "model": "meta/llama-3.2-11b-vision-instruct",
+      "apiKey": "",
+      "max_tokens": 1000
+    },
+```
+
 ### Status and problem solving
 
 To check if the state of the system, you can use `docker` commands:
 
 - List the docker images present on the system:
 
-```
+```bash
 > docker images
 REPOSITORY                     TAG       IMAGE ID       CREATED        SIZE
-sage3/next                     arm64     f4a12118d9de   19 hours ago   2.81GB
-jupyter/datascience-notebook   latest    0eec664fc1da   2 days ago     4.34GB
-redis/redis-stack-server       latest    6e2ccdafd235   5 days ago     256MB
-sage3/foresight                arm64     5e0d6c0a484c   10 days ago    1.32GB
+REPOSITORY                             TAG               IMAGE ID       CREATED        SIZE
+ghcr.io/sage-3/agents                  dev_arm64         ffaf2a339c7b   22 hours ago   3.73GB
+ghcr.io/sage-3/next                    dev_arm64         1305e9592af5   22 hours ago   2.14GB
+fluent/fluentd                         edge-debian       899f6c4f419f   5 weeks ago    235MB
+chromadb/chroma                        0.5.16            ec7fe55aac18   2 months ago   479MB
+redis/redis-stack-server               latest            a5ac850ed6cb   3 months ago   403MB
+ghcr.io/sage-3/sagekernelserver        arm64             324f16bba2e9   6 months ago   1.07GB
+quay.io/jupyter/datascience-notebook   2024-05-27        0752ac24b52d   7 months ago   5.53GB
 ```
 
 - Check system status
 
-```
+```bash
 > docker ps
 CONTAINER ID   IMAGE                             COMMAND                  CREATED        STATUS                  PORTS                      NAMES
-904b5100f02e   sage3/foresight:arm64             "python proxy.py"        18 hours ago   Up 18 hours                                        sage3-10-python-1
-4c28afb5774a   sage3/next:arm64                  "docker-entrypoint.s…"   18 hours ago   Up 4 hours (healthy)    0.0.0.0:443->443/tcp       sage3-10-node-server-1
-df5c2ded42d9   jupyter/datascience-notebook      "tini -g -- /conf/st…"   18 hours ago   Up 18 hours (healthy)   0.0.0.0:4443->8888/tcp     sage3-10-jupyter-1
-be99c7f9d29e   redis/redis-stack-server:latest   "redis-server /conf/…"   18 hours ago   Up 18 hours             127.0.0.1:6379->6379/tcp   sage3-10-redis-server-1
+20a136469e25   ghcr.io/sage-3/sagekernelserver:arm64             "python src/main.py …"   22 hours ago   Up 22 hours (healthy)   127.0.0.1:8000->8000/tcp               sage3-10-kernelserver-1
+b93c18e46325   d5df36d8db59                                      "docker-entrypoint.s…"   22 hours ago   Up 22 hours (healthy)   0.0.0.0:443->443/tcp                   sage3-10-node-server-1
+e3a6448d6df2   7fc39679f348                                      "fastapi run main.py…"   22 hours ago   Up 22 hours (healthy)   127.0.0.1:9999->9999/tcp               sage3-10-seer-1
+5bc7b93c6bf5   quay.io/jupyter/datascience-notebook:2024-05-27   "tini -g -- start.sh…"   22 hours ago   Up 22 hours (healthy)   127.0.0.1:8888->8888/tcp               sage3-10-jupyter-1
+b6a3ae3c7244   chromadb/chroma:0.5.16                            "/docker_entrypoint.…"   22 hours ago   Up 22 hours (healthy)   127.0.0.1:8100->8000/tcp               sage3-10-chromadb-1
+4776cdcfedf9   redis/redis-stack-server:latest                   "redis-server /conf/…"   22 hours ago   Up 22 hours             127.0.0.1:6379->6379/tcp               sage3-10-redis-server-1
+b2d60836dee3   fluent/fluentd:edge-debian                        "tini -- /bin/entryp…"   22 hours ago   Up 22 hours             5140/tcp, 127.0.0.1:24224->24224/tcp   sage3-10-fluentd-server-1
 ```
 
 - See logs of a container
 
-```
+```bash
 > docker logs sage3-10-node-server-1
 Mode> production
 HTTPS> listening on port 443

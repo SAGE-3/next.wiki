@@ -1,4 +1,4 @@
-# SAGE3 Server Update v1.3
+# SAGE3 Server Update v1.3 - v1.4
 
 Date: 08/12/2024
 
