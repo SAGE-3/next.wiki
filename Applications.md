@@ -1,167 +1,74 @@
 # Applications
 
-Here are the applications in the SAGE3 system.
+## BoardLink
+BoardLink is an application that allows users to paste SAGE3 board links onto the canvas, enabling other users to quickly navigate to the linked board. When a link is pasted, a preview of the linked board is displayed as a minimap, showcasing a snapshot of all the applications on that board. This preview provides users with a visual overview of the linked board's layout, helping them understand its contents before navigating. BoardLink enhances collaboration by allowing users to easily reference and access other boards within the SAGE3 environment, streamlining workflows and improving navigation between boards.
 
 ## CSVViewer
+CSVViewer is a simple application for viewing CSV files. It does not support data manipulation but allows users to upload CSV files to the asset manager, where they are automatically opened in the viewer. Files are parsed on the client side using the csv-parse library, which has the potential to handle large files via its stream API, though this feature is not yet implemented. The table is rendered using React Virtuoso, a high-performance virtualized list component for efficient handling of large datasets.
 
-Simple viewer application from CSV files. No operations on the data is available.
-CSV files can be uploaded to the asset manager and are automatically opened using this application.
-CSV files are parse on the client side using the [csv-parse](https://csv.js.org/parse/) library. It could potentially parse large files using its stream API, but it is not used yet.
-The table is built using [React Virtuoso](https://virtuoso.dev/) which is a high-performance virtualized list component for React.
 
-![Screenshot 2023-03-07 at 2 54 18 PM](https://user-images.githubusercontent.com/5595452/223557405-3cc1ec05-01c2-4101-bfeb-99856d1e9270.jpg)
+## Calculator
+Calculator is a simple application for performing basic arithmetic operations, including addition, subtraction, multiplication, and division. It allows users to quickly input and calculate values with real-time updates. Users can also view their past calculation history, making it easy to reference previous results.
 
-## Clock
 
-Clock is a simple application that displays time using an SVG clock face (current time of the client). D3.js is used to render the clock face and the hands.
-An input box allows the user to type a location to show the time at that location. Google maps is used to geocode the location and `timezonedb` is used to get the time zone information.
-The location/timezone process is buggy right now.
+## DeepImageZoom
+DeepZoom Viewer is an application for viewing DeepZoom images, a tiled format used to display large images efficiently. DeepZoom is supported by many frameworks, making it a versatile format for high-resolution images. Large images are processed using VIPS and converted to DeepZoom format, producing a .dzi file and a directory of tiles that must be hosted on a web server. The application uses the OpenSeadragon library to display and navigate the images smoothly.
 
-![Screenshot 2023-03-07 at 3 04 01 PM](https://user-images.githubusercontent.com/5595452/223557467-920aac2f-90b6-4020-9146-f3656e4a1596.jpg)
+## Chat
+The Chat application within SAGE3 allows users to communicate with each other and interact with an AI assistant by using the "@S" prefix in their chat input. This application leverages the 2D infinite canvas, enabling users to place and organize chat windows alongside other applications. The spatial layout of the canvas offers a flexible communication environment, allowing users to engage in multiple conversations simultaneously while maintaining context and flow. By grouping and repositioning chat windows, users can easily track ongoing discussions and collaborate effectively. This setup not only enhances the usability of individual and group chats but also fosters a more dynamic and interactive experience by integrating communication with other tools and applications on the canvas. Further details on the AI integration can be found in the AI section of the report.
 
-## DataTable
-
-Experiment on displaying tabular data and applying operations on the data (filter, sort, ...) using Python backend.
-
-## DeepZoomImage
-
-A viewer for DeepZoom images. DeepZoom images are a format for tiled images that can be used to display large images. The DeepZoom format is supported by many other frameworks.
-Large images are processed using [VIPS](https://www.libvips.org/) and converted to DeepZoom format. It resuls in a directory with a `dzi` file and a `files` directory with the tiles, that needs to be hosted on a web server.
-We use the [OpenSeadragon](https://openseadragon.github.io/) library to display the images.
-
-Interaction:
-
-- Click and drag to pan
-- Scroll to zoom in and out
-- Click to zoom in, Shift+click to zoom out
-- Keys - and = to zoom in and out
-- Keyboard arrows to pan
-- Minimap on the top-right shows the current view
-
-![dzi](https://user-images.githubusercontent.com/5595452/226064313-e421f456-8d6c-4b99-b6f9-b2f6823fed6b.jpg)
-
-## GLTFViewer
-
-A simple 3D model viewer using the [Three.js](https://threejs.org/) library. We also use the React render for Three.js [react-three/fiber](https://docs.pmnd.rs/react-three-fiber/getting-started/introduction). The model is loaded using the [GLTFLoader](https://threejs.org/docs/#examples/en/loaders/GLTFLoader).
-GLTF files can be uploaded to the asset manager and are automatically opened using this application. The 3D file can be downloaded from the application.
-
-This is a work in progress, to be integrated with the HDM VR work in Unity.
-
-![gltf-molecule](https://user-images.githubusercontent.com/5595452/226064338-3facbbb9-b3cf-436c-83fc-39d24a9eab9d.jpg)
-
-## HCDP
-
-Internal data visualization application for the Hawaii Mesonet project.
+## CodeEditor
+The CodeEditor application facilitates collaborative code writing in real-time using Yjs for synchronization. It supports a variety of programming languages, including C, C++, C#, CSS, HTML, Java, JavaScript, JSON, Markdown, Python, R, TypeScript, and YAML. The application allows multiple users to work on the same code simultaneously, with changes made by one user being instantly reflected for all participants. This real-time collaboration feature supports a range of activities such as pair programming, code review, and joint problem-solving. The editor is designed to maintain synchronization across users, ensuring that all contributors are working with the most up-to-date version of the code.
 
 ## ImageViewer
-
-Application is displaying images. Valid formats are handled when the file is uploaded to the asset manager (JPEG, PNG, ...). HEIC are currently not supported because they require a native library to be installed on the server.
-After upload, all images are scaled to multiple resolutions and converted to the efficent web-compatible WebP format. The original image is also kept for download, but converted to JEPG for compatibility.
-The viewer matches dynamically the window size, dpi of the display, and scale of the board to an optimal resolution.
-
-The application supports displaying bounding boxes generated by AI models.
-The application has also access to all the metadata collected on the initial file (EXIF, IPTC, XMP, ...).
-
-![image_jwst](https://user-images.githubusercontent.com/5595452/226081145-1e3fef54-f239-4bc5-af18-9b67390dd4b2.jpg)
-(ref: NASA)
-
+The ImageViewer application displays images in various formats, including JPEG, PNG, and others, supported upon upload to the asset manager. HEIC files are not currently supported, as they require a native library to be installed on the server. After uploading, images are scaled to multiple resolutions and converted to the web-compatible WebP format. The original image is retained for download but converted to JPEG for compatibility. The viewer dynamically adjusts based on the window size, display DPI, and board scale to ensure an optimal resolution.
 
 ## MapGL
-
-Simple map application using the MapGL library . The user can move the map using the mouse or the keyboard. The navigation is synchronized across all users. Street or satellite view can be selected. An input box allow a user to type a location to show the map at that location. ESRI geocoder is used to geocode the location (using a SAGE3 API key).
-
-![Screenshot 2023-03-07 at 4 26 55 PM](https://user-images.githubusercontent.com/5595452/223581617-5db2fd38-f277-4578-bc4e-46862c508cb8.jpg)
-
-GeoJSON data can be uploaded to the asset manager and displayed on the map.
-
-![leaflet-geojson](https://user-images.githubusercontent.com/5595452/226064563-849eaad5-bf53-43ed-8359-9d45911c1bab.jpg)
+The map application utilizes the MapGL library, enabling users to navigate the map using either the mouse or keyboard for a flexible and interactive experience. Navigation is synchronized across all users, ensuring that all participants are viewing the same area in real time, providing a consistent and collaborative experience. Users can easily switch between street view and satellite view, allowing them to choose the most suitable perspective for their needs. Additionally, an input box allows users to type a specific location, automatically centering the map at that location for easier exploration. The application offers an intuitive interface that supports collaborative interaction and dynamic navigation, making it suitable for group activities or shared exploration.
 
 ## Notepad
-
-Notepad is a collaborative text editor. It uses the [Quill](https://quilljs.com/) library to display the text. Styling can be applied to the text. Produced text can be downloaded as a HTML file. Collaboration is implemented peer-to-peer using [Yjs](https://docs.yjs.dev/) where text `deltas` are exchanged between peers. The text is stored in the SAGE3 application state as needed.
-
-![Screenshot 2023-03-07 at 4 36 57 PM](https://user-images.githubusercontent.com/5595452/223581631-7e336d17-3e3d-4f01-aaac-0415f0f33911.jpg)
-
-## PDFResult
-
-Internal application to display the results of a PDF analysis. Multiple Python libraries are used to extract information from the PDF file in the backend. The results are displayed in a table: metadata, links, references, ...
-
-![Screenshot 2023-03-07 at 4 39 13 PM](https://user-images.githubusercontent.com/5595452/223581651-2bcd3667-2435-4561-bdb1-f1e9f9225698.jpg)
+Notepad is a collaborative text editor that enables multiple users to work on the same document in real time. It uses the Quill library to display and format text, allowing for basic text styling. Users can download the produced text as an HTML file for further use or sharing. Collaboration is implemented through a peer-to-peer architecture using Yjs, where text changes (deltas) are exchanged directly between users, ensuring real-time synchronization. The text is stored in the SAGE3 application state as necessary, maintaining consistency across different sessions. This setup allows for effective collaboration on shared documents while maintaining an efficient and synchronized workflow.
 
 ## PDFViewer
+The PDF Viewer is an application for viewing PDF files. PDF files are uploaded to the asset manager and automatically opened in the application. These files are processed in the backend using pdf.js, converting them into images at multiple resolutions for display. Users can navigate through pages, with page navigation synchronized across all participants. Multiple pages can be displayed simultaneously to maximize screen space. The PDF file can be downloaded from the application, retaining the original PDF format.
 
-PDF viewing application. PDF files are uploaded to the asset manager and are automatically opened using this application. The PDF file can be downloaded from the application. PDF files are processed in the backend using [pdf-js](https://mozilla.github.io/pdf.js/) and converted to images (at multiple resolutions). The images are then displayed in the application. Navigation across pages is synchronized across all users. Multiple pages can be displayed at the same time to leverage the available screen space. The file can be downloaded as a PDF.
+## Poll
+The poll application enables users to create polls and vote on various options. Users can set a title for the poll and add multiple options for voting. Once the poll is created, participants can cast their votes for their preferred choices. The application displays real-time results as a horizontal bar graph, providing a clear visual representation of the votes. As votes are submitted, the graph is updated immediately, allowing all users to see the current distribution of votes. This application is designed to facilitate simple and interactive polling, offering immediate feedback on poll results.
 
-Shortcut keys:
+## SAGECell
+SAGECell is a computational cell application that allows users to enter and execute Python code within a cell, utilizing a Jupyter kernel on the backend. The results of code execution are displayed directly in the cell, supporting various output formats such as text, markdown, images, PDF, HTML, and Plotly. Cells are resizable and can be moved around the board, with synchronization across all users powered by Yjs to maintain consistency. Users can download Python code as a '.py' file and upload it to the asset manager, where opening the file will generate a new cell with the code. Additionally, code cells can be duplicated for quick prototyping. The application uses the Monaco editor, providing an efficient environment for writing and editing Python code.
 
-- Next page: Arrow right, Arrow down
-- Previous page: Arrow left, Arrow up
-- First page: 1 key
-- Last page: 0 key
-- Add a page: + key
-- Remove a page: - key
-
-![Screenshot 2023-03-07 at 4 39 54 PM](https://user-images.githubusercontent.com/5595452/223581696-1ed536a6-3b59-4538-85c5-61892550f817.jpg)
-
-## PluginApp
-
-IFrame application to allow the use of external applications. It can be coupled with the
-[@sage3/sageplugin](https://www.npmjs.com/package/@sage3/sageplugin) npm package to synchronize the state of the application across all users.
-
-All kind of HTML/CSS/JS applications can be used. The application plugin is uploaded and hosted on the SAGE3 server (see plugin documentation).
-
-![plugin-potree](https://user-images.githubusercontent.com/5595452/226064647-4b08d2cd-51f9-45eb-9bd2-6206def9fb2b.jpg)
-![plugin-d3](https://user-images.githubusercontent.com/5595452/226064694-d97658e6-12a3-44cd-83d5-b8c532f73f6e.jpg)
-![plugin-unity3d-car](https://user-images.githubusercontent.com/5595452/226064711-693f54aa-5f98-45df-b561-268d7d3240ce.jpg)
-
-## SageCell
-
-The computational cell application. Python code can be entered in the cell and executed in a Jupyter kernel in the backend. Other languages possible (R, Julia, etc). The results are displayed in the cell: we support most of the cell output formats such as text, markdown, images, PDF, HTML and plotly. The cell can be resized and moved around the board. The cell is synchronized with all users. The code can be downloaded as a '.py' Python file and uploaded to the asset manager. Opening a Python file from the asset manager will open a new cell with the code. A code cell can be duplicated for quick prototyping. The editor used the powerful [Monaco](https://microsoft.github.io/monaco-editor/) editor.
-
-![sage-cell](https://user-images.githubusercontent.com/5595452/226021566-7db34df1-2997-43dd-b319-c81a93fbcb6d.png)
-
-A user can instatiate many kernels in the backend (using the Kernel panel) and switch each cell to any of the available kernels. Execution can be stopped at any time. The cell can be cleared to remove all the output.
-
-![Screenshot 2023-03-07 at 4 54 08 PM](https://user-images.githubusercontent.com/5595452/223581841-209af909-8cbb-42f7-9fa8-44aeb55a920e.jpg)
-
-![Screenshot 2023-03-07 at 4 53 25 PM](https://user-images.githubusercontent.com/5595452/223581797-35be71bd-39e9-46e0-ac49-2b20cfa13dd4.jpg)
-
-![Screenshot 2023-03-07 at 4 53 42 PM](https://user-images.githubusercontent.com/5595452/223581811-a6b50dae-be86-4952-a039-3ace465b9edf.jpg)
 
 ## Screenshare
+Screenshare enables screen sharing through a peer-to-peer connection, with Twilio used as a support service to manage users and rooms. The server needs to be configured with a Twilio API key to support the application. The application uses the twilio-video npm package to handle the screen sharing session. Users can select either a monitor or a window to share, with video quality automatically adjusted to the available bandwidth. The video is synchronized across all users. Sessions are limited to 75 minutes by default, but new sessions can be started immediately. If the user sharing their screen leaves the board, the session closes automatically, though it can also be manually terminated. Multiple users can share their screens simultaneously.
 
-Implemented in the TwilioScreenshare application. Screensharing is backed by a Twilio backend service to manage users and rooms in a peer-to-peer fashion. Your server has to be configured with a Twilio account and a valid API key. The application is using the [twilio-video](https://www.twilio.com/docs/video/javascript) npm package to manage the screensharing session.
-
-A user can select a monitor or a window to share. The quality of the video is adjusted automatically to the available bandwidth. The video is synchronized across all users.
-Because of the associated costs, a session is limit to 75 minutes by default, but another session can be started right away. When the user sharing the screen leaves the board, the session is automatically closed. The user can also close the session manually.
-Multiple users can share their screen at the same time.
-
-![Screenshot 2023-03-17 at 2 26 39 PM](https://user-images.githubusercontent.com/5595452/226020790-e6ef0b2a-bed7-47c9-80e5-a86b6c289dde.jpg)
-
-![Screenshot 2023-03-17 at 2 27 41 PM](https://user-images.githubusercontent.com/5595452/226020829-d18f17f0-5537-4a15-a5eb-15f7093490be.jpg)
 
 ## Stickie
+The Stickie application allows users to create and manage virtual post-it notes on a shared board. Notes can be resized and the font size adjusted to suit the user's needs. Each note is synchronized across all users, ensuring consistency in real-time collaboration. Users can download notes as Text or Markdown files, with '.md' files opening as new notes when imported from the asset manager. Notes can be customized by selecting different colors and locking them to prevent editing by other users.
 
-Post-it note application. A user can create a post-it note and move it around the board. The note is synchronized across all users. The note can be resized and the font size can be adjusted. The note can be downloaded as a Text or Markdown file. Opening a '.md' file from the asset manager will open a new note with the text.
 
-User can select the color of the stickie, the font size, and to lock the stickie to prevent other users from editing it. While editing, 'Shift+Tab' will create a new stickie next to the current one. The name of the user is shown in the title bar of the stickie.
+## Timer
+The Timer application allows users to set and manage countdown timers that are synchronized across all participants. Any changes, such as starting, pausing, or resetting the timer, are immediately reflected for all users to maintain consistency. The timer displays countdowns, with users able to set specific intervals for various tasks or activities. Multiple countdown timers can be run simultaneously, all synchronized in real-time to provide a unified experience for everyone.
 
-![Screenshot 2023-03-07 at 5 23 56 PM](https://user-images.githubusercontent.com/5595452/223581914-f889dfe1-82f0-409b-bb48-c8012ff0e8a3.jpg)
+
+## TLDraw
+TLDraw is a collaborative drawing application that allows users to create and edit drawings in real-time on a shared canvas. Users can select from a variety of drawing tools, including pens, shapes, and colors, to create their artwork. The canvas supports multiple layers, allowing users to organize and edit different elements of their drawings separately. All actions on the canvas, such as drawing or moving objects, are synchronized across all users, ensuring that the changes are instantly reflected for everyone. TLDraw supports features such as undo/redo, zooming, and panning, providing a flexible and user-friendly environment for collaborative drawing. The application is useful for brainstorming sessions, design collaborations, or any activity that involves real-time visual communication.
 
 ## VideoViewer
+The ViewViewer is a video viewing application that allows users to view web-compatible video files. These files are uploaded to the asset manager and automatically opened in the application. MP4 is the preferred format, while MOV files may work if the MP4 codec is used internally. Videos can be downloaded from the application. Navigation is synchronized across all users on a best-effort basis, ensuring a shared viewing experience. Videos are muted by default to prevent audio feedback. The video file itself can also be downloaded for offline use.
 
-Video viewing application. Web-compatible video files are uploaded to the asset manager and are automatically opened using this application. MP4 format is the best option. MOV files might work if MP4 codec is used internally. The video file can be downloaded from the application. Navigation is synchronized across all users in a best effort fashion. The file can be downloaded as a video. Video are muted by default to prevent audio feedback.
+## WebpageLink
+WebpageLink is an application that allows users to paste URLs onto the board, displaying them as clickable links. Users can open the URL in their default system browser or in a WebView application directly within the board. The application fetches and displays metadata from the URL, such as the title, description, and image preview, using the url-metadata library. This provides users with additional context about the linked content before deciding how to open it. WebpageLink enhances navigation by enabling easy access to external content while keeping users within the collaborative environment of the board.
 
-![video-quest](https://user-images.githubusercontent.com/5595452/226064758-b04abd52-e72f-4ff2-a65f-10cf1f85f149.jpg)
+## WebView
+The Webview application allows users to open a browser window within the board to display most web pages. While navigation is synchronized across all users, the scroll position is not. Non-deterministic pages (e.g., those with ads) or pages using WebGL/canvas (such as games) may not synchronize properly. Login pages may also have issues. It is recommended to use public content within webviews, such as a public Google Doc page.
+Basic navigation and scaling controls are available in the toolbar, and webviews are muted by default to prevent audio feedback. Users can open links in a new webview by holding 'Ctrl' (or 'Cmd') and clicking on the link. The Webview uses the Webview API from Electron for rendering.
 
-## Webview
 
-Webview is browser window that can be opened in the board. It can be used to display `most` web pages. The navigation is synchronized across all users, but NOT the scroll position. Non-deterministic web pages (such as pages with ads) or pages with wegbl/canvas (such as games) might not synchronize properly. Login pages might not work properly. It is best to use `public` content inside webviews (like public page of a Google doc).
 
-Basic navigation and scaling is provided in the toolbar. Webviews are muted by default to prevent audio feedback. Using 'Ctrl-click / Cmd-click' when clicking on a link in a webview will open the link in a new webview next to the current one.
 
-The webview is using the [webview](https://www.electronjs.org/docs/latest/api/webview-tag) API from Electron.
 
-![webview_gateways](https://user-images.githubusercontent.com/5595452/226081198-37604db1-1d7a-42e5-8305-a95bdd72f8f0.jpg)
-![webview-pubmed](https://user-images.githubusercontent.com/5595452/226064775-3dc15b8f-7e4c-42d5-a07e-28b7a32e4f77.jpg)
+
+
+
 
