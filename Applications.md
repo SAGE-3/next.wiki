@@ -65,6 +65,8 @@ The poll application enables users to create polls and vote on various options. 
 ## SAGECell
 SAGECell is a computational cell application that allows users to enter and execute Python code within a cell, utilizing a Jupyter kernel on the backend. The results of code execution are displayed directly in the cell, supporting various output formats such as text, markdown, images, PDF, HTML, and Plotly. Cells are resizable and can be moved around the board, with synchronization across all users powered by Yjs to maintain consistency. Users can download Python code as a '.py' file and upload it to the asset manager, where opening the file will generate a new cell with the code. Additionally, code cells can be duplicated for quick prototyping. The application uses the Monaco editor, providing an efficient environment for writing and editing Python code.
 
+![image](https://github.com/user-attachments/assets/47821f7e-79f5-4f1c-ada0-15b0a9067ca9)
+
 
 ## Screenshare
 Screenshare enables screen sharing through a peer-to-peer connection, with Twilio used as a support service to manage users and rooms. The server needs to be configured with a Twilio API key to support the application. The application uses the twilio-video npm package to handle the screen sharing session. Users can select either a monitor or a window to share, with video quality automatically adjusted to the available bandwidth. The video is synchronized across all users. Sessions are limited to 75 minutes by default, but new sessions can be started immediately. If the user sharing their screen leaves the board, the session closes automatically, though it can also be manually terminated. Multiple users can share their screens simultaneously.
