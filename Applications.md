@@ -30,20 +30,31 @@ The Chat application within SAGE3 allows users to communicate with each other an
 ## CodeEditor
 The CodeEditor application facilitates collaborative code writing in real-time using Yjs for synchronization. It supports a variety of programming languages, including C, C++, C#, CSS, HTML, Java, JavaScript, JSON, Markdown, Python, R, TypeScript, and YAML. The application allows multiple users to work on the same code simultaneously, with changes made by one user being instantly reflected for all participants. This real-time collaboration feature supports a range of activities such as pair programming, code review, and joint problem-solving. The editor is designed to maintain synchronization across users, ensuring that all contributors are working with the most up-to-date version of the code.
 
+![image](https://github.com/user-attachments/assets/9f0a307f-77f9-43b2-bd14-5b8126d8223a)
+
+
 ## ImageViewer
 The ImageViewer application displays images in various formats, including JPEG, PNG, and others, supported upon upload to the asset manager. HEIC files are not currently supported, as they require a native library to be installed on the server. After uploading, images are scaled to multiple resolutions and converted to the web-compatible WebP format. The original image is retained for download but converted to JPEG for compatibility. The viewer dynamically adjusts based on the window size, display DPI, and board scale to ensure an optimal resolution.
 
 ## MapGL
 The map application utilizes the MapGL library, enabling users to navigate the map using either the mouse or keyboard for a flexible and interactive experience. Navigation is synchronized across all users, ensuring that all participants are viewing the same area in real time, providing a consistent and collaborative experience. Users can easily switch between street view and satellite view, allowing them to choose the most suitable perspective for their needs. Additionally, an input box allows users to type a specific location, automatically centering the map at that location for easier exploration. The application offers an intuitive interface that supports collaborative interaction and dynamic navigation, making it suitable for group activities or shared exploration.
 
+![image](https://github.com/user-attachments/assets/1aea135a-79ac-470d-821e-61ed633ad275)
+
+
 ## Notepad
 Notepad is a collaborative text editor that enables multiple users to work on the same document in real time. It uses the Quill library to display and format text, allowing for basic text styling. Users can download the produced text as an HTML file for further use or sharing. Collaboration is implemented through a peer-to-peer architecture using Yjs, where text changes (deltas) are exchanged directly between users, ensuring real-time synchronization. The text is stored in the SAGE3 application state as necessary, maintaining consistency across different sessions. This setup allows for effective collaboration on shared documents while maintaining an efficient and synchronized workflow.
+
+![image](https://github.com/user-attachments/assets/20035f69-a7ef-4ea2-a36f-2fd272bd7d08)
+
 
 ## PDFViewer
 The PDF Viewer is an application for viewing PDF files. PDF files are uploaded to the asset manager and automatically opened in the application. These files are processed in the backend using pdf.js, converting them into images at multiple resolutions for display. Users can navigate through pages, with page navigation synchronized across all participants. Multiple pages can be displayed simultaneously to maximize screen space. The PDF file can be downloaded from the application, retaining the original PDF format.
 
 ## Poll
 The poll application enables users to create polls and vote on various options. Users can set a title for the poll and add multiple options for voting. Once the poll is created, participants can cast their votes for their preferred choices. The application displays real-time results as a horizontal bar graph, providing a clear visual representation of the votes. As votes are submitted, the graph is updated immediately, allowing all users to see the current distribution of votes. This application is designed to facilitate simple and interactive polling, offering immediate feedback on poll results.
+
+![image](https://github.com/user-attachments/assets/d45469e2-0e62-4a95-82c0-059b31c6b10f)
 
 ## SAGECell
 SAGECell is a computational cell application that allows users to enter and execute Python code within a cell, utilizing a Jupyter kernel on the backend. The results of code execution are displayed directly in the cell, supporting various output formats such as text, markdown, images, PDF, HTML, and Plotly. Cells are resizable and can be moved around the board, with synchronization across all users powered by Yjs to maintain consistency. Users can download Python code as a '.py' file and upload it to the asset manager, where opening the file will generate a new cell with the code. Additionally, code cells can be duplicated for quick prototyping. The application uses the Monaco editor, providing an efficient environment for writing and editing Python code.
