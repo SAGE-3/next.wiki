@@ -12,12 +12,20 @@ CSVViewer is a simple application for viewing CSV files. It does not support dat
 ## Calculator
 Calculator is a simple application for performing basic arithmetic operations, including addition, subtraction, multiplication, and division. It allows users to quickly input and calculate values with real-time updates. Users can also view their past calculation history, making it easy to reference previous results.
 
+![image](https://github.com/user-attachments/assets/3005d0bd-eb73-4008-b060-feb210a331df)
+
 
 ## DeepImageZoom
 DeepZoom Viewer is an application for viewing DeepZoom images, a tiled format used to display large images efficiently. DeepZoom is supported by many frameworks, making it a versatile format for high-resolution images. Large images are processed using VIPS and converted to DeepZoom format, producing a .dzi file and a directory of tiles that must be hosted on a web server. The application uses the OpenSeadragon library to display and navigate the images smoothly.
 
+![image](https://github.com/user-attachments/assets/b0598505-3b81-4c24-9c2a-8e9a00197052)
+
+
 ## Chat
-The Chat application within SAGE3 allows users to communicate with each other and interact with an AI assistant by using the "@S" prefix in their chat input. This application leverages the 2D infinite canvas, enabling users to place and organize chat windows alongside other applications. The spatial layout of the canvas offers a flexible communication environment, allowing users to engage in multiple conversations simultaneously while maintaining context and flow. By grouping and repositioning chat windows, users can easily track ongoing discussions and collaborate effectively. This setup not only enhances the usability of individual and group chats but also fosters a more dynamic and interactive experience by integrating communication with other tools and applications on the canvas. Further details on the AI integration can be found in the AI section of the report.
+The Chat application within SAGE3 allows users to communicate with each other and interact with an AI assistant by using the "@S" prefix in their chat input. This application leverages the 2D infinite canvas, enabling users to place and organize chat windows alongside other applications. The spatial layout of the canvas offers a flexible communication environment, allowing users to engage in multiple conversations simultaneously while maintaining context and flow. By grouping and repositioning chat windows, users can easily track ongoing discussions and collaborate effectively. This setup not only enhances the usability of individual and group chats but also fosters a more dynamic and interactive experience by integrating communication with other tools and applications on the canvas.
+
+![image](https://github.com/user-attachments/assets/a6ed1c02-9e98-4947-a744-03cce47dc7bd)
+
 
 ## CodeEditor
 The CodeEditor application facilitates collaborative code writing in real-time using Yjs for synchronization. It supports a variety of programming languages, including C, C++, C#, CSS, HTML, Java, JavaScript, JSON, Markdown, Python, R, TypeScript, and YAML. The application allows multiple users to work on the same code simultaneously, with changes made by one user being instantly reflected for all participants. This real-time collaboration feature supports a range of activities such as pair programming, code review, and joint problem-solving. The editor is designed to maintain synchronization across users, ensuring that all contributors are working with the most up-to-date version of the code.
