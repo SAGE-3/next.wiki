@@ -2,10 +2,6 @@
 
 Here are the applications in the SAGE3 system.
 
-## AIPane
-
-Experiment on triggering AI models from the UI.
-
 ## CSVViewer
 
 Simple viewer application from CSV files. No operations on the data is available.
@@ -15,17 +11,6 @@ The table is built using [React Virtuoso](https://virtuoso.dev/) which is a high
 
 ![Screenshot 2023-03-07 at 2 54 18 PM](https://user-images.githubusercontent.com/5595452/223557405-3cc1ec05-01c2-4101-bfeb-99856d1e9270.jpg)
 
-## ChartGenerator
-
-Internal application to generate charts in `chartjs` for the HCDP (Hawaii Mesonet) data visualization application.
-
-
-## ChartMaker
-
-Internal application (Arti) to generate charts from datasets using a natural language processing (NLP) module.
-
-![arti](https://user-images.githubusercontent.com/5595452/226081128-a48ce2a6-3348-449a-b76c-e8a93f9c24c7.jpg)
-
 ## Clock
 
 Clock is a simple application that displays time using an SVG clock face (current time of the client). D3.js is used to render the clock face and the hands.
@@ -33,19 +18,6 @@ An input box allows the user to type a location to show the time at that locatio
 The location/timezone process is buggy right now.
 
 ![Screenshot 2023-03-07 at 3 04 01 PM](https://user-images.githubusercontent.com/5595452/223557467-920aac2f-90b6-4020-9146-f3656e4a1596.jpg)
-
-## Cobrowse
-
-An experiement in cobrowsing. The user starting the session is the "driver" and streams the pixels of the browser window to the other users. The other users are "passengers" and see the driver's browser window.
-Pixels are captured using Electron API of the webview and sent using websockets. A webRTC peer-to-peer approach could be used instead of websockets.
-
-Application not functional yet.
-
-## Counter
-
-A simple counter application that can be used to test the SAGE3 system and a tutorial for creating new applications, showing how to maintain state and communicate with the server.
-
-![Screenshot 2023-03-07 at 3 04 45 PM](https://user-images.githubusercontent.com/5595452/223557624-173c2ca5-654b-4832-876b-5f514bee5172.jpg)
 
 ## DataTable
 
@@ -93,27 +65,14 @@ The application has also access to all the metadata collected on the initial fil
 ![image_jwst](https://user-images.githubusercontent.com/5595452/226081145-1e3fef54-f239-4bc5-af18-9b67390dd4b2.jpg)
 (ref: NASA)
 
-## JupyterLab
 
-Webview into the Jupyter instance running in the backend.
-Might be deprecated in the future (security and collaboration issues).
-Migtht be replaced by a standard notebook render (PDF, image, ...) or a nbviewer instance.
+## MapGL
 
-![notebook](https://user-images.githubusercontent.com/5595452/226064527-a87e7632-ecd4-470a-af5d-2ca1b38e9ce9.jpg)
-
-## KernelDashboard
-
-Application to create and monitor Jupyter kernels in the backend.
-
-Deprecated, to be converted to a panel.
-
-## LeafLet
-
-Simple map application using the Leaflet library and the react-leaflet module [react-leaflet](https://react-leaflet.js.org/). The user can move the map using the mouse or the keyboard. The navigation is synchronized across all users. Street or satellite view can be selected. An input box allow a user to type a location to show the map at that location. ESRI geocoder is used to geocode the location (using a SAGE3 API key).
+Simple map application using the MapGL library . The user can move the map using the mouse or the keyboard. The navigation is synchronized across all users. Street or satellite view can be selected. An input box allow a user to type a location to show the map at that location. ESRI geocoder is used to geocode the location (using a SAGE3 API key).
 
 ![Screenshot 2023-03-07 at 4 26 55 PM](https://user-images.githubusercontent.com/5595452/223581617-5db2fd38-f277-4578-bc4e-46862c508cb8.jpg)
 
-GeoJSON data can be uploaded to the asset manager and displayed on the map. The data is displayed using a Leaflet.GeoJSON data layer.
+GeoJSON data can be uploaded to the asset manager and displayed on the map.
 
 ![leaflet-geojson](https://user-images.githubusercontent.com/5595452/226064563-849eaad5-bf53-43ed-8359-9d45911c1bab.jpg)
 
@@ -181,14 +140,6 @@ Multiple users can share their screen at the same time.
 
 ![Screenshot 2023-03-17 at 2 27 41 PM](https://user-images.githubusercontent.com/5595452/226020829-d18f17f0-5537-4a15-a5eb-15f7093490be.jpg)
 
-## Seer
-
-Experiment in AI, NLP and Programming.
-
-## SensorOverview
-
-Internal data visualization application for the Hawaii Mesonet project.
-
 ## Stickie
 
 Post-it note application. A user can create a post-it note and move it around the board. The note is synchronized across all users. The note can be resized and the font size can be adjusted. The note can be downloaded as a Text or Markdown file. Opening a '.md' file from the asset manager will open a new note with the text.
@@ -196,17 +147,6 @@ Post-it note application. A user can create a post-it note and move it around th
 User can select the color of the stickie, the font size, and to lock the stickie to prevent other users from editing it. While editing, 'Shift+Tab' will create a new stickie next to the current one. The name of the user is shown in the title bar of the stickie.
 
 ![Screenshot 2023-03-07 at 5 23 56 PM](https://user-images.githubusercontent.com/5595452/223581914-f889dfe1-82f0-409b-bb48-c8012ff0e8a3.jpg)
-
-## VegaLite
-
-Editor for the Vega-Lite visualization language. The editor used the powerful [Monaco](https://microsoft.github.io/monaco-editor/) editor. It loads a JSON specification and displays the visualization in the VegaLiteViewer application. JSON files from the asset manager can be opened in the editor.
-
-![Screenshot 2023-03-07 at 5 27 55 PM](https://user-images.githubusercontent.com/5595452/223581944-a191906a-a538-4af7-9e04-91923a5df929.jpg)
-
-## VegaLiteViewer
-
-Internal data visualization application for the VegaLite application. Allows the visualization to be saved as PNG image file.
-The viewer is using the [vega-embed](https://github.com/vega/vega-embed) to render a Vega-Lite visualization.
 
 ## VideoViewer
 
