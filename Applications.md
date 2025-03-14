@@ -3,6 +3,9 @@
 ## BoardLink
 BoardLink is an application that allows users to paste SAGE3 board links onto the canvas, enabling other users to quickly navigate to the linked board. When a link is pasted, a preview of the linked board is displayed as a minimap, showcasing a snapshot of all the applications on that board. This preview provides users with a visual overview of the linked board's layout, helping them understand its contents before navigating. BoardLink enhances collaboration by allowing users to easily reference and access other boards within the SAGE3 environment, streamlining workflows and improving navigation between boards.
 
+![image](https://github.com/user-attachments/assets/67c4e180-be47-414f-8838-847472b96a0a)
+
+
 ## CSVViewer
 CSVViewer is a simple application for viewing CSV files. It does not support data manipulation but allows users to upload CSV files to the asset manager, where they are automatically opened in the viewer. Files are parsed on the client side using the csv-parse library, which has the potential to handle large files via its stream API, though this feature is not yet implemented. The table is rendered using React Virtuoso, a high-performance virtualized list component for efficient handling of large datasets.
 
@@ -89,10 +92,10 @@ The ViewViewer is a video viewing application that allows users to view web-comp
 
 ![unnamed](https://github.com/user-attachments/assets/c23f8d5d-e766-4cb1-9544-21b3f2adead3)
 
-
-
 ## WebpageLink
 WebpageLink is an application that allows users to paste URLs onto the board, displaying them as clickable links. Users can open the URL in their default system browser or in a WebView application directly within the board. The application fetches and displays metadata from the URL, such as the title, description, and image preview, using the url-metadata library. This provides users with additional context about the linked content before deciding how to open it. WebpageLink enhances navigation by enabling easy access to external content while keeping users within the collaborative environment of the board.
+
+![image](https://github.com/user-attachments/assets/acf744b4-3460-4733-ae11-6abb5a01d1ae)
 
 ## WebView
 The Webview application allows users to open a browser window within the board to display most web pages. While navigation is synchronized across all users, the scroll position is not. Non-deterministic pages (e.g., those with ads) or pages using WebGL/canvas (such as games) may not synchronize properly. Login pages may also have issues. It is recommended to use public content within webviews, such as a public Google Doc page.
