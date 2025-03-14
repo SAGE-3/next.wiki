@@ -63,20 +63,30 @@ SAGECell is a computational cell application that allows users to enter and exec
 ## Screenshare
 Screenshare enables screen sharing through a peer-to-peer connection, with Twilio used as a support service to manage users and rooms. The server needs to be configured with a Twilio API key to support the application. The application uses the twilio-video npm package to handle the screen sharing session. Users can select either a monitor or a window to share, with video quality automatically adjusted to the available bandwidth. The video is synchronized across all users. Sessions are limited to 75 minutes by default, but new sessions can be started immediately. If the user sharing their screen leaves the board, the session closes automatically, though it can also be manually terminated. Multiple users can share their screens simultaneously.
 
+![image](https://github.com/user-attachments/assets/14213f57-4231-47aa-85c4-d8c85315d36c)
+
 
 ## Stickie
 The Stickie application allows users to create and manage virtual post-it notes on a shared board. Notes can be resized and the font size adjusted to suit the user's needs. Each note is synchronized across all users, ensuring consistency in real-time collaboration. Users can download notes as Text or Markdown files, with '.md' files opening as new notes when imported from the asset manager. Notes can be customized by selecting different colors and locking them to prevent editing by other users.
+
+![image](https://github.com/user-attachments/assets/867223e4-ec8b-4f47-8e5c-7384303667e9)
 
 
 ## Timer
 The Timer application allows users to set and manage countdown timers that are synchronized across all participants. Any changes, such as starting, pausing, or resetting the timer, are immediately reflected for all users to maintain consistency. The timer displays countdowns, with users able to set specific intervals for various tasks or activities. Multiple countdown timers can be run simultaneously, all synchronized in real-time to provide a unified experience for everyone.
 
+![image](https://github.com/user-attachments/assets/1689988d-e3b6-410d-bcca-cae13d2e58f9)
+
 
 ## TLDraw
 TLDraw is a collaborative drawing application that allows users to create and edit drawings in real-time on a shared canvas. Users can select from a variety of drawing tools, including pens, shapes, and colors, to create their artwork. The canvas supports multiple layers, allowing users to organize and edit different elements of their drawings separately. All actions on the canvas, such as drawing or moving objects, are synchronized across all users, ensuring that the changes are instantly reflected for everyone. TLDraw supports features such as undo/redo, zooming, and panning, providing a flexible and user-friendly environment for collaborative drawing. The application is useful for brainstorming sessions, design collaborations, or any activity that involves real-time visual communication.
 
+![image](https://github.com/user-attachments/assets/e617e720-3342-45da-8198-1365a7f2d712)
+
+
 ## VideoViewer
 The ViewViewer is a video viewing application that allows users to view web-compatible video files. These files are uploaded to the asset manager and automatically opened in the application. MP4 is the preferred format, while MOV files may work if the MP4 codec is used internally. Videos can be downloaded from the application. Navigation is synchronized across all users on a best-effort basis, ensuring a shared viewing experience. Videos are muted by default to prevent audio feedback. The video file itself can also be downloaded for offline use.
+
 ![unnamed](https://github.com/user-attachments/assets/c23f8d5d-e766-4cb1-9544-21b3f2adead3)
 
 
@@ -88,6 +98,7 @@ WebpageLink is an application that allows users to paste URLs onto the board, di
 The Webview application allows users to open a browser window within the board to display most web pages. While navigation is synchronized across all users, the scroll position is not. Non-deterministic pages (e.g., those with ads) or pages using WebGL/canvas (such as games) may not synchronize properly. Login pages may also have issues. It is recommended to use public content within webviews, such as a public Google Doc page.
 Basic navigation and scaling controls are available in the toolbar, and webviews are muted by default to prevent audio feedback. Users can open links in a new webview by holding 'Ctrl' (or 'Cmd') and clicking on the link. The Webview uses the Webview API from Electron for rendering.
 
+![image](https://github.com/user-attachments/assets/6a9ee392-c77a-446f-8682-d0893aa4ce1b)
 
 
 
