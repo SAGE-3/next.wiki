@@ -57,6 +57,9 @@ Notepad is a collaborative text editor that enables multiple users to work on th
 ## PDFViewer
 The PDF Viewer is an application for viewing PDF files. PDF files are uploaded to the asset manager and automatically opened in the application. These files are processed in the backend using pdf.js, converting them into images at multiple resolutions for display. Users can navigate through pages, with page navigation synchronized across all participants. Multiple pages can be displayed simultaneously to maximize screen space. The PDF file can be downloaded from the application, retaining the original PDF format.
 
+![image](https://github.com/user-attachments/assets/ee3683ea-6375-402c-945f-ac0374dbd32a)
+
+
 ## Poll
 The poll application enables users to create polls and vote on various options. Users can set a title for the poll and add multiple options for voting. Once the poll is created, participants can cast their votes for their preferred choices. The application displays real-time results as a horizontal bar graph, providing a clear visual representation of the votes. As votes are submitted, the graph is updated immediately, allowing all users to see the current distribution of votes. This application is designed to facilitate simple and interactive polling, offering immediate feedback on poll results.
 
