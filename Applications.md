@@ -6,6 +6,8 @@ BoardLink is an application that allows users to paste SAGE3 board links onto th
 ## CSVViewer
 CSVViewer is a simple application for viewing CSV files. It does not support data manipulation but allows users to upload CSV files to the asset manager, where they are automatically opened in the viewer. Files are parsed on the client side using the csv-parse library, which has the potential to handle large files via its stream API, though this feature is not yet implemented. The table is rendered using React Virtuoso, a high-performance virtualized list component for efficient handling of large datasets.
 
+![unnamed (1)](https://github.com/user-attachments/assets/19ac096f-1013-4895-ba08-93c8ca4dc849)
+
 
 ## Calculator
 Calculator is a simple application for performing basic arithmetic operations, including addition, subtraction, multiplication, and division. It allows users to quickly input and calculate values with real-time updates. Users can also view their past calculation history, making it easy to reference previous results.
@@ -56,6 +58,9 @@ TLDraw is a collaborative drawing application that allows users to create and ed
 
 ## VideoViewer
 The ViewViewer is a video viewing application that allows users to view web-compatible video files. These files are uploaded to the asset manager and automatically opened in the application. MP4 is the preferred format, while MOV files may work if the MP4 codec is used internally. Videos can be downloaded from the application. Navigation is synchronized across all users on a best-effort basis, ensuring a shared viewing experience. Videos are muted by default to prevent audio feedback. The video file itself can also be downloaded for offline use.
+![unnamed](https://github.com/user-attachments/assets/c23f8d5d-e766-4cb1-9544-21b3f2adead3)
+
+
 
 ## WebpageLink
 WebpageLink is an application that allows users to paste URLs onto the board, displaying them as clickable links. Users can open the URL in their default system browser or in a WebView application directly within the board. The application fetches and displays metadata from the URL, such as the title, description, and image preview, using the url-metadata library. This provides users with additional context about the linked content before deciding how to open it. WebpageLink enhances navigation by enabling easy access to external content while keeping users within the collaborative environment of the board.
