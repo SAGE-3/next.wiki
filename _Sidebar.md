@@ -28,6 +28,6 @@
 **Extended Platforms**
 - [XR Integration](Extended-Reality-(XR)-Integration)
 
----
+**About**
+- [License](License)
 
-[License](License)
