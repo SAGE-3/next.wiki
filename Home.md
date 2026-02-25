@@ -1,19 +1,64 @@
-## About
+# SAGE3: Smart Amplified Group Environment
 
-[SAGE3](https://sage3.sagecommons.org/) is a cutting-edge software that enables remote collaboration through advanced technologies such as AI-enabled cloud functions, high-resolution display walls, and virtual reality headsets. It combines the power of data and media to create an immersive experience that allows users to collaborate seamlessly.
+![SAGE3](images/home/home_intro_image.jpeg)
 
-The backend of SAGE3 is built using Node.js, Python, and REDIS, which provides a robust and scalable infrastructure that can handle large amounts of data. The frontend is an Electron application with a React frontend, which gives users an infinite canvas to collaborate with various types of media and data-rich documents. The React frontend provides a smooth and intuitive user experience, allowing users to focus on collaboration and not on navigating the application.
+[SAGE3](https://sage3.sagecommons.org/) is an open-source platform designed to help individuals and teams collaborate effectively -- with each other and with AI -- to accelerate understanding, problem-solving, and discovery. Built on over 20 years of National Science Foundation-funded research, SAGE3 is grounded in a deep understanding of how people work together across disciplines and interact with diverse streams of data.
 
-SAGE3 is funded by a National Science Foundation ([2004014](https://www.nsf.gov/awardsearch/showAward?AWD_ID=2004014&HistoricalAwards=false) | [2003800](https://www.nsf.gov/awardsearch/showAward?AWD_ID=2003800&HistoricalAwards=false) | [2003387](https://www.nsf.gov/awardsearch/showAward?AWD_ID=2003387&HistoricalAwards=false)) and is completely open source, which ensures that it will continue to be developed and maintained to meet the ever-growing needs of its users. Whether you're working on a complex data project or just need to collaborate with others remotely, SAGE3 is the ideal solution.
+Whether working side-by-side on expansive shared display walls or contributing remotely from a laptop, SAGE3 enables flexible co-located and distributed collaboration. It transforms static data into shared understanding, powering more informed, creative, and collective decision-making.
 
+**Website:** [sage3.sagecommons.org](https://sage3.sagecommons.org/)
+**Download Client:** [SAGE3 Desktop App](https://sage3.sagecommons.org/?page_id=719)
+**Source Code:** [github.com/SAGE-3/next](https://github.com/SAGE-3/next)
+**Discord:** [Join the community](https://discord.gg/sage3)
 
-## Uses
+---
 
-For collaboration, brainstorming, and classes. In support of visual data-science workflows.
+## What Can You Do With SAGE3?
 
-## License 
+- **Hyper Screen Sharing** -- Share multiple laptop/desktop screens simultaneously and wirelessly. No dongles required.
+- **Seamless Content Sharing** -- Upload content at home and present it on a display wall at work. Drag content across boards spanning multiple displays.
+- **Rich Content Types** -- Work with sticky notes, images, videos, PDFs, Google Docs, maps, web pages, and more on an infinite canvas.
+- **AI Collaboration** -- Chat with other users and with AI (ChatGPT or Llama) to brainstorm, summarize documents, and ideate visually.
+- **Spatialized Data Science** -- Create 2D data science canvases with SAGECells -- spatialized Python code cells backed by Jupyter kernels. Multiple developers can work on different cells simultaneously.
+- **No-Code Dashboards** -- Build custom data dashboards by dragging and dropping URLs of existing web portals directly into SAGE3.
 
-SAGE3 is open-source and free to use, but we require a license for commercial use of the software, or derivative works based thereon.
-The Software is intellectual property owned by University of Illinois at Chicago’s Computer Science Department, the Board of Trustees of the University of Hawai’i and the Board of Trustees of Virginia Polytechnic Institute and State University.
+---
 
-Full license text [here](License).
+## Documentation
+
+### For Users
+- [Quick Start Guide](Quick-Start-Guide) -- Get up and running
+- [SAGE3 Features](SAGE3-Features) -- Platform overview
+- [Applications](Applications) -- Built-in app catalog
+- [Keyboard Shortcuts](Shortcuts)
+- [FAQ](FAQ)
+
+### For Server Administrators
+- [Server Deployment](Server-Deployment) -- Install and configure a SAGE3 server
+- [Server Update](Server-update) -- Upgrade between versions
+
+### For Developers
+- [Architecture](Architecture) -- System design and components
+- [Development Setup](Development-setup) -- Local dev environment
+- [Application Development](Application-Development) -- Build SAGE3 apps
+- [API Usage](API-usage) -- Frontend stores and hooks
+- [HTTP API](HTTP-API) -- REST API reference
+- [SAGE3 API in SageCell](SAGE3-API-in-SageCell) -- Python API
+- [JSON Session Format](JSON-Session-Format) -- Board export format
+- [Electron Client](Electron-client) -- Desktop client development
+
+### Extended Platforms
+- [Extended Reality (XR) Integration](Extended-Reality-(XR)-Integration)
+
+---
+
+## Funding
+
+SAGE3 is funded by the National Science Foundation:
+[2004014](https://www.nsf.gov/awardsearch/showAward?AWD_ID=2004014) |
+[2003800](https://www.nsf.gov/awardsearch/showAward?AWD_ID=2003800) |
+[2003387](https://www.nsf.gov/awardsearch/showAward?AWD_ID=2003387)
+
+## License
+
+SAGE3 is open-source and free for academic, research, and internal business use. Commercial use requires a separate license. The Software is intellectual property owned by the University of Illinois at Chicago, the University of Hawai'i, and Virginia Polytechnic Institute and State University. Full text [here](License).
