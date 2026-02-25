@@ -733,43 +733,43 @@ To enable Google Login for users from the Login page you must setup a Google Clo
 
 2. Click `Console` in the upper right corner.
 
-<img src="https://user-images.githubusercontent.com/19752298/220174990-6c6e0403-c080-4b01-97dd-c276bdfc7caf.png" alt="arch-detailed"  height="100"  />
+<img src="images/deployment/deployment_google_login_1.jpeg" alt="arch-detailed"  height="100"  />
 <br />
 <br />
 
 3. Create a `New Project` from the `Manage Resources` page. Can be found using the search box at the top of the page.
 
-<img src="https://user-images.githubusercontent.com/19752298/220175501-4015e780-f944-446f-bc14-d20bdeea2016.png"  height="100" />
+<img src="images/deployment/deployment_google_login_2.jpeg"  height="100" />
 <br />
 <br />
 
 4. Click `CREATE PROJECT`.
 
-<img src="https://user-images.githubusercontent.com/19752298/220175717-04355645-d9ce-47de-bc9b-6d504fc5cc31.png"  height="100" />
+<img src="images/deployment/deployment_google_login_3.jpeg"  height="100" />
 <br />
 <br />
 
 5. Enter the information and click `Create`. (The information here is just organization/hierarchy information.) It might take a few minutes for it to be created.
 
-<img src="https://user-images.githubusercontent.com/19752298/220175865-9d8460a5-eefc-40c1-93b2-7425c2c92511.png"  height="320" />
+<img src="images/deployment/deployment_google_login_4.jpeg"  height="320" />
 
 6. Go back to the homepage by clicking the Google Cloud icon in the upper left corner.
 
 7. From the drop down menu at the top of the page select your newly created project.
 
-<img src="https://user-images.githubusercontent.com/19752298/220176270-a99e4da6-95c1-487d-8095-8b5a8f5db6e0.png"  height="50" />
+<img src="images/deployment/deployment_google_login_5.jpeg"  height="50" />
 <br />
 <br />
 
 8. Open the `Credentials` page from the main dropdown menu.
 
-<img src="https://user-images.githubusercontent.com/19752298/220176765-5e054ba4-9eb2-485e-a4ad-6cb38f517ab2.png"  height="300" />
+<img src="images/deployment/deployment_google_login_6.jpeg"  height="300" />
 <br />
 <br />
 
 9. Click `Create Credentials` and select `OAuth client ID`
 
-<img src="https://user-images.githubusercontent.com/19752298/220177297-d41bb7a5-9d9d-41c3-8910-50a77e5cba3b.png"  height="320" />
+<img src="images/deployment/deployment_google_login_7.jpeg"  height="320" />
 <br />
 <br />
 
@@ -784,7 +784,7 @@ To enable Google Login for users from the Login page you must setup a Google Clo
 
 12. Scopes. Click `ADD OR REMOVE SCOPES` and select `../auth/userinfo.email` and `../auth/userinfo.profile` then click `UPDATE`. Then click `SAVE AND CONTINUE`
 
-<img src="https://user-images.githubusercontent.com/19752298/220178116-a4ca5ae1-c1a5-4da8-a4e5-21256484cfb3.png"  height="300" />
+<img src="images/deployment/deployment_google_login_8.jpeg"  height="300" />
 <br />
 <br />
 
@@ -801,7 +801,7 @@ To enable Google Login for users from the Login page you must setup a Google Clo
 
 16. Click `CREATE` and you should be shown the following screen with your `CLIENT_ID` and `CLIENT_SECRET`.
 
-<img src="https://user-images.githubusercontent.com/19752298/220179572-9c39ae47-40d9-468f-8365-e118ec722048.png"  height="300" />
+<img src="images/deployment/deployment_google_login_9.jpeg"  height="300" />
 <br />
 <br />
 
@@ -811,7 +811,7 @@ To enable Google Login for users from the Login page you must setup a Google Clo
 
 Test logging into your SAGE3 server using the `Login with Google` button on the homepage.
 
-<img src="https://user-images.githubusercontent.com/19752298/220174055-dc242c68-7e7c-4fcc-9b1b-d33d8fefd0ab.png" alt="arch-detailed"  height="300" />
+<img src="images/deployment/deployment_google_login_10.jpeg" alt="arch-detailed"  height="300" />
 <br />
 <br />
 
@@ -824,16 +824,16 @@ Test logging into your SAGE3 server using the `Login with Google` button on the 
 - You will need several items:
   - Create a new App ID:
     - Navigate down to "Capabilities", and select "Sign in with Apple".
-    - ![app_id](https://github.com/SAGE-3/next/assets/5595452/ed60b9ea-7a6d-42a9-9b1a-37706bbd16f3)
-    - ![app_id2](https://github.com/SAGE-3/next/assets/5595452/72e63b20-3588-4e89-bf3b-c95e7cff6bd9)
+    - ![app_id](images/deployment/deployment_apple_login_1.jpeg)
+    - ![app_id2](images/deployment/deployment_apple_login_2.jpeg)
   - Create a service ID
     - Fill out the details, and click configure on "Sign in with Apple".
       - "Domains and Subdomains": the hostname of your server (e.g. `sage3.hawaii.edu`)
       - "Return URLs": the URL called back by Apple after login (e.g. https://sage3.hawaii.edu/auth/apple/redirect)
-      - ![web Authentication Configuration](https://github.com/SAGE-3/next/assets/5595452/0d8ac501-c9ff-4500-80f8-c0820f51bfd9)
+      - ![web Authentication Configuration](images/deployment/deployment_apple_login_web_auth_3.jpeg)
   - Create a key:
     - Go to the "Keys" section in your Developer account and create a key and configure on the "Sign in with Apple" option. Click continue and register. Click on `Download` (your only chance) and rename it `apple-key.p8`.
-    - ![key](https://github.com/SAGE-3/next/assets/5595452/488a5f00-86f9-4ee7-9224-028c90a0bded)
+    - ![key](images/deployment/deployment_apple_login_4.jpeg)
 - Configuring SAGE3:
 
 ```json5
@@ -873,7 +873,7 @@ To register, use this link: [CILogon Client Registration](https://cilogon.org/oa
 
 After Registering the Client you should be shown a `Client Identifier` and `Client Secret`.
 
-<img src="https://user-images.githubusercontent.com/19752298/222251416-0080d9bb-dbde-4e23-94d0-5a7c10fc5302.PNG" alt="arch-detailed"  height="300" />
+<img src="images/deployment/deployment_cilogon_1.jpeg" alt="arch-detailed"  height="300" />
 
 Copy this down somewhere safe. OpenID OIDC should email you at the `contact email` from above within a day or two to confirm your request has been approved.
 
@@ -881,13 +881,13 @@ With in the Server Configuration file `configurations/node/sage3-prod.hjson` und
 
 Test logging into your SAGE3 server using the `Login with CILogon` button on the homepage.
 
-<img src="https://user-images.githubusercontent.com/19752298/220174055-dc242c68-7e7c-4fcc-9b1b-d33d8fefd0ab.png" alt="arch-detailed"  height="300" />
+<img src="images/deployment/deployment_google_login_10.jpeg" alt="arch-detailed"  height="300" />
 <br />
 <br />
 
 Which should redirect to a page that looks like:
 
-<img src="https://user-images.githubusercontent.com/19752298/220174174-f25e1d05-4880-4f71-a498-668f81accae8.png" alt="arch-detailed"  height="400" />
+<img src="images/deployment/deployment_cilogon_3.jpeg" alt="arch-detailed"  height="400" />
 <br />
 <br />
 
@@ -911,13 +911,13 @@ To enable screen sharing on your SAGE3 server:
 
 Then click `Get Started with Twilio`.
 
-<img src="https://user-images.githubusercontent.com/19752298/220181384-77a0e96e-45a3-4c8b-99f9-5de281399b43.png" alt="arch-detailed"  height="500" />
+<img src="images/deployment/deployment_twilio_1.jpeg" alt="arch-detailed"  height="500" />
 <br />
 <br />
 
 4. Navigate to the `Auth Token & API Keys`
 
-<img src="https://user-images.githubusercontent.com/19752298/220181596-28c7b1c8-1531-4604-9a07-5fb2ff8df734.png" alt="arch-detailed"  height="500" />
+<img src="images/deployment/deployment_twilio_2.jpeg" alt="arch-detailed"  height="500" />
 <br />
 <br />
 
@@ -929,7 +929,7 @@ Then click `Get Started with Twilio`.
 - **Region:** Select the region that is closest to the majority of your SAGE3 users.
 - **Key type:** Standard
 
-<img src="https://user-images.githubusercontent.com/19752298/220181925-d4630a63-115b-4f0b-aa5a-da07da238b1c.png" alt="arch-detailed"  height="300" />
+<img src="images/deployment/deployment_twilio_3.jpeg" alt="arch-detailed"  height="300" />
 <br />
 <br />
 

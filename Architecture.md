@@ -19,7 +19,7 @@ Within the SAGE3 codebase we have 3 core components.
 - **Foresight**
   - Python AI Functionality 
 
-<img src="https://user-images.githubusercontent.com/19752298/217131814-a521d54f-78d5-4301-a82f-98b5065f5e6c.png" alt="arch-detailed"  height="550" />
+<img src="images/architecture/architecture_overview.jpeg" alt="arch-detailed"  height="550" />
 
 
 # 1. Backend
@@ -28,7 +28,7 @@ Within the SAGE3 codebase we have 3 core components.
 
 Homebase is the backend server of SAGE3 and serves as a communication bridge between the clients and the database. It also handles asset uploads and serves the React webapp. Homebase is built using Node.js and Express, which are commonly used together as a backend server for web applications. Node.js provides the runtime environment for executing JavaScript code on the server, while Express is a popular and flexible framework for building and organizing the backend of a web application. Homebase uses NodeJs and Express to create various APIs, handle authentication, manage session information, provide websocket connections, and process file uploads.
 
-<img src="https://user-images.githubusercontent.com/19752298/217695395-2f8f3eb5-adea-4aa3-a68f-19184f3a1e85.png"  height="300" />
+<img src="images/architecture/architecture_homebase.jpeg"  height="300" />
 
 The Homebase code is located here:
 ```
@@ -43,7 +43,7 @@ Homebase uses Express to help build a REST API endpoints to interact with the st
 
 Homebase also enables clients to upload files to the server using standard HTTP methods such as POST. The server will receive the file and then pass the file to the Asset Manager to process, validate, store, and document the newly uploaded file.
 
-<img src="https://user-images.githubusercontent.com/19752298/217699862-cb335f9a-4489-4a3d-87da-e1cab46af04a.png"  height="300" />
+<img src="images/architecture/architecture_http_websocket.jpeg"  height="300" />
 
 The HTTP/Websocket code is located here:
 
@@ -57,7 +57,7 @@ The HTTP/Websocket code is located here:
 
 SAGEBase is a database interface for Redis developed for SAGE3. It leverages Redis to create a fast a NoSQL document-oriented database. SAGEbase allows developers to create Collections and store Documents within them. Documents within SAGEBase are JSON objects. Documents and Collections support CRUD style operations and also support subscriptions for Document EVENTS: 'CREATE', 'UPDATE', 'DELETE'. 
 
-<img src="https://user-images.githubusercontent.com/19752298/217701319-457c8a4f-a58a-47c6-8750-ce8d5641e313.png"  height="300" />
+<img src="images/architecture/architecture_sagebase.jpeg"  height="300" />
 
 
 A Car Collection example:
@@ -115,7 +115,7 @@ SAGEBase is hosted on NPM for use in other projects. [@sage3/sagebase](https://w
 
 Asset Manager is responsible for managing and organizing the uploaded assets such as images, videos, audio files, csv data, pdfs...etc. The goal of the asset manager is to ensure that the assets are properly organized, optimized, and delivered to the client efficiently. It uses SAGEBase to organize all the files uploaded and their hosted URLs. 
 
-<img src="https://user-images.githubusercontent.com/19752298/217702997-9eb6305a-087d-4060-9233-5d82a8ff9c42.png"  height="300" />
+<img src="images/architecture/architecture_asset_manager.jpeg"  height="300" />
 
 The Asset Manager code is located here:
 ```

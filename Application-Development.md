@@ -184,11 +184,11 @@ You can also upload a Unity WebGL application through the SAGE3 Plugin Interface
 
 1. Set you Build Target to WebGL.
 
-<img src="https://user-images.githubusercontent.com/19752298/220777612-f99b5666-722d-46d5-a5b5-bc6981124b43.png" height="400px"/>
+<img src="images/app-development/app-development_unity_1.jpeg" height="400px"/>
 
 2. Disable the Compression Format. Under Player Settings > Publish Settings > Compression Format > `Disabled`
 
-<img src="https://user-images.githubusercontent.com/19752298/220778228-ca569df6-dc5c-481b-b648-9de8d7587819.png" height="400px"/>
+<img src="images/app-development/app-development_unity_2.jpeg" height="400px"/>
 
 3. Build your Unity Project.
 
@@ -201,25 +201,25 @@ You can also upload a Unity WebGL application through the SAGE3 Plugin Interface
 1. Open SAGE3 and go to the server of your choice.
 2. Open the Plugin Menu from the lower left corner Main menu.
 
-<img src="https://user-images.githubusercontent.com/19752298/220774198-4f0001cb-1fc2-4284-9818-d7dc1ec34285.png" height="300px"/>
+<img src="images/app-development/app-development_upload_to_a_sage3_server_1.jpeg" height="300px"/>
 
 3. Under `Upload` select the `zip` file created above. Enter you Plugin's name, and your Plugin's Description. Click `Upload`.
 
-<img src="https://user-images.githubusercontent.com/19752298/220774658-985f493b-d82a-41f2-9cf9-b2f479e596b5.png" height="400px"/>
+<img src="images/app-development/app-development_upload_to_a_sage3_server_2.jpeg" height="400px"/>
 
 4. After your plugin uploads it should appear in the `Your Plugins` list.
 
-<img src="https://user-images.githubusercontent.com/19752298/220774833-47f050fb-0aaf-4088-8621-9e6b69625eb3.png" height="400px"/>
+<img src="images/app-development/app-development_upload_to_a_sage3_server_3.jpeg" height="400px"/>
 
 5. Navigate to a board of your choosing.
 
 6. Within the Plugin Panel you should now see your newly uploaded Plugin.
 
-<img src="https://user-images.githubusercontent.com/19752298/220775097-ebdde9bc-846b-4dd1-bd1c-a096ba158e39.png" height="400px"/>
+<img src="images/app-development/app-development_upload_to_a_sage3_server_4.jpeg" height="400px"/>
 
 7. Click your Plugin's button from the Plugin Panel to open it on the board.
 
-<img src="https://user-images.githubusercontent.com/19752298/220775466-283b7e4d-4592-4c17-9ba4-25b3493b14c8.png" height="400px"/>
+<img src="images/app-development/app-development_upload_to_a_sage3_server_5.jpeg" height="400px"/>
 
 ## Integrated Application
 

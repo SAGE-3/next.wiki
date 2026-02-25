@@ -36,18 +36,18 @@
 - **How to understand the applications placement on a large wall (or board) from my laptop?**
   - You should select the type 'Wall' on the user connected to the wall (or public display). In the home page or inside a board, select the user menu at the bottom left of the screen and select the menu 'Account'. In the popup, switch the 'Type' from 'Client' to 'Wall', and select 'Update'. Now all the remote users will have an representation of the 'wall' viewport (it is updated interactively). Moreover, the icon at the bottom left is now a 'grid' icon.
 
-![wall](https://github.com/SAGE-3/next/assets/5595452/6a1741ae-c4c4-42c1-8bc3-3248235b4efa)
+![wall](images/faq/faq_wall_viewport.jpeg)
 
 - **On a public information display, can I hide the user interface (menu, panels, ...)?**
   - Yes, you can hide most of the UI: inside a board, using the right-click menu and deselect ‘Show Interface’. Other clients will still see the UI.
 
-![Screenshot 2024-01-22 at 6 36 03 PM](https://github.com/SAGE-3/next/assets/5595452/cad47934-aa93-40ae-8caa-66122f183bbd)
+![Screenshot 2024-01-22 at 6 36 03 PM](images/faq/faq_hide_interface.jpeg)
 
 
 - **During a class or a large meeting, there might be a lot of cursor activity and it can be distracting?**
   - You can hide cursors when this becomes distracting: using the right-click menu and deselect ‘Show Presence’. The local mouse cursor will still be visible.
 
-![Screenshot 2024-01-22 at 6 36 03 PM](https://github.com/SAGE-3/next/assets/5595452/cad47934-aa93-40ae-8caa-66122f183bbd)
+![Screenshot 2024-01-22 at 6 36 03 PM](images/faq/faq_hide_interface.jpeg)
 
 - **Can I display images for transparency, like a PNG file a transparent background?**
   - No, currently images always have a gray background added. We are currently working on adding support for transparency.
@@ -93,7 +93,7 @@ include <tunables/global>
 
 - **On macOS, what to do if I can't get to the SAGE3 window (the client disappeared)?**
   - You can go to the menu bar and select 'File / Clear Preferences on Quit' and quit the SAGE3 client and relaunch it. The preferences should have been cleaned, and you can restart fresh.
-![Screenshot 2023-11-29 at 11 43 02 AM](https://github.com/SAGE-3/next/assets/5595452/be1cc871-6b4d-457f-a736-314fa9b6e762)
+![Screenshot 2023-11-29 at 11 43 02 AM](images/faq/faq_clear_preferences.jpeg)
 - **What ports need to be open for communication with the SAGE3 server, what encryption and protocols are used and what authentication?**
   - Only the HTTPS port (443) is required to be open. All the communications are initiated with over HTTPS using TLS 1.2.  We use HTTPS calls, secure Websocket communication and peer-to-peer communications (WebRTC), all initiated over HTTPS. Screen-sharing is mediated through a commercial entity (Twilio, for signaling through VPN and such), also over HTTPS.
   - We rely on  delegated authentication services for login: we mostly support Google auth and CILogon which supports a long list of universities and institutions. It's mostly based on a OpenID Connect (OAuth 2.0) interface. Test at: https://test.cilogon.org/

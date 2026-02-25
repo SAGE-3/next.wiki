@@ -10,14 +10,14 @@ The Quest controllers can be used to navigate and interact with SAGE2 rooms and 
 
 The multi-browser support in the Meta Quest Browsers allows more immersion by surrounding the user in up to three different SAGE3 boards at a time.
 
-![SAGE3_MetaQuestBrowserWide](https://user-images.githubusercontent.com/4130026/224835970-92c8929d-1e4c-4018-acef-6dfdfec4afc8.png)
+![SAGE3_MetaQuestBrowserWide](images/xr/xr_meta_quest_browser.jpeg)
 
 
 ### Streaming VR to SAGE3
 
 A standalone application to view SAGE3 assets and applications in VR. Currently works on Oculus Quest1 & Quest2 and displays a list of all the open applications and assets on the SAGE3 client it is configured for (Currently configured for dev server). Can view small models of interest in the application. Works for models up to 102 mB. The ability to render bigger models is still a work in progress. Uses VRTK v4 SDK in order to deploy the application from Unity to Quest2. Integrated Unity's XR interaction toolkit with VRTK v4 in the application. We can now use the right controller trigger button on both Quest 1 and Quest 2 devices to interact with the application.
 
-![dnamolecule](https://user-images.githubusercontent.com/19904581/224168828-3b3a0a2d-2505-43f1-96d5-96bf52bceea3.jpg)
+![dnamolecule](images/xr/xr_vr_streaming.jpeg)
 _Fig. 1: A DNA molecule rendered using the SAGE3 VR application in Quest2_
 
 ### SAGE3 Webview Testing with Quest2
@@ -35,7 +35,7 @@ Steps:
 
 The content will now be streamed into SAGE3. Anybody who can log in to the Oculus account with the same credentials within SAGE3 webview can now view the Quest2 content on their SAGE3 board.
 
-![webviewcast](https://user-images.githubusercontent.com/19904581/224113203-d426338e-e737-4e30-bed5-da7ef81ed77d.png)
+![webviewcast](images/xr/xr_quest2_webview_cast.jpeg)
 _Fig. 2: Casting a Quest2 App into SAGE3_
 
 ## Unity Applications with SAGE3 API Integration

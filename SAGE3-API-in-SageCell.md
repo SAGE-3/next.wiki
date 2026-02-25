@@ -8,15 +8,15 @@ The SAGE API is now (partially) exposed in SageCell in Python. That means you ca
 
 The first thing to do is to create a Python kernel to run your code. For this, open the 'Kernel' panel from the main menubar. You can move this panel any where on the board. It also sticks to the sides of the window if you resize the SAGE3 client.
 
-![Screenshot 2023-09-20 at 6 27 36 PM](https://github.com/SAGE-3/next/assets/5595452/e059b5cb-e5e8-4d2e-8a9f-58c12d4fd72c)
+![Screenshot 2023-09-20 at 6 27 36 PM](images/sage-api/sage-api_setup_1.jpeg)
 
 By default, no kernel are running. You can create public and private kernels to execute your code. Click the 'Create Kernel' button
 and select a kernel type and an alias for your kernel. A private kernel can be only used by you. Also, kernels can only be used in
 the board they have been created in.
 
-![Screenshot 2023-09-20 at 6 27 43 PM](https://github.com/SAGE-3/next/assets/5595452/33fda038-74f4-43ae-a77a-740eae03c0b6)
+![Screenshot 2023-09-20 at 6 27 43 PM](images/sage-api/sage-api_setup_2.jpeg)
 
-![Screenshot 2023-09-20 at 6 27 51 PM](https://github.com/SAGE-3/next/assets/5595452/a2bb45ca-0b04-4bba-8aa1-cfa230b5ea52)
+![Screenshot 2023-09-20 at 6 27 51 PM](images/sage-api/sage-api_setup_3.jpeg)
 
 Now your new kernel is listed in the 'Kernel' panel. Three buttons are available for each kernel:
  - **Create cell**: will create a 'SageCell' application linked to this kernel of execution. Multiple SageCell can share the same kernel of execution
@@ -29,11 +29,11 @@ Now your new kernel is listed in the 'Kernel' panel. Three buttons are available
 
 Clicking 'Create Cell' in the 'Kernel' panel, creates a SageCell in the center of the view. The cell is linked to the kernel. You can see the kernel alias (name) in the top of the cell, or when selecting the application, you see the kernel name in the application toolbar. You can switch kernel by selecting another kernel in the pulldown menu.
 
-![Screenshot 2023-09-20 at 6 27 58 PM](https://github.com/SAGE-3/next/assets/5595452/225a24fe-d175-40e8-86ec-f608de65e795)
+![Screenshot 2023-09-20 at 6 27 58 PM](images/sage-api/sage-api_python_kernel_1.jpeg)
 
 The cell is empty by default. You can also create cells by uploading (drag/drop) python files (with the extension .py). The python files are stored in the asset manager for later use.
 
-![Screenshot 2023-09-20 at 6 28 22 PM](https://github.com/SAGE-3/next/assets/5595452/a0d62571-a808-414b-a426-8fecea6ddd71)
+![Screenshot 2023-09-20 at 6 28 22 PM](images/sage-api/sage-api_python_kernel_2.jpeg)
 
 You can type python code in the cell and evaluate the code by pressing 'Shift-Enter' or the 'Execute' button on the left.
 The results are shown in the pane below the code. We use the docker image 'jupyter/datascience-notebook' with Python 3.9 and
@@ -41,7 +41,7 @@ a variety of python packages are pre-installed (matplotlib, plotly, etc).
 
 ### API Setup
 
-![Screenshot 2023-09-20 at 6 28 33 PM](https://github.com/SAGE-3/next/assets/5595452/9dbb89f3-6786-46d4-bd88-52eeca18eb08)
+![Screenshot 2023-09-20 at 6 28 33 PM](images/sage-api/sage-api_api_setup.jpeg)
 
 To enable the SAGE3 API inside a cell, you need to import a utility package (PySage3) and a few variables (the room and board identifiers
  and the identifier of the cell you are running in). This is facilitated by the context menu (right-click) in the cell. 'Insert board Variables) just adds the above mentioned variables. The 'Setup SAGE API' clears the cell and adds all the needed code to start interacting 
@@ -59,7 +59,7 @@ app_id = 'e83cc1b7-9d81-4a11-b012-b65abd93c9fb'
 ps3 = PySage3(conf, prod_type)
 ```
 
-![Screenshot 2023-09-20 at 6 28 44 PM](https://github.com/SAGE-3/next/assets/5595452/0dea571c-ecff-4fcb-9e61-696d2b6a8571)
+![Screenshot 2023-09-20 at 6 28 44 PM](images/sage-api/sage-api_init_pysage3.jpeg)
 
 The PySage3 API gets you a handle to a series of functions to query the SAGE3 system (more functions will be added over time).
 
@@ -72,7 +72,7 @@ for _, sm in smartbits:
     print(sm.app_id, sm.data.type, sm.state)
 ```
 
-![Screenshot 2023-09-20 at 6 29 37 PM](https://github.com/SAGE-3/next/assets/5595452/26cb28f4-b485-4643-b90f-ec44aa044897)
+![Screenshot 2023-09-20 at 6 29 37 PM](images/sage-api/sage-api_api_usage_1.jpeg)
 
 To get information about an application, iterate over the application list and match to the 'app_id' provided:
 ```python
@@ -84,7 +84,7 @@ for _, app in applist:
 print('Cell position and size', psize)
 ```
 
-![Screenshot 2023-09-20 at 6 30 27 PM](https://github.com/SAGE-3/next/assets/5595452/e52b129a-5467-4b62-bf7d-755a6cc3174f)
+![Screenshot 2023-09-20 at 6 30 27 PM](images/sage-api/sage-api_api_usage_2.jpeg)
 
 ### Create an application
 
@@ -107,14 +107,14 @@ if info['success']:
     app1 = info['data'][0]['_id']
 ```
 
-![Screenshot 2023-09-20 at 6 31 19 PM](https://github.com/SAGE-3/next/assets/5595452/bd5fb63b-5446-4990-8e2e-c6bb4fbc7671)
+![Screenshot 2023-09-20 at 6 31 19 PM](images/sage-api/sage-api_create_app.jpeg)
 
 You can decide to delete the new application
 ```python
 ps3.delete_app(app1)
 ```
 
-![Screenshot 2023-09-20 at 6 32 22 PM](https://github.com/SAGE-3/next/assets/5595452/746cd300-49e2-4b24-885e-4fcb93ccf33d)
+![Screenshot 2023-09-20 at 6 32 22 PM](images/sage-api/sage-api_delete_app.jpeg)
 
 ### Application positioning
 
@@ -129,7 +129,7 @@ left = {'x': psize[0] - stickie_w - pad, 'y': psize[1], 'z': 0}
 below = {'x': psize[0], 'y': psize[1] + psize[3] + pad, 'z': 0}
 ```
 
-![Screenshot 2023-09-20 at 6 39 00 PM](https://github.com/SAGE-3/next/assets/5595452/74cba8bd-db69-4534-afc5-2fd952e568b2)
+![Screenshot 2023-09-20 at 6 39 00 PM](images/sage-api/sage-api_application_positioning.jpeg)
 
 ### Opening an asset
 
@@ -148,7 +148,7 @@ for f in assets:
             state = {"assetid": assetid}
             ps3.create_app(room_id, board_id, "ImageViewer", state, {'size': {'width': 600, 'height': 400, 'depth': 0}, 'position': below})
 ```
-![Screenshot 2023-09-20 at 6 39 48 PM](https://github.com/SAGE-3/next/assets/5595452/0a945348-5691-48d8-b18c-b2c3d5cee527)
+![Screenshot 2023-09-20 at 6 39 48 PM](images/sage-api/sage-api_open_asset_1.jpeg)
 
 
 ### Opening a data file
@@ -174,11 +174,11 @@ for f in assets:
         print('Frame> ', frame)
 ```
 
-![Screenshot 2023-09-24 at 1 24 04 PM](https://github.com/SAGE-3/next/assets/5595452/e4f4b0f8-ddfc-494c-8267-61cf0361d79a)
+![Screenshot 2023-09-24 at 1 24 04 PM](images/sage-api/sage-api_open_asset_2.jpeg)
 
 ### Move and resize applications
 
-![Screenshot 2023-09-20 at 6 42 07 PM](https://github.com/SAGE-3/next/assets/5595452/471faf55-be44-471b-bdbe-c0d0b19cfc4e)
+![Screenshot 2023-09-20 at 6 42 07 PM](images/sage-api/sage-api_move_and_resize_applications_1.jpeg)
 
 You can move and resize applications. For instance here, we are scaling the size of each stickies by a factor of 2, and moving
 each one 100 pixels right and 100 pixels down.
@@ -191,7 +191,7 @@ for _, app in applist:
         ps3.update_position(app, app.data.position.x+100, app.data.position.y+100, app.data.position.z)
 ```
 
-![Screenshot 2023-09-20 at 6 42 20 PM](https://github.com/SAGE-3/next/assets/5595452/c61ac9f2-f09c-4d83-8d7e-7639f49c5a7a)
+![Screenshot 2023-09-20 at 6 42 20 PM](images/sage-api/sage-api_move_and_resize_applications_2.jpeg)
 
 ### Get applications state
 
@@ -220,7 +220,7 @@ for app in apps:
             app["data"]["state"]["p"], app["data"]["state"]["a"], app["data"]["state"]["d"])
 ```
 
-![Screenshot 2023-09-24 at 4 24 47 PM](https://github.com/SAGE-3/next/assets/5595452/30c1588a-8d51-4f8c-a7fc-c11f42c68341)
+![Screenshot 2023-09-24 at 4 24 47 PM](images/sage-api/sage-api_get_applications_state.jpeg)
 
 ### Get applications tags
 
@@ -245,7 +245,7 @@ for app in apps:
         ps3.update_tags(app["_id"], all)
 ```
 
-![Screenshot 2023-09-28 at 12 38 55 PM](https://github.com/SAGE-3/next/assets/5595452/4c312d1d-1473-4172-aaeb-beac6e47507e)
+![Screenshot 2023-09-28 at 12 38 55 PM](images/sage-api/sage-api_tags.jpeg)
 
 ### Uploading a file
 
