@@ -2,14 +2,14 @@
 
 ![SAGE3](images/home/home_intro_image.jpeg)
 
-[SAGE3](https://sage3.sagecommons.org/) is an open-source platform designed to help individuals and teams collaborate effectively -- with each other and with AI -- to accelerate understanding, problem-solving, and discovery. Built on over 20 years of National Science Foundation-funded research, SAGE3 is grounded in a deep understanding of how people work together across disciplines and interact with diverse streams of data.
+[SAGE3](https://sage3.sagecommons.org/) is an open-source platform designed to help individuals and teams collaborate effectively, with each other and with AI, to accelerate understanding, problem-solving, and discovery. Built on over 20 years of National Science Foundation-funded research, SAGE3 is grounded in a deep understanding of how people work together across disciplines and interact with diverse streams of data.
 
 Whether working side-by-side on expansive shared display walls or contributing remotely from a laptop, SAGE3 enables flexible co-located and distributed collaboration. It transforms static data into shared understanding, powering more informed, creative, and collective decision-making.
 
-**Website:** [sage3.sagecommons.org](https://sage3.sagecommons.org/)
-**Download Client:** [SAGE3 Desktop App](https://sage3.sagecommons.org/?page_id=719)
-**Source Code:** [github.com/SAGE-3/next](https://github.com/SAGE-3/next)
-**Discord:** [Join the community](https://discord.gg/sage3)
+- **Website:** [sage3.sagecommons.org](https://sage3.sagecommons.org/)
+- **Download Client:** [SAGE3 Desktop App](https://sage3.sagecommons.org/?page_id=719)
+- **Source Code:** [github.com/SAGE-3/next](https://github.com/SAGE-3/next)
+- **Discord:** [Join the community](https://discord.gg/sage3)
 
 ---
 
