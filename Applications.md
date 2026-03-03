@@ -2,8 +2,6 @@
 
 SAGE3 provides a variety of applications that can be placed on the infinite canvas of a board. Each application runs inside a resizable window and is synchronized across all connected users in real time.
 
-For a high-level overview of SAGE3's features and how applications fit into the platform, see [SAGE3 Features](SAGE3-Features).
-
 **Default Toolbar:** Every application includes a default toolbar with buttons to **Zoom to App**, **Duplicate**, and **Close**. The toolbars listed below describe the additional controls specific to each application.
 
 ---
@@ -12,21 +10,21 @@ For a high-level overview of SAGE3's features and how applications fit into the 
 
 > *Opens automatically when files that are not natively supported by SAGE3 are dropped onto the board.*
 
-Displays a download button to a file stored in the asset manager. Clicking the download icon will download the file locally to the user's computer.
+Displays a download button to a file stored in the asset manager. Clicking the download icon will download the file locally to the user's computer. AssetLinks backgroudn are always orange. 
 
 ![AssetLink](images/applications/applications_assetlink.jpeg)
 
 ![AssetLinkToolbar](images/applications/applications_assetlink_toolbar.jpeg)
 
-| Icon | Name | Description |
-|------|------|-------------|
-| <img src="icons/applications/MdFileDownload.svg" width="20"> | Download Asset | Download the linked file |
+| Name | Type | Icon | Description |
+|------|------|------|-------------|
+| Download Asset | Button | <img src="icons/applications/MdFileDownload.svg" width="20"> | Download the linked file |
 
 ---
 
 ## BoardLink
 
-Paste a SAGE3 board URL onto the canvas to create a BoardLink. It displays a minimap preview of the linked board, giving you a visual snapshot of its layout. Click to navigate directly to that board. Useful for organizing multi-board workflows or linking related workspaces.
+Paste a SAGE3 board URL onto the canvas to create a BoardLink. It displays a minimap preview of the linked board, giving you a visual snapshot of its layout. Click `Enter Board` to navigate directly to that board. Useful for organizing multi-board workflows or linking related workspaces. BoardLinks are easy to identify by their blue backgrounds.
 
 <!-- TODO: Screenshot of BoardLink app -->
 ![BoardLink](images/applications/applications_boardlink.jpeg)
@@ -34,43 +32,41 @@ Paste a SAGE3 board URL onto the canvas to create a BoardLink. It displays a min
 <!-- TODO: Screenshot of BoardLink toolbar -->
 ![BoardLinkToolbar](images/applications/applications_boardlink_toolbar.jpeg)
 
-| Icon | Name | Description |
-|------|------|-------------|
-| <img src="icons/applications/MdDashboard.svg" width="20"> | Enter Board | Navigate to the linked board |
-| | Update Board Name | Text input to edit the displayed board name (other-server links only) |
+| Name | Type | Icon | Description |
+|------|------|------|-------------|
+| Enter Board | Button |  | Navigate to the linked board |
+| Update Board Name | Text Input | | Edit the displayed board name (other-server links only) |
+| Update | Button | | Submit the updated board name (other-server links only) |
 
 ---
 
 ## Calculator
 
-A simple calculator for performing basic arithmetic. Supports addition, subtraction, multiplication, and division with real-time results. A built-in history lets you review past calculations.
+A simple calculator for performing basic arithmetic. Supports addition, subtraction, multiplication, and division. A built-in history lets you review past calculations.
 
-<!-- TODO: Screenshot of Calculator app -->
 ![Calculator](images/applications/applications_calculator.jpeg)
 
-<!-- TODO: Screenshot of Calculator toolbar -->
 ![CalculatorToolbar](images/applications/applications_calculator_toolbar.jpeg)
 
-| Icon | Name | Description |
-|------|------|-------------|
-| <img src="icons/applications/MdList.svg" width="20"> | View History | Opens a drawer showing past calculations |
-| <img src="icons/applications/MdCopyAll.svg" width="20"> | Copy Result | Copies the current result to your clipboard |
+| Name | Type | Icon | Description |
+|------|------|------|-------------|
+| View History | Button | <img src="icons/applications/MdList.svg" width="20"> | Opens a drawer showing past calculations |
+| Copy Result | Button | <img src="icons/applications/MdCopyAll.svg" width="20"> | Copies the current result to your clipboard |
 
 ---
 
 ## Chat
 
-A messaging application for communicating with other users on the board. You can also interact with an AI assistant by typing `@S` at the beginning of your message. Chat windows can be placed anywhere on the canvas, letting you organize multiple conversations spatially alongside your other work.
+A messaging application for communicating with other users on the board. Chat windows can be placed anywhere on the canvas, letting you organize multiple conversations spatially alongside your other work.
 
-<!-- TODO: Screenshot of Chat app -->
+
 ![Chat](images/applications/applications_chat.jpeg)
 
-<!-- TODO: Screenshot of Chat toolbar -->
 ![ChatToolbar](images/applications/applications_chat_toolbar.jpeg)
 
-| Icon | Name | Description |
-|------|------|-------------|
-| <img src="icons/applications/MdFileDownload.svg" width="20"> | Download Transcript | Downloads the full chat history as a `.txt` file |
+| Name | Type | Icon | Description |
+|------|------|------|-------------|
+| Download Transcript | Button | <img src="icons/applications/MdFileDownload.svg" width="20"> | Downloads the full chat history as a `.txt` file |
 
 ---
 
@@ -78,17 +74,15 @@ A messaging application for communicating with other users on the board. You can
 
 Displays the current time for any timezone. Useful for distributed teams working across different time zones or for displaying clocks on shared display walls.
 
-<!-- TODO: Screenshot of Clock app -->
 ![Clock](images/applications/applications_clock.jpeg)
 
-<!-- TODO: Screenshot of Clock toolbar -->
 ![ClockToolbar](images/applications/applications_clock_toolbar.jpeg)
 
-| Icon | Name | Description |
-|------|------|-------------|
-| | Timezone | Dropdown to select a timezone |
-| | 24 Hour | Toggle switch between 12-hour and 24-hour format |
-| | Color | Color picker to change the clock digit color |
+| Name | Type | Icon | Description |
+|------|------|------|-------------|
+| Timezone | Dropdown | | Select a timezone |
+| 24 Hour | Toggle | | Switch between 12-hour and 24-hour format | 
+| Color | Color Picker | | Change the clock digit color |
 
 ---
 
@@ -96,20 +90,20 @@ Displays the current time for any timezone. Useful for distributed teams working
 
 A collaborative code editor for writing and reviewing code in real time. Changes are synchronized across all users, making it ideal for pair programming, code reviews, or group problem-solving. Supports many languages including Python, JavaScript, TypeScript, C/C++, Java, HTML, CSS, JSON, Markdown, R, and YAML.
 
-<!-- TODO: Screenshot of CodeEditor app -->
+
 ![CodeEditor](images/applications/applications_codeeditor.jpeg)
 
-<!-- TODO: Screenshot of CodeEditor toolbar -->
 ![CodeEditorToolbar](images/applications/applications_codeeditor_toolbar.jpeg)
 
-| Icon | Name | Description |
-|------|------|-------------|
-| | Language | Dropdown to select the programming language |
-| <img src="icons/applications/MdRemove.svg" width="20"> <img src="icons/applications/MdAdd.svg" width="20"> | Font Size -/+ | Decrease or increase the font size |
-| <img src="icons/applications/MdLock.svg" width="20"> <img src="icons/applications/MdLockOpen.svg" width="20"> | Read Only / Edit | Toggle between locked and editable modes |
-| <img src="icons/applications/MdFileUpload.svg" width="20"> | Save to Asset Manager | Upload the code to the server's asset manager |
-| <img src="icons/applications/MdFileDownload.svg" width="20"> | Download | Download the code as a file |
-| <img src="icons/applications/MdSlideshow.svg" width="20"> | Preview | For Markdown or HTML, opens a rendered preview |
+| Name | Type | Icon | Description |
+|------|------|------|-------------|
+| Language | Dropdown | | Select the programming language |
+| Font Size - | Button | <img src="icons/applications/MdRemove.svg" width="20"> | Decrease the font size |
+| Font Size + | Button | <img src="icons/applications/MdAdd.svg" width="20"> | Increase the font size |
+| Read Only / Edit | Toggle | <img src="icons/applications/MdLock.svg" width="20"> <img src="icons/applications/MdLockOpen.svg" width="20"> | Toggle between locked and editable modes |
+| Save to Asset Manager | Button | <img src="icons/applications/MdFileUpload.svg" width="20"> | Upload the code to the server's asset manager |
+| Download | Button | <img src="icons/applications/MdFileDownload.svg" width="20"> | Download the code as a file |
+| Preview | Button | <img src="icons/applications/MdSlideshow.svg" width="20"> | For Markdown or HTML, opens a rendered preview |
 
 ---
 
@@ -125,9 +119,9 @@ A tabular viewer for CSV files. The table is rendered using virtualization for e
 <!-- TODO: Screenshot of CSVViewer toolbar -->
 ![CSVViewerToolbar](images/applications/applications_csvviewer_toolbar.jpeg)
 
-| Icon | Name | Description |
-|------|------|-------------|
-| <img src="icons/applications/MdFileDownload.svg" width="20"> | Download CSV | Download the original CSV file |
+| Name | Type | Icon | Description |
+|------|------|------|-------------|
+| Download CSV | Button | <img src="icons/applications/MdFileDownload.svg" width="20"> | Download the original CSV file |
 
 ---
 
@@ -154,14 +148,14 @@ A collaborative drawing application built on the TLDraw library. Draw freehand, 
 <!-- TODO: Screenshot of Drawing toolbar -->
 ![DrawingToolbar](images/applications/applications_drawing_toolbar.jpeg)
 
-| Icon | Name | Description |
-|------|------|-------------|
-| <img src="icons/applications/MdUndo.svg" width="20"> | Undo | Undo the last action |
-| <img src="icons/applications/MdRedo.svg" width="20"> | Redo | Redo the last undone action |
-| <img src="icons/applications/MdZoomInMap.svg" width="20"> | Zoom to Fit | Fit the entire canvas into the window |
-| <img src="icons/applications/MdZoomOutMap.svg" width="20"> | Zoom to 100% | Reset zoom level |
-| <img src="icons/applications/RiUserFollowFill.svg" width="20"> | Follow Me | Other users' views follow your camera position |
-| <img src="icons/applications/MdSaveAlt.svg" width="20"> | Export Image | Export the drawing as an image on the board |
+| Name | Type | Icon | Description |
+|------|------|------|-------------|
+| Undo | Button | <img src="icons/applications/MdUndo.svg" width="20"> | Undo the last action |
+| Redo | Button | <img src="icons/applications/MdRedo.svg" width="20"> | Redo the last undone action |
+| Zoom to Fit | Button | <img src="icons/applications/MdZoomInMap.svg" width="20"> | Fit the entire canvas into the window |
+| Zoom to 100% | Button | <img src="icons/applications/MdZoomOutMap.svg" width="20"> | Reset zoom level |
+| Follow Me | Toggle | <img src="icons/applications/RiUserFollowFill.svg" width="20"> | Other users' views follow your camera position |
+| Export Image | Button | <img src="icons/applications/MdSaveAlt.svg" width="20"> | Export the drawing as an image on the board |
 
 ---
 
@@ -177,10 +171,10 @@ Displays uploaded images in common formats (JPEG, PNG, etc.). After uploading, i
 <!-- TODO: Screenshot of ImageViewer toolbar -->
 ![ImageViewerToolbar](images/applications/applications_imageviewer_toolbar.jpeg)
 
-| Icon | Name | Description |
-|------|------|-------------|
-| <img src="icons/applications/MdFileDownload.svg" width="20"> | Download Image | Download the original image file |
-| <img src="icons/applications/HiPencilAlt.svg" width="20"> | Annotations | Toggle AI-generated annotation boxes (when available) |
+| Name | Type | Icon | Description |
+|------|------|------|-------------|
+| Download Image | Button | <img src="icons/applications/MdFileDownload.svg" width="20"> | Download the original image file |
+| Annotations | Toggle | <img src="icons/applications/HiPencilAlt.svg" width="20"> | Toggle AI-generated annotation boxes (when available) |
 
 ---
 
@@ -194,12 +188,12 @@ An interactive map powered by MapGL. Navigate by panning and zooming with the mo
 <!-- TODO: Screenshot of Map toolbar -->
 ![MapToolbar](images/applications/applications_map_toolbar.jpeg)
 
-| Icon | Name | Description |
-|------|------|-------------|
-| | Address Search | Text input to search for a place or address |
-| <img src="icons/applications/MdMap.svg" width="20"> | Street Map | Switch to the OpenStreetMap base layer |
-| <img src="icons/applications/MdTerrain.svg" width="20"> | Satellite Map | Switch to the satellite imagery base layer |
-| <img src="icons/applications/MdAdd.svg" width="20"> | Add Layer | Overlay GeoJSON or GeoTIFF data from the asset manager |
+| Name | Type | Icon | Description |
+|------|------|------|-------------|
+| Address Search | Text Input | | Search for a place or address to center the map |
+| Street Map | Button | <img src="icons/applications/MdMap.svg" width="20"> | Switch to the OpenStreetMap base layer |
+| Satellite Map | Button | <img src="icons/applications/MdTerrain.svg" width="20"> | Switch to the satellite imagery base layer |
+| Add Layer | Button | <img src="icons/applications/MdAdd.svg" width="20"> | Overlay GeoJSON or GeoTIFF data from the asset manager |
 
 ---
 
@@ -213,16 +207,23 @@ A collaborative rich-text editor for writing formatted documents together in rea
 <!-- TODO: Screenshot of Notepad toolbar -->
 ![NotepadToolbar](images/applications/applications_notepad_toolbar.jpeg)
 
-| Icon | Name | Description |
-|------|------|-------------|
-| **B** *I* <u>U</u> ~~S~~ | Bold / Italic / Underline / Strike | Text formatting toggles |
-| | Font Size | Dropdown menu: Small, Medium, or Large |
-| | Font Color | Dropdown menu to change the text color |
-| | Background Color | Dropdown menu to change the text highlight color |
-| <img src="icons/applications/MdFormatAlignLeft.svg" width="20"> <img src="icons/applications/MdFormatAlignCenter.svg" width="20"> <img src="icons/applications/MdFormatAlignRight.svg" width="20"> <img src="icons/applications/MdFormatAlignJustify.svg" width="20"> | Alignment | Left, center, right, or justify |
-| <img src="icons/applications/MdOutlineList.svg" width="20"> <img src="icons/applications/MdOutlineFormatListNumbered.svg" width="20"> | Bullet / Numbered List | Toggle list formatting |
-| <img src="icons/applications/MdFileDownload.svg" width="20"> | Download as HTML | Export the document as an `.html` file |
-| <img src="icons/applications/MdRefresh.svg" width="20"> | Reconnect | Re-establish the collaboration connection |
+| Name | Type | Icon | Description |
+|------|------|------|-------------|
+| Bold | Toggle | | Toggle bold formatting |
+| Italic | Toggle | | Toggle italic formatting |
+| Underline | Toggle | | Toggle underline formatting |
+| Strikethrough | Toggle | | Toggle strikethrough formatting |
+| Font Size | Dropdown | | Select text size: Small, Medium, or Large |
+| Font Color | Dropdown | | Change the text color |
+| Background Color | Dropdown | | Change the text highlight color |
+| Align Left | Button | <img src="icons/applications/MdFormatAlignLeft.svg" width="20"> | Align text to the left |
+| Align Center | Button | <img src="icons/applications/MdFormatAlignCenter.svg" width="20"> | Center the text |
+| Align Right | Button | <img src="icons/applications/MdFormatAlignRight.svg" width="20"> | Align text to the right |
+| Justify | Button | <img src="icons/applications/MdFormatAlignJustify.svg" width="20"> | Justify the text |
+| Bullet List | Toggle | <img src="icons/applications/MdOutlineList.svg" width="20"> | Toggle bullet list formatting |
+| Numbered List | Toggle | <img src="icons/applications/MdOutlineFormatListNumbered.svg" width="20"> | Toggle numbered list formatting |
+| Download as HTML | Button | <img src="icons/applications/MdFileDownload.svg" width="20"> | Export the document as an `.html` file |
+| Reconnect | Button | <img src="icons/applications/MdRefresh.svg" width="20"> | Re-establish the collaboration connection |
 
 ---
 
@@ -238,16 +239,17 @@ View PDF documents uploaded to the asset manager. PDFs are processed server-side
 <!-- TODO: Screenshot of PDFViewer toolbar -->
 ![PDFViewerToolbar](images/applications/applications_pdfviewer_toolbar.jpeg)
 
-| Icon | Name | Description |
-|------|------|-------------|
-| <img src="icons/applications/MdRemove.svg" width="20"> <img src="icons/applications/MdAdd.svg" width="20"> | Remove / Add Page | Change how many pages are visible at once |
-| <img src="icons/applications/MdSkipPrevious.svg" width="20"> | First Page | Jump to the first page |
-| <img src="icons/applications/MdNavigateBefore.svg" width="20"> | Previous Page | Go to the previous page |
-| <img src="icons/applications/MdNavigateNext.svg" width="20"> | Next Page | Go to the next page |
-| <img src="icons/applications/MdSkipNext.svg" width="20"> | Last Page | Jump to the last page |
-| <img src="icons/applications/MdFastRewind.svg" width="20"> | Back 10 | Jump 10 pages backward |
-| <img src="icons/applications/MdFastForward.svg" width="20"> | Forward 10 | Jump 10 pages forward |
-| <img src="icons/applications/MdFileDownload.svg" width="20"> | Download PDF | Download the original PDF file |
+| Name | Type | Icon | Description |
+|------|------|------|-------------|
+| Remove Page | Button | <img src="icons/applications/MdRemove.svg" width="20"> | Decrease the number of visible pages |
+| Add Page | Button | <img src="icons/applications/MdAdd.svg" width="20"> | Increase the number of visible pages |
+| First Page | Button | <img src="icons/applications/MdSkipPrevious.svg" width="20"> | Jump to the first page |
+| Previous Page | Button | <img src="icons/applications/MdNavigateBefore.svg" width="20"> | Go to the previous page |
+| Next Page | Button | <img src="icons/applications/MdNavigateNext.svg" width="20"> | Go to the next page |
+| Last Page | Button | <img src="icons/applications/MdSkipNext.svg" width="20"> | Jump to the last page |
+| Back 10 | Button | <img src="icons/applications/MdFastRewind.svg" width="20"> | Jump 10 pages backward |
+| Forward 10 | Button | <img src="icons/applications/MdFastForward.svg" width="20"> | Jump 10 pages forward |
+| Download PDF | Button | <img src="icons/applications/MdFileDownload.svg" width="20"> | Download the original PDF file |
 
 ---
 
@@ -272,19 +274,20 @@ A computational code cell backed by a Jupyter kernel. Write and execute Python, 
 <!-- TODO: Screenshot of SageCell toolbar -->
 ![SageCellToolbar](images/applications/applications_sagecell_toolbar.jpeg)
 
-| Icon | Name | Description |
-|------|------|-------------|
-| <img src="icons/applications/MdAdd.svg" width="20"> | Create Kernel | Create a new Jupyter kernel |
-| <img src="icons/applications/MdArrowDropDown.svg" width="20"> | Select Kernel | Choose an existing kernel (Python, R, Julia) |
-| <img src="icons/applications/MdPlayArrow.svg" width="20"> | Run | Execute the current cell |
-| <img src="icons/applications/VscRunAll.svg" width="20"> | Run All | Execute all SageCell apps on the board |
-| <img src="icons/applications/VscRunAbove.svg" width="20"> | Run To Here | Execute all cells ranked above this one |
-| <img src="icons/applications/VscRunBelow.svg" width="20"> | Run From Here | Execute all cells ranked below this one |
-| <img src="icons/applications/MdStop.svg" width="20"> | Stop | Interrupt the running execution |
-| <img src="icons/applications/MdHelp.svg" width="20"> | Help | Open the SageCell help reference |
-| <img src="icons/applications/MdRemove.svg" width="20"> <img src="icons/applications/MdAdd.svg" width="20"> | Font Size -/+ | Decrease or increase the font size |
-| <img src="icons/applications/MdFileUpload.svg" width="20"> | Save to Asset Manager | Upload the code to the asset manager |
-| <img src="icons/applications/MdFileDownload.svg" width="20"> | Download | Download the code as a `.py`, `.R`, or `.jl` file |
+| Name | Type | Icon | Description |
+|------|------|------|-------------|
+| Create Kernel | Button | <img src="icons/applications/MdAdd.svg" width="20"> | Create a new Jupyter kernel |
+| Select Kernel | Dropdown | <img src="icons/applications/MdArrowDropDown.svg" width="20"> | Choose an existing kernel (Python, R, Julia) |
+| Run | Button | <img src="icons/applications/MdPlayArrow.svg" width="20"> | Execute the current cell |
+| Run All | Button | <img src="icons/applications/VscRunAll.svg" width="20"> | Execute all SageCell apps on the board |
+| Run To Here | Button | <img src="icons/applications/VscRunAbove.svg" width="20"> | Execute all cells ranked above this one |
+| Run From Here | Button | <img src="icons/applications/VscRunBelow.svg" width="20"> | Execute all cells ranked below this one |
+| Stop | Button | <img src="icons/applications/MdStop.svg" width="20"> | Interrupt the running execution |
+| Help | Button | <img src="icons/applications/MdHelp.svg" width="20"> | Open the SageCell help reference |
+| Font Size - | Button | <img src="icons/applications/MdRemove.svg" width="20"> | Decrease the font size |
+| Font Size + | Button | <img src="icons/applications/MdAdd.svg" width="20"> | Increase the font size |
+| Save to Asset Manager | Button | <img src="icons/applications/MdFileUpload.svg" width="20"> | Upload the code to the asset manager |
+| Download | Button | <img src="icons/applications/MdFileDownload.svg" width="20"> | Download the code as a `.py`, `.R`, or `.jl` file |
 
 ---
 
@@ -298,9 +301,9 @@ Share your screen or a specific application window with everyone on the board. M
 <!-- TODO: Screenshot of Screenshare toolbar -->
 ![ScreenshareToolbar](images/applications/applications_screenshare_toolbar.jpeg)
 
-| Icon | Name | Description |
-|------|------|-------------|
-| <img src="icons/applications/MdScreenShare.svg" width="20"> | Stop Stream | End the screen sharing session (visible to the stream owner only) |
+| Name | Type | Icon | Description |
+|------|------|------|-------------|
+| Stop Stream | Button | <img src="icons/applications/MdScreenShare.svg" width="20"> | End the screen sharing session (visible to the stream owner only) |
 
 ---
 
@@ -314,13 +317,14 @@ Virtual sticky notes for quick text entry. Choose from multiple colors, resize t
 <!-- TODO: Screenshot of Stickie toolbar -->
 ![StickieToolbar](images/applications/applications_stickie_toolbar.jpeg)
 
-| Icon | Name | Description |
-|------|------|-------------|
-| <img src="icons/applications/MdRemove.svg" width="20"> <img src="icons/applications/MdAdd.svg" width="20"> | Font Size -/+ | Decrease or increase the font size |
-| <img src="icons/applications/MdLock.svg" width="20"> <img src="icons/applications/MdLockOpen.svg" width="20"> | Lock / Unlock | Prevent or allow editing by other users (owner only) |
-| <img src="icons/applications/MdStickyNote2.svg" width="20"> | Color | Change the stickie color |
-| <img src="icons/applications/MdFileUpload.svg" width="20"> | Save to Asset Manager | Upload the note as a `.md` file |
-| <img src="icons/applications/MdFileDownload.svg" width="20"> | Download as Markdown | Download the note as a `.md` file |
+| Name | Type | Icon | Description |
+|------|------|------|-------------|
+| Font Size - | Button | <img src="icons/applications/MdRemove.svg" width="20"> | Decrease the font size |
+| Font Size + | Button | <img src="icons/applications/MdAdd.svg" width="20"> | Increase the font size |
+| Lock / Unlock | Toggle | <img src="icons/applications/MdLock.svg" width="20"> <img src="icons/applications/MdLockOpen.svg" width="20"> | Prevent or allow editing by other users (owner only) |
+| Color | Color Picker | <img src="icons/applications/MdStickyNote2.svg" width="20"> | Change the stickie color |
+| Save to Asset Manager | Button | <img src="icons/applications/MdFileUpload.svg" width="20"> | Upload the note as a `.md` file |
+| Download as Markdown | Button | <img src="icons/applications/MdFileDownload.svg" width="20"> | Download the note as a `.md` file |
 
 ---
 
@@ -347,15 +351,15 @@ Play web-compatible video files (MP4 preferred). Playback position is synchroniz
 <!-- TODO: Screenshot of VideoViewer toolbar -->
 ![VideoViewerToolbar](images/applications/applications_videoviewer_toolbar.jpeg)
 
-| Icon | Name | Description |
-|------|------|-------------|
-| <img src="icons/applications/MdPlayArrow.svg" width="20"> <img src="icons/applications/MdPause.svg" width="20"> | Play / Pause | Control playback |
-| <img src="icons/applications/MdLoop.svg" width="20"> | Loop | Toggle looping |
-| <img src="icons/applications/MdVolumeOff.svg" width="20"> <img src="icons/applications/MdVolumeUp.svg" width="20"> | Mute / Unmute | Toggle audio |
-| <img src="icons/applications/MdGraphicEq.svg" width="20"> | Seek Slider | Scrub through the video with time display |
-| <img src="icons/applications/MdFileDownload.svg" width="20"> | Download Video | Download the original video file |
-| <img src="icons/applications/MdScreenshotMonitor.svg" width="20"> | Screenshot | Capture the current frame as an image on the board |
-| <img src="icons/applications/MdInfoOutline.svg" width="20"> | Info | View file metadata |
+| Name | Type | Icon | Description |
+|------|------|------|-------------|
+| Play / Pause | Toggle | <img src="icons/applications/MdPlayArrow.svg" width="20"> <img src="icons/applications/MdPause.svg" width="20"> | Control playback |
+| Loop | Toggle | <img src="icons/applications/MdLoop.svg" width="20"> | Toggle looping |
+| Mute / Unmute | Toggle | <img src="icons/applications/MdVolumeOff.svg" width="20"> <img src="icons/applications/MdVolumeUp.svg" width="20"> | Toggle audio |
+| Seek | Slider | <img src="icons/applications/MdGraphicEq.svg" width="20"> | Scrub through the video with time display |
+| Download Video | Button | <img src="icons/applications/MdFileDownload.svg" width="20"> | Download the original video file |
+| Screenshot | Button | <img src="icons/applications/MdScreenshotMonitor.svg" width="20"> | Capture the current frame as an image on the board |
+| Info | Button | <img src="icons/applications/MdInfoOutline.svg" width="20"> | View file metadata |
 
 ---
 
@@ -369,14 +373,14 @@ Paste a URL onto the board to create a WebpageLink. It fetches and displays meta
 <!-- TODO: Screenshot of WebpageLink toolbar -->
 ![WebpageLinkToolbar](images/applications/applications_webpagelink_toolbar.jpeg)
 
-| Icon | Name | Description |
-|------|------|-------------|
-| <img src="icons/applications/MdWeb.svg" width="20"> | Open in SAGE3 | Open the URL in a new Webview app on the board |
-| <img src="icons/applications/MdViewSidebar.svg" width="20"> | Stream Webview | Stream the webview content (Electron client) |
-| <img src="icons/applications/MdDesktopMac.svg" width="20"> | Open in Desktop | Open the URL in your system browser |
-| <img src="icons/applications/MdCopyAll.svg" width="20"> | Copy URL | Copy the URL to your clipboard |
-| <img src="icons/applications/MdFileUpload.svg" width="20"> | Save to Asset Manager | Save the link as a `.url` file |
-| <img src="icons/applications/MdFileDownload.svg" width="20"> | Download Link | Download as a `.url` file |
+| Name | Type | Icon | Description |
+|------|------|------|-------------|
+| Open in SAGE3 | Button | <img src="icons/applications/MdWeb.svg" width="20"> | Open the URL in a new Webview app on the board |
+| Stream Webview | Button | <img src="icons/applications/MdViewSidebar.svg" width="20"> | Stream the webview content (Electron client) |
+| Open in Desktop | Button | <img src="icons/applications/MdDesktopMac.svg" width="20"> | Open the URL in your system browser |
+| Copy URL | Button | <img src="icons/applications/MdCopyAll.svg" width="20"> | Copy the URL to your clipboard |
+| Save to Asset Manager | Button | <img src="icons/applications/MdFileUpload.svg" width="20"> | Save the link as a `.url` file |
+| Download Link | Button | <img src="icons/applications/MdFileDownload.svg" width="20"> | Download as a `.url` file |
 
 ---
 
@@ -392,23 +396,24 @@ An embedded web browser within the board. Enter any URL to load a web page direc
 <!-- TODO: Screenshot of Webview toolbar -->
 ![WebviewToolbar](images/applications/applications_webview_toolbar.jpeg)
 
-| Icon | Name | Description |
-|------|------|-------------|
-| <img src="icons/applications/MdArrowBack.svg" width="20"> | Back | Navigate back |
-| <img src="icons/applications/MdArrowForward.svg" width="20"> | Forward | Navigate forward |
-| <img src="icons/applications/MdRefresh.svg" width="20"> | Reload | Refresh the current page |
-| | URL Bar | Text input to view or change the current URL |
-| <img src="icons/applications/MdCallReceived.svg" width="20"> | Revert to Shared URL | Reset to the URL shared with all users |
-| <img src="icons/applications/MdCallMade.svg" width="20"> | Update Shared URL | Push your current URL to all users |
-| <img src="icons/applications/MdAdd.svg" width="20"> <img src="icons/applications/MdRemove.svg" width="20"> | Zoom In / Out | Adjust the page zoom level |
-| <img src="icons/applications/MdVolumeOff.svg" width="20"> | Mute | Toggle audio |
-| <img src="icons/applications/MdFileUpload.svg" width="20"> | Save URL | Save the URL to the asset manager |
-| <img src="icons/applications/MdCopyAll.svg" width="20"> | Copy URL | Copy the URL to your clipboard |
-| <img src="icons/applications/MdOpenInNew.svg" width="20"> | Open in Desktop | Open the URL in your system browser |
+| Name | Type | Icon | Description |
+|------|------|------|-------------|
+| Back | Button | <img src="icons/applications/MdArrowBack.svg" width="20"> | Navigate back |
+| Forward | Button | <img src="icons/applications/MdArrowForward.svg" width="20"> | Navigate forward |
+| Reload | Button | <img src="icons/applications/MdRefresh.svg" width="20"> | Refresh the current page |
+| URL Bar | Text Input | | View or change the current URL |
+| Revert to Shared URL | Button | <img src="icons/applications/MdCallReceived.svg" width="20"> | Reset to the URL shared with all users |
+| Update Shared URL | Button | <img src="icons/applications/MdCallMade.svg" width="20"> | Push your current URL to all users |
+| Zoom In | Button | <img src="icons/applications/MdAdd.svg" width="20"> | Increase the page zoom level |
+| Zoom Out | Button | <img src="icons/applications/MdRemove.svg" width="20"> | Decrease the page zoom level |
+| Mute | Toggle | <img src="icons/applications/MdVolumeOff.svg" width="20"> | Toggle audio |
+| Save URL | Button | <img src="icons/applications/MdFileUpload.svg" width="20"> | Save the URL to the asset manager |
+| Copy URL | Button | <img src="icons/applications/MdCopyAll.svg" width="20"> | Copy the URL to your clipboard |
+| Open in Desktop | Button | <img src="icons/applications/MdOpenInNew.svg" width="20"> | Open the URL in your system browser |
 
 **Toolbar (Web browser client):**
 
-| Icon | Name | Description |
-|------|------|-------------|
-| <img src="icons/applications/MdOpenInNew.svg" width="20"> | Open | Open the URL in a new browser tab |
-| <img src="icons/applications/MdCopyAll.svg" width="20"> | Copy URL | Copy the URL to your clipboard |
+| Name | Type | Icon | Description |
+|------|------|------|-------------|
+| Open | Button | <img src="icons/applications/MdOpenInNew.svg" width="20"> | Open the URL in a new browser tab |
+| Copy URL | Button | <img src="icons/applications/MdCopyAll.svg" width="20"> | Copy the URL to your clipboard |
