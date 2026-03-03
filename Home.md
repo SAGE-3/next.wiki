@@ -42,7 +42,7 @@ Whether working side-by-side on expansive shared display walls or contributing r
 - [Development Setup](Development-setup) -- Local dev environment
 - [Application Development](Application-Development) -- Build SAGE3 apps
 - [API Usage](API-usage) -- Frontend stores and hooks
-- [HTTP API](HTTP-API) -- REST API reference
+- [API Reference](API-Reference) -- HTTP and WebSocket API
 - [SAGE3 API in SageCell](SAGE3-API-in-SageCell) -- Python API
 - [JSON Session Format](JSON-Session-Format) -- Board export format
 - [Electron Client](Electron-client) -- Desktop client development

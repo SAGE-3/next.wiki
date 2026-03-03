@@ -1,3 +1,12 @@
+# API Reference
+
+SAGE3 provides two communication channels between clients and the server: a RESTful **HTTP API** and a **WebSocket API**. The HTTP API handles standard CRUD operations, while the WebSocket API enables real-time subscriptions and live updates.
+
+- [HTTP API](#http-api-1) -- RESTful endpoints for CRUD operations
+- [WebSocket API](#websocket-api) -- Real-time subscriptions and event streaming
+
+---
+
 # HTTP API
 
 SAGE3 employs a RESTful API for communication between the client and server. The API is built using [Express](https://expressjs.com/) routers. The API is split into two parts, the `public` and `protected` API. The `public` API is accessible to anyone, while the `private` API requires a valid login or a `JWT` token to access.
@@ -459,4 +468,48 @@ Delete one application.
     ```
     - success (`boolean`): True if the request was successful.
     - message (`string`): A message about requests success or failure.
-    - data (`boolean`): If the delete was successfull.
+    - data (`boolean`): If the delete was successful.
+
+### Rooms
+
+<!-- TODO: Document rooms collection CRUD endpoints (same pattern as Applications) -->
+
+### Boards
+
+<!-- TODO: Document boards collection CRUD endpoints (same pattern as Applications) -->
+
+### Users
+
+<!-- TODO: Document users collection CRUD endpoints -->
+
+### Assets
+
+<!-- TODO: Document assets collection CRUD endpoints -->
+
+### Presence
+
+<!-- TODO: Document presence collection CRUD endpoints -->
+
+### Plugins
+
+<!-- TODO: Document plugins collection CRUD endpoints -->
+
+---
+
+# WebSocket API
+
+<!-- TODO: Document the WebSocket API -->
+
+SAGE3 uses WebSockets for real-time communication between clients and the server. The WebSocket connection enables clients to subscribe to collections and individual documents, receiving live updates when data changes.
+
+## Connecting
+
+<!-- TODO: Document WebSocket connection setup, authentication, and message format -->
+
+## Subscriptions
+
+<!-- TODO: Document how to subscribe to collections and documents, event types (CREATE, UPDATE, DELETE) -->
+
+## Message Format
+
+<!-- TODO: Document the WebSocket message schema for requests and responses -->

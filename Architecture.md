@@ -55,6 +55,8 @@ The HTTP/Websocket code is located here:
 
 ### 1.A.2 SAGEBase
 
+<!-- TODO: Expand SAGEBase section with: querying/filtering, indexing strategy, subscription internals, error handling, and performance considerations -->
+
 SAGEBase is a database interface for Redis developed for SAGE3. It leverages Redis to create a fast a NoSQL document-oriented database. SAGEbase allows developers to create Collections and store Documents within them. Documents within SAGEBase are JSON objects. Documents and Collections support CRUD style operations and also support subscriptions for Document EVENTS: 'CREATE', 'UPDATE', 'DELETE'. 
 
 <img src="images/architecture/architecture_sagebase.jpeg"  height="300" />
@@ -124,7 +126,16 @@ The Asset Manager code is located here:
 /webstack/apps/homebase/src/connectors/*
 ```
 
-## 1.B Foresight
+## 1.B Foresight / Seer
+
+<!-- TODO: Document Foresight and Seer architecture -->
+
+Foresight is the Python-based AI service layer of SAGE3. It provides AI-powered functionality including natural language processing, image analysis, and integration with large language models (ChatGPT, Llama). Foresight communicates with Homebase to process AI requests from clients.
+
+The Foresight code is located here:
+```
+/foresight
+```
 
 ## 1.C Redis
 
@@ -142,7 +153,11 @@ AutoTown:DB:cars:ec3dcbe8-8e0f-4fa8-89e1-b8c9663eae64
 Module refers to the SAGEBase module, in this case the Database `DB` module. Each Document is created with a unique UID automatically using the UUID library.
 
 
-## 1.D JupterLab
+## 1.D JupyterLab
+
+<!-- TODO: Document JupyterLab integration architecture -->
+
+SAGE3 integrates with JupyterLab to provide SAGECells -- spatialized Python code cells that run on Jupyter kernels. This enables collaborative data science workflows directly on the SAGE3 canvas.
 
 
 # 2. Frontend
@@ -171,55 +186,41 @@ Websocket
 ### 2.B.2 Stores/Hooks
 
 #### 2.B.2.A Stores
+
+<!-- TODO: Document each Zustand store with a brief description of its purpose -->
+
 `/webstack/libs/frontend/src/lib/stores/*`
 
-The stores are the Clients local state of the SAGE3 server state. The various GUI Components only interface with the Stores when creating, updating, deleting, or subscribing to documents through the stores. The stores interface with the HTTP/WS to perform the actual communication.
+The stores are the client's local representation of the SAGE3 server state. GUI components only interface with the Stores when creating, updating, deleting, or subscribing to documents. The stores handle the actual HTTP/WS communication.
 
 - App
-  - Description
 - Asset
-  - Description
 - Board
-  - Description
 - Panel
-  - Description
 - Presence
-  - Description
 - Room
-  - Description
 - UI
-  - Description
 - User
-  - Description
 
-#### 2.B.2.B Stores
+#### 2.B.2.B Hooks
+
+<!-- TODO: Document each React hook with a brief description of its purpose -->
 
 `/webstack/libs/frontend/src/lib/hooks/*`
 
-React hooks allows users to reuse stateful logic in their functional components and provide a way to manage state an side effects in your components without writing a class component. Essentially they are functions that allow functional components to "hook" into React state and lifecycle.
+React hooks allow developers to reuse stateful logic in functional components and provide a way to manage state and side effects without writing class components.
 
 - useAuth
-  - Description
 - useCursorBoardPosition
-  - Description
 - useData
-  - Description
 - useHexColor
-  - Description
 - useHotkeys
-  - Description
 - useKeyPress
-  - Description
 - useMeasure
-  - Description
 - usePeer
-  - Description
 - useRouteNav
-  - Description
 - useUser
-  - Description
 - useWindowResize
-  - Description
 
 ### 2.B.3 Components
 
@@ -227,16 +228,14 @@ SAGE3's uses React Functional components for rendering the GUI to the user. Thes
 
 
 #### 2.B.3.A Pages
+
+<!-- TODO: Document each page component -->
+
 - Landing (Electron)
-  - Description
 - Server Login
-  - Description
 - Account Creation
-  - Description
 - Home
-  - Description
 - Board
-  - Description
 
 #### 2.B.3.B Panels `/webstack/apps/webapp/src/app/
 - Annotations
@@ -262,6 +261,18 @@ SAGE3's uses React Functional components for rendering the GUI to the user. Thes
 
 ## 3.A AI
 
+<!-- TODO: Document AI service integration (ChatGPT, Llama, image analysis) and how Foresight connects to these services -->
+
+SAGE3 integrates with AI services to power features like the AI-assisted chat (SAGEChat), document summarization, and image analysis. These services are orchestrated through the Foresight/Seer Python backend.
+
 ## 3.B OAuth
 
+<!-- TODO: Document OAuth provider setup and authentication flow -->
+
+SAGE3 uses [Passport.js](https://www.passportjs.org) to handle user authentication through OAuth providers. Supported providers include Google, Apple, CILogon, and guest access. OAuth configuration is managed in the server's environment file.
+
 ## 3.C Twilio
+
+<!-- TODO: Document Twilio TURN server integration for WebRTC -->
+
+SAGE3 uses [Twilio](https://www.twilio.com) TURN servers to facilitate WebRTC peer-to-peer connections for screen sharing functionality. This is optional but recommended for deployments behind NATs or firewalls.
