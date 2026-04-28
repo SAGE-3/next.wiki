@@ -19,9 +19,11 @@
 | **Multi-select apps**        | Shift + Left click and drag                |                                              |
 | **Quick menu**               | Right click on the board                   |                                              |
 | **Help**                     | ? key                                      |                                              |
-| **Draw mode**                | Shift + W                                  |                                              |
-| \- deactivate draw       | Shit + W                                   |                                              |
-|                          | ESC                                        |                                              |
+| **Interaction modes**        | 1 — Lasso                                  | Select multiple apps                         |
+|                          | 2 — Grab                                   | Pan the board                                |
+|                          | 3 — Pen (Draw mode)                        | Freehand annotation                          |
+|                          | 4 — Eraser                                 | Erase annotations                            |
+|                          | ESC                                        | Deactivate / return to previous mode         |
 | **Quickbar**                 | Cmd + K / Ctrl K                           | Commands and recent files                    |
 |                          |                                            |                                              |
 | **PDF**                      |                                            |                                              |

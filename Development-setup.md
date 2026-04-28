@@ -1,113 +1,82 @@
 # Development Setup
 
-For new developers, here are the steps to get started with the development of SAGE3. This guide adresses development of the Nodejs backend server and the React frontend user interface.
+This guide covers setting up a local SAGE3 development environment. It addresses the Node.js backend servers, the React frontend, and the Python AI (Seer) service.
+
+---
 
 ## Prerequisites
 
-- Node.js V20.xx, the current LTS version
-  - We use 'Yarn' v1.xx as our package manager, so have it installed as well
-  - `npm install --global yarn`
-- Docker with docker-compose enabled (most recent version have it already enabled)
-  - you can install 'docker desktop' for windows and mac
-  - for linux, you can install docker packages from your package manager
-- A code editor of your choice, but VSCode would be recommended if you don't have a preference
-- Terminal knowledge
-- WSL2 (Windows Subsystem for Linux) if you are on Windows
+- **Node.js v20.x** (LTS) — [nodejs.org](https://nodejs.org/en/download/prebuilt-binaries)
+- **Yarn v1.x** — `npm install --global yarn`
+- **Docker** with Compose plugin (most recent versions include it)
+  - macOS / Windows: [Docker Desktop](https://www.docker.com/products/docker-desktop)
+  - Linux: Docker Engine (`apt install docker.io docker-compose-plugin`)
+- **Python 3.10+** — required only if developing the Seer AI service
+- A code editor — VSCode is recommended
 
-### WSL2 and Docker Desktop
+---
 
-On Windows, it is recommended to use WSL2 to run the development environment. WSL2 is a Linux environment that runs on Windows. It is faster than the previous version of WSL and it is compatible with Docker Desktop.
+## Platform Notes
 
-In a Windows terminal, enable WSL2 by running the following command:
+### Windows
+
+Use WSL2 (Windows Subsystem for Linux) with Ubuntu 22.04 for the best experience. Run all commands from a WSL terminal.
 
 ```powershell
-wsl --install   # Answer yes to all the prompts
+# In PowerShell
+wsl --install -d Ubuntu-22.04
 ```
 
-Reboot the PC after the installation is complete. Upon reboot, answer the prompts to set up a new user and password for the WSL2 environment.
-
-Now you can open WSL terminal by typing `wsl` in the command prompt or by opening the Ubuntu terminal from the start menu.
-
-Update the Ubuntu packages:
-
-```bash
-sudo apt-get update
-sudo apt-get upgrade
-```
-
-Install Docker Desktop for Windows and enable WSL2 integration. Docker Desktop for Windows can be downloaded from the Docker website: [Docker Desktop](https://www.docker.com/products/docker-desktop). You can find the WSL documentation [here](https://docs.docker.com/desktop/windows/wsl/). Restart the PC after the Docker installation is complete.
-
-Open Docker Desktop and skip the registration questions. Check if there are any updated available. Make sure to close your WSL terminal before you start the update. Also, 'Enable Start Docker Desktop when you sign in'. Select 'WSL 2 base engine' as the default engine (it should be the default option).
-
-To prove that Docker is working, open a WSL terminal and type:
+After rebooting, open Docker Desktop, enable WSL2 integration, and verify:
 
 ```bash
 docker ps
-docker images
-docker run hello-world
+docker run --rm hello-world
 ```
 
-Install Visual Studio Code in Windows and install the 'Remote - WSL' extension. This extension allows you to open a WSL terminal in VSCode. You should see the WSL installation on the left sidear inside the 'Remote Explorer' tab.
-
-On the WSL, we need to install a few software packages:
+Install Node.js inside WSL:
 
 ```bash
 sudo apt-get install -y curl git
 curl -fsSL https://deb.nodesource.com/setup_20.x -o nodesource_setup.sh
 sudo -E bash nodesource_setup.sh
 sudo apt-get install -y nodejs
+npm install --global yarn
 ```
 
-To verify that Node.js is installed, type:
+Install VSCode in Windows and use the **Remote - WSL** extension to open the project inside the WSL environment.
+
+Install canvas dependencies (required for Node.js `canvas` package):
 
 ```bash
-node -v
+sudo apt-get install build-essential libcairo2-dev libpango1.0-dev libjpeg-dev libgif-dev librsvg2-dev
 ```
 
-To install Yarn, a Nodejs package manager, type:
+### macOS
 
 ```bash
-sudo npm install --global yarn
+# Install Node.js (download LTS v20.x installer from nodejs.org)
+npm install --global yarn
+# Install Docker Desktop for Mac (select Apple Silicon or Intel as appropriate)
 ```
 
-### MacOS
-
-- Install Docker Desktop for Mac
-  - [Docker.com](https://www.docker.com/)
-  - Select the right version for your Mac: Apple Silicon or Intel
-- Install Node.js
-  - Download the LTS version 20.xx of Node.js from the Node.js website
-  - [https://nodejs.org/en/download/prebuilt-binaries](https://nodejs.org/en/download/prebuilt-binaries)
-  - Make sure to install the LTS version (20.xx) and the right architecture (Apple Silicon or Intel, i.e. arm64 or x64).
-- Install yarn using npm in a Terminal window:
-  - `npm install --global yarn`
-
-### Linux - Ubuntu
-
-- Install Docker CE
-  - [Docker.com](https://www.docker.com/)
-- Install Node.js
+### Linux (Ubuntu)
 
 ```bash
 sudo apt-get install -y curl git
 curl -fsSL https://deb.nodesource.com/setup_20.x -o nodesource_setup.sh
 sudo -E bash nodesource_setup.sh
 sudo apt-get install -y nodejs
+npm install --global yarn
+# Install canvas dependencies
+sudo apt-get install build-essential libcairo2-dev libpango1.0-dev libjpeg-dev libgif-dev librsvg2-dev
 ```
 
-- Install yarn using npm in a Terminal window:
-  - `npm install --global yarn`
-- Install dependecies for the 'canvas' package in Node.js
-  - [https://github.com/Automattic/node-canvas](https://github.com/Automattic/node-canvas)
-  - `sudo apt-get install build-essential libcairo2-dev libpango1.0-dev libjpeg-dev libgif-dev librsvg2-dev`
+---
 
-## Get the code
+## Get the Code
 
-The development occurs in the 'dev' branch of the repository. The main branch is for production code only.
-
-On Windowsm, make sure to install the SAGE3 source code inside the WSL environment. Once in a WSL terminal, you can change folder with the 'cd' command that will return you to your home directory.
-
-In a terminal window, clone the repository and checkout the 'dev' branch:
+Development happens on the `dev` branch. The `main` branch is production-only.
 
 ```bash
 git clone https://github.com/SAGE-3/next
@@ -116,112 +85,266 @@ git checkout dev
 git pull origin dev
 ```
 
-## Backend
+> On Windows, clone inside WSL (not the Windows filesystem) for best performance.
 
-We run the 'backend' services in docker containers: this includes the REDIS server, the Fluentd logging server, and the jupyter server. Make sure you have docker installed and running on your machine.
+---
 
-In a terminal window, navigate to the 'deployment' directory and run the following commands:
+## 1. Start the Backend Services (Docker)
+
+The backend infrastructure runs in Docker containers: Redis, ChromaDB, Fluentd, the YJS server, the Files server, the Kernel server, and Jupyter.
 
 ```bash
-docker compose -f docker-compose-backend.yml pull
+cd next/deployment
+
+# Pull the latest images (first time or after updates)
+./Backend pull
+
+# Start the services
+./Backend up
 ```
 
-This will download the docker images. It will take a while to download the images the first time you run this command. You will need around 10GB free to store the docker images.
-
-## Webstack
-
-The webstack is a React application that runs in a custom Nodejs server called. The webstack is a React application that runs in a custom Nodejs server called 'sage3-server'. The server is an Express server that serves the React application and manages the collaboration using the backend services (redis, jupyter, ...).
-
-In another terminal window, navigate to the 'webstack' directory and run the following commands to setup the dependencies for TypeScript and React: It will require around 1.5GB of space to store the node_modules.
+The `./Backend` script automatically selects the correct docker-compose file for your architecture (arm64 on Apple Silicon, amd64 otherwise). To stop:
 
 ```bash
+./Backend down
+```
+
+**What this starts:**
+
+| Service | Port | Description |
+|---|---|---|
+| `redis-server` | 6379 | Redis Stack database |
+| `yjs-server` | 3001 | Y.js CRDT server (collaborative editing) |
+| `files-server` | 3002 | File upload and static serving |
+| `chromadb` | 8100 | Vector database for AI |
+| `fluentd-server` | 24224 | Log aggregation |
+| `kernelserver` | 8000 | Jupyter kernel management |
+| `jupyter` | 8888 | JupyterLab execution environment |
+
+---
+
+## 2. Configure the Environment
+
+### Install Webstack Dependencies
+
+```bash
+cd next/webstack
 yarn install
 ```
 
-The first time that you setup a new development environment, you will need to stage some files and generate some keys. Run the following command to stage the files:
+This installs ~1.5 GB of Node.js packages.
+
+### Stage Configuration Files
+
+The first time you set up a dev environment, run:
 
 ```bash
 yarn stage
 ```
 
-To generate the JSON Web Token (JWT) keys, run the following command:
+This copies configuration templates and assets into the right locations.
+
+### Generate JWT Keys
 
 ```bash
-cd webstack/keys
-./genJWT_keys.sh  # this will generate the key to sign the JWT tokens
-./genJWT_token.sh # this will generate a JWT token for development
+cd next/webstack/keys
+./genJWT_keys.sh   # Generates the RSA key pair for signing JWT tokens
+./genJWT_token.sh  # Generates a development JWT token
 ```
 
-The file `token.json` will be generated in the 'webstack/keys' directory. This token is used to authenticate the user in the development environment. Open the file and copy the token value (long string, around 5 lines) and paste it in the 'next/deployment/.env' file as the value for the `TOKEN` variable.
-
-## Start the development environment
-
-### Start the backend services
-
-You will need 3 terminal windows open to start the development environment. In the first terminal window, start the backend services:
+Open `next/webstack/keys/token.json`, copy the token string, and paste it as the `TOKEN` value in `next/deployment/.env`:
 
 ```bash
-cd next/deployment
-docker compose -f docker-compose-backend.yml up
+# next/deployment/.env
+SAGE3_SERVER=localhost
+TOKEN=<paste token here>
+CHROMA_SERVER_AUTHN_CREDENTIALS=...
+CHROMA_CLIENT_AUTH_CREDENTIALS=...
 ```
 
-There is a utility script to start and to stop the backend services: './Backend' in the 'deployment' directory.
+---
 
-### Start the web server
+## 3. Start the Web Servers
 
-In the second terminal window, start the Node.js server:
+SAGE3's webstack consists of three Node.js servers. You need separate terminal windows for each.
+
+### Terminal 1 — Homebase (Main API Server, port 3000)
 
 ```bash
 cd next/webstack
 yarn start
 ```
 
-It will start the server on the port 3333. It will take a minute to compile the Typescript code. The server will restart automatically when you change the server code or any of its librariees (SAGE3 apps are built into one library).
+This starts the main Homebase server. It takes ~1 minute to compile TypeScript on first run, then watches for changes and restarts automatically.
 
-### Start the React application
+> Homebase listens on port 3000 in development. The React dev server (port 4200) proxies `/api`, `/auth`, `/twilio`, `/logs`, and `/plugins` requests to it. In production, all traffic goes through port 443 via Traefik.
 
-In the third terminal window, start the React application:
+### Terminal 2 — React Frontend (port 4200)
 
 ```bash
 cd next/webstack
 yarn webapp
 ```
 
-This will start the React application on the port 4200. The React development server will proxy automatically all the request to the Node.js server on port 3333. It takes a minute to compile the React and Typescript code. You can access the application at `http://localhost:4200`. The React server will automatically reload the page when you change the code.
+Starts the Vite/React development server. Proxies all `/api` requests to Homebase at port 3000. Open [http://localhost:4200](http://localhost:4200) in your browser when it finishes compiling.
 
-To stop the development environment, you can type 'Ctrl-C' in each terminal window.
+The React server hot-reloads automatically when you edit frontend code or application components.
+
+### Terminal 3 (optional) — Homebase-YJS and Homebase-Files
+
+The YJS server and Files server run as Docker containers in the backend compose file (started in step 1). You only need to run them separately from source if you are actively developing those servers:
+
+```bash
+cd next/webstack
+yarn homebase-yjs    # YJS/WebRTC server
+yarn homebase-files  # File upload server
+```
+
+---
+
+## 4. Development-Mode App List
+
+In development mode (`production: false` in `sage3-dev.hjson`), **all registered apps** appear in the Applications panel, including experimental ones not yet in the production app list. This makes it easy to test new apps without editing the config.
+
+---
 
 ## Code Organization
 
-The code is organized in the following directories:
+```
+next/
+├── webstack/               # Nx monorepo
+│   ├── apps/
+│   │   ├── homebase/       # Main API + WebSocket server
+│   │   ├── homebase-yjs/   # Y.js CRDT + WebRTC server
+│   │   ├── homebase-files/ # File upload + static serving
+│   │   └── webapp/         # React frontend
+│   ├── libs/
+│   │   ├── applications/   # All 22 SAGE3 app modules
+│   │   ├── frontend/       # Zustand stores, hooks, shared UI
+│   │   ├── backend/        # Server-side utilities and collection base classes
+│   │   ├── sagebase/       # Redis abstraction (SAGEBase)
+│   │   └── shared/         # Types and schemas used by both frontend and backend
+│   ├── sage3-dev.hjson     # Development server configuration
+│   └── keys/               # JWT keys and token (git-ignored)
+├── seer/                   # Python AI agent service
+├── pysage3/                # Python client library
+└── deployment/             # Docker Compose files and server configuration
+```
 
-- 'webstack' contains the React application and Nodejs server into a monorepo
-  - the subfolder `apps` contains the nodejs server code `homebase` and the React application code `webapp`
-- Libraries are stored in the 'libs' directory
-  - 'libs' contains the SAGE3 libraries that are used by the 'homebase' server and the 'webapp' application
-  - Shared types and functions using by both apps are stored in the 'libs/shared' directory
-  - The 'libs/applications' directory contains the SAGE3 applications
-  - 'libs/backend' contains the backend services that are used by the 'homebase' server
-  - 'libs/frontend' contains the frontend services that are used by the 'webapp' application
-  - 'libs/sagebase' contains the 'SAGEBase' module that defines distributed collections defined over Redis. The collections have HTTP and WebSocket interfaces to access the data.
-  - A few extras modules
+---
 
-## Application Development
+## Creating a New App
 
-To develop a SAGE3 application, you need to use the scalfolding tool that we provide. It creates template files for your applications and adds it to the SAGE3 environment.
-
-To create a new application, run the following command in the 'webstack' directory and answer the questions:
+SAGE3 provides a scaffolding tool that generates the boilerplate for a new integrated application:
 
 ```bash
+cd next/webstack
 yarn newapp
 ```
 
-Your application will reside in the folder `webstack/libs/applications/src/lib/apps`:
+Follow the prompts to enter an app name, developer name, state variable name, type, and default value. The generator creates:
 
-- The 'index.ts' file contains the schema for the shared state of your application. It is defined using the 'zod' type module.
-- 'styling.css' is file where you can store CSS styles for your application.
-- '[AppName].tsx' is the main file for your application. It exports two React components: the application window and the toolbar (a grouped toolbar can also be defined for group functions).
+```
+libs/applications/src/lib/apps/NewApp/
+  NewApp.tsx     # AppComponent + ToolbarComponent
+  index.ts       # Zod schema, init values, display name
+  styling.css    # App-specific CSS
+```
 
-More information in the 'Application-Development' page.
+The app is automatically registered in the SAGE3 app registry and will appear in the Applications panel immediately (in dev mode). See [Application Development](Application-Development) for full details.
 
-If you ever need to reset the SAGE3 application list, run the command `yarn regen` in the 'webstack' directory.
+If the app list ever gets out of sync, run:
+
+```bash
+yarn regen
+```
+
+---
+
+## 5. Seer AI Service (Python)
+
+Seer is the Python FastAPI service that provides AI capabilities. You only need to run this if you are developing AI features.
+
+### Setup
+
+```bash
+cd next/seer
+python -m venv .venv
+source .venv/bin/activate     # Windows: .venv\Scripts\activate
+
+pip install -r requirements.txt
+```
+
+### Configure Environment
+
+Seer reads configuration from a `.env` file in the `seer/` directory. Create one:
+
+```bash
+# next/seer/.env
+ENVIRONMENT=development
+SAGE3_SERVER=https://localhost:4443   # or your dev server URL
+TOKEN=<same JWT token from webstack/keys/token.json>
+
+# AI provider keys (add whichever you have)
+OPENAI_API_KEY=sk-...
+AZURE_OPENAI_API_KEY=...
+AZURE_OPENAI_ENDPOINT=...
+
+# ChromaDB (match values in deployment/.env)
+CHROMA_CLIENT_AUTH_CREDENTIALS=...
+```
+
+### Run
+
+```bash
+cd next/seer
+source .venv/bin/activate
+./dev.sh
+```
+
+This runs Seer with hot-reload via `uvicorn` on port 9999. Homebase proxies AI requests from the frontend to Seer at `/api/agents`.
+
+### Seer Architecture
+
+```
+seer/
+├── main.py           # FastAPI app, route definitions
+├── app/
+│   ├── chat.py       # ChatAgent — LLM Q&A
+│   ├── code.py       # CodeAgent — code assistance
+│   ├── image.py      # ImageAgent — image understanding
+│   ├── web.py        # WebAgent — web scraping + summarization
+│   ├── pdf.py        # PDFAgent — PDF analysis
+│   └── mesonet.py    # MesonetAgent — Hawaii sensor data
+├── libs/
+│   └── utils.py      # Shared utilities (image handling, PDF processing)
+└── requirements.txt
+```
+
+Each agent class receives a `logger` and a `PySage3` client instance and implements a `process()` async method. The `PySage3` client (from the `pysage3` package) is used to read board state and create apps back on the canvas as AI output.
+
+---
+
+## Useful Commands
+
+```bash
+# Webstack
+yarn install          # Install dependencies
+yarn stage            # Stage config files (first-time setup)
+yarn start            # Start Homebase (port 3000)
+yarn webapp           # Start React dev server (port 4200)
+yarn homebase-yjs     # Start YJS server separately
+yarn homebase-files   # Start Files server separately
+yarn newapp           # Scaffold a new integrated app
+yarn regen            # Regenerate the app registry
+
+# Docker backend
+./Backend up          # Start all backend containers
+./Backend down        # Stop all containers
+./Backend pull        # Pull latest images
+docker ps             # Check running containers
+docker logs <name>    # View container logs
+
+# Seer
+./dev.sh              # Start Seer with hot-reload (from seer/)
+```

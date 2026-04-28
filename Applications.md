@@ -86,6 +86,26 @@ Displays the current time for any timezone. Useful for distributed teams working
 
 ---
 
+## CoBrowser
+
+A shared web browser that streams a live Firefox session to all users on the board. Unlike a standard Webview (where each user loads the page independently), CoBrowser gives everyone a synchronized view of the same browser instance, including scroll position, interactions, and audio. The owner can choose to let all users control the browser, or lock it so only they can interact. Works in both the Electron desktop client and standard web browsers.
+
+> **Note:** CoBrowser requires a VEO server to be configured on the SAGE3 server. Contact your server administrator if it is unavailable.
+
+<!-- TODO: Screenshot of CoBrowser app -->
+![CoBrowser](images/applications/applications_cobrowser.jpeg)
+
+<!-- TODO: Screenshot of CoBrowser toolbar -->
+![CoBrowserToolbar](images/applications/applications_cobrowser_toolbar.jpeg)
+
+| Name | Type | Icon | Description |
+|------|------|------|-------------|
+| Lock / Unlock Control | Toggle | | (Owner only) When locked, only the owner can interact with the browser. When unlocked, all users can control it. |
+| Paste Clipboard | Button | | Pastes your local clipboard text into the browser session |
+| Toggle Audio | Toggle | <img src="icons/applications/MdVolumeUp.svg" width="20"> <img src="icons/applications/MdVolumeOff.svg" width="20"> | Enable or disable audio from the browser session |
+
+---
+
 ## CodeEditor
 
 A collaborative code editor for writing and reviewing code in real time. Changes are synchronized across all users, making it ideal for pair programming, code reviews, or group problem-solving. Supports many languages including Python, JavaScript, TypeScript, C/C++, Java, HTML, CSS, JSON, Markdown, R, and YAML.

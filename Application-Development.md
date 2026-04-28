@@ -1,315 +1,600 @@
 # Application Development
 
-## Getting Started
+SAGE3 supports two types of applications: **Plugin Applications** (developed externally and uploaded as a ZIP) and **Integrated Applications** (developed inside the SAGE3 source code). This page covers both.
 
-Applications within SAGE3 are similar to an Application on an Operating System. Within SAGE3 Applications exist on `Boards` and can be manipulated by various clients. There are two types of Applications: Plugin Applications and Integrated Applications.
+---
 
-- **Plugin Applications:** Developed outside of the SAGE3 source code and are uploaded to a SAGE3 server.
-- **Integrated Applications:** Developed within the SAGE3 source code.
+## Plugin Applications
 
-Plugin Applications allow developers to develop their application however they want. It can be a Vanilla HTML/JS webpage, React App, Angular, Svelt, Vue...any framework is supported. Developers can also use any library they desire without the worry of cross pollution without Applications. With the `@sage3/sageplugin` (optional) you can also sync your applications state across clients.
+Plugin apps are web applications developed outside the SAGE3 codebase and uploaded to a SAGE3 server. They run inside an isolated iframe on the board. Any web framework is supported (Vanilla JS, React, Vue, Svelte, etc.).
 
-Integrated Applications are developed within the SAGE3 source code and are built/integrated into the bundled SAGE3 Webapp. Integrated applications have more access to SAGE3 features but are also more restricted.
+The optional `@sage3/sageplugin` npm package lets your plugin sync state across all connected users.
 
-Currently the best way to develop a new app for SAGE3 is to use the [@sage3/sageplugin](https://www.npmjs.com/package/@sage3/sageplugin) npm package. This way you don't have to work with the SAGE3 source code and can develop your app in which ever environment of your choosing, we recommend [Vite](https://vitejs.dev). You can also ignore using the @sage3/sageplugin package completely and just develop a vanilla webapp or webpage.
+**Key requirement:** All asset paths in your `index.html` must be **relative** (e.g. `./script.js` not `/script.js`), so the app loads correctly when hosted inside SAGE3.
 
-## Plugin Application
+---
 
-**IMPORTANT**
+### Building a Plugin with TypeScript / Vite
 
-The one key thing to ensure are imports in your distributed `index.html` (assets, scripts, styles, etc.) are referenced with relative paths.
+1. **Create a new Vite project:**
 
-- Instead of `<script src="script.js">`
-- It has to be relative, `<script src="./script.js"/>`
-
-The Vite example here configures this in step 3, with the `vite.config.js` file, so you don't have to worry about it. If you use your own framework you will have to ensure the paths are relative.
-
-### Webapp in Typescript
-
-You do not have to use the @sage3/sageplugin library, but without it you will not be able to sync state across clients. Using the @sage3/sageplugin library enables developers to leverage SAGE3 to sync state for their Plugin App across clients.
-
-To get started you can make your application using which ever framework you desire but we recommend [ViteJs](https://vitejs.dev)
-
-Ensure you have NodeJs installed and create a new project with Vite.
-
-1. Create a new project for you plugin app. I'm using Vanilla (No framework) and Typescript, but you don't have to.
-
-```
-npm create vite@latest my-first-sage-app
-> Vanilla
-> Typescript
+```bash
+npm create vite@latest my-sage3-plugin
+# Select: Vanilla → TypeScript (or any framework)
 ```
 
-2. Initial Setup
+2. **Install and configure:**
 
-```
-cd my-first-sage-app
+```bash
+cd my-sage3-plugin
 npm install
 ```
 
-3. Configure Vite by updating or creating a file in the root folder of the project named `vite.config.js`, or `vite.config.ts` for Typescript, and copy the text below into it. If the file already exists just update the config object with `base` and `outDir` property. This step ensures that when you go to build your plugin app the `index.html` file will have relative paths to the various references.
+Create or update `vite.config.ts` to set relative paths and a consistent output folder:
 
-```
-import { defineConfig } from "vite";
+```typescript
+import { defineConfig } from 'vite';
 
 export default defineConfig({
-  base: "./",
+  base: './',
   build: {
-    outDir: `./dist/sage3_plugin_app`,
+    outDir: './dist/sage3_plugin_app',
   },
 });
 ```
 
-4. Create you app within the src folder. Vite comes with some boiler plate code to get you started.
-5. (OPTIONAL) Install the [@sage3/sageplugin](https://www.npmjs.com/package/@sage3/sageplugin) library. It provides an API to allow the apps developed this way to communicate with the SAGE3 ecosystem.
+3. **(Optional) Add the SAGE3 plugin library:**
 
-```
+```bash
 npm install @sage3/sageplugin
 ```
 
-6. (OPTIONAL) Utilize the @sage3/sageplugin library to communicate with the SAGE3 ecosystem. Here is a basic example to share the state of a counter across mutiple clients:
+4. **Use the plugin API to sync state:**
 
-```
-// Import the Package
-import { SAGE3Plugin } from "@sage3/sageplugin";
+```typescript
+import { SAGE3Plugin } from '@sage3/sageplugin';
 
-// You Plugin app state type
-type CounterState = {
-  count: number;
-}
+type MyState = { count: number };
 
-// The local variable we a syncing for this example.
-const counter = 0;
+const s3 = new SAGE3Plugin<MyState>();
 
-// Intialize the SAGE3Plugin.
-// Only intalize once. Utilize it as a singleton throughout your app.
-const s3api = new SAGE3Plugin<CounterState>();
-
-// Subscribe to updates from the SAGE3 server when other clients update the state.
-s3api.subscribeToUpdates((state) => {
-  if (state.data.state.count) {
-    counter = state.data.state.count;
-  }
+// React to state changes from other users
+s3.subscribeToUpdates((state) => {
+  const count = state.data.state.count;
+  document.getElementById('counter')!.innerText = String(count);
 });
 
-// Push an update to the SAGE3 server.
-s3api.update({ state: { count: counter + 1 } });
-
-// Can also reference the current state object from the S3Plugin
-const currentCount = s3api.state.data.state.count;
-s3api.update({ state: { count: currentCount + 1 } });
+// Push a state update to all users
+document.getElementById('increment')!.addEventListener('click', () => {
+  const current = s3.state.data.state.count;
+  s3.update({ state: { count: current + 1 } });
+});
 ```
 
-7. Build you app for deployment
+5. **Build:**
 
-```
+```bash
 npm run build
 ```
 
-8. If successful, there should be a folder named `sage3_plugin_app` in the `dist` folder. It should have an `index.html` file.
+The output is in `dist/sage3_plugin_app/`. It must contain an `index.html`.
 
-```
-/dist
-  /sage3_plugin_app
-    /index.html
-    /...other files/folders related to your plugin app
-```
+6. **ZIP the folder:**
 
-9. Zip the `sage3_plugin_app` folder using your Operating System's tools.
-10. Skip to the `Upload` Section.
-
-
-### Webapp in plain Javascript
-
-If you would rather use plain Javascript instead of Typescript, you can follow the steps below.
-You do not have to use the @sage3/sageplugin library, but without it you will not be able to sync state across clients. The @sage3/sageplugin library enables developers to leverage SAGE3 to sync state for their Plugin App across clients.
-
-Find a complete example here: https://github.com/SAGE-3/plugins/tree/main/counter-js
-
-1. Create a new folder for you plugin app and copy your HTML, CSS, and JS files into it. For instance:
-  - index.html
-  - index.js
-  - style.css
-
-Make sure your HTML file has relative paths to your JS and CSS files, so they can be referenced correctly when the app is uploaded to SAGE3. Load your JS as a module, so you can use ES6 imports.
-
-```
-    <script type="module" src="index.js"></script>
+```bash
+cd dist
+zip -r my-sage3-plugin.zip sage3_plugin_app/
 ```
 
-2. (OPTIONAL) Include the [@sage3/sageplugin](https://www.npmjs.com/package/@sage3/sageplugin) library in your `index.js` file. It provides an API to allow the apps developed this way to communicate with the SAGE3 ecosystem.
+---
 
-```
-import { SAGE3Plugin } from "https://unpkg.com/@sage3/sageplugin@0.0.15/src/lib/sageplugin.js";
-```
+### Building a Plugin with Plain JavaScript
 
-This load the sageplugin from a CDN server, so you do not have to install it locally.
+No build step required. Create a folder with your HTML, CSS, and JS files. Use relative paths and load scripts as modules:
 
-3. (OPTIONAL) Utilize the @sage3/sageplugin library to communicate with the SAGE3 ecosystem. Here is a basic example to share the state of a counter across mutiple clients:
-
-```
-// The local variable we are syncing
-let counter = 0;
-
-// Intialize the SAGE3Plugin.
-// Only intalize once. Utilize it as a singleton throughout your app.
-const s3api = new SAGE3Plugin();
-
-// Subscribe to updates from the SAGE3 server when other clients update the state.
-s3api.subscribeToUpdates((state) => {
-  if (state.data.state.count) {
-    // update the local counter value
-    counter = state.data.state.count;
-    // update the DOM
-    counterValue.innerHTML = counter;
-  }
-});
-
-// To increment the value of counter
-incrementBtn.addEventListener("click", () => {
-  counter++;
-  counterValue.innerHTML = counter;
-  // Push an update to the SAGE3 server.
-  s3api.update({ state: { count: counter } });
-});
+```html
+<script type="module" src="./index.js"></script>
 ```
 
-4. Zip your application folder using your Operating System's tools.
-5. Skip to the `Upload` Section.
+Optionally, load the plugin library directly from a CDN:
 
-
-### Unity
-
-You can also upload a Unity WebGL application through the SAGE3 Plugin Interface. We currently don't have a way to sync state across clients but it is a way to share your Unity Applications through SAGE3.
-
-1. Set you Build Target to WebGL.
-
-<img src="images/app-development/app-development_unity_1.jpeg" height="400px"/>
-
-2. Disable the Compression Format. Under Player Settings > Publish Settings > Compression Format > `Disabled`
-
-<img src="images/app-development/app-development_unity_2.jpeg" height="400px"/>
-
-3. Build your Unity Project.
-
-4. Zip you Unity Project's Build folder from step 3.
-
-5. Skip to the Upload Section.
-
-### Upload to a SAGE3 Server
-
-1. Open SAGE3 and go to the server of your choice.
-2. Open the Plugin Menu from the lower left corner Main menu.
-
-<img src="images/app-development/app-development_upload_to_a_sage3_server_1.jpeg" height="300px"/>
-
-3. Under `Upload` select the `zip` file created above. Enter you Plugin's name, and your Plugin's Description. Click `Upload`.
-
-<img src="images/app-development/app-development_upload_to_a_sage3_server_2.jpeg" height="400px"/>
-
-4. After your plugin uploads it should appear in the `Your Plugins` list.
-
-<img src="images/app-development/app-development_upload_to_a_sage3_server_3.jpeg" height="400px"/>
-
-5. Navigate to a board of your choosing.
-
-6. Within the Plugin Panel you should now see your newly uploaded Plugin.
-
-<img src="images/app-development/app-development_upload_to_a_sage3_server_4.jpeg" height="400px"/>
-
-7. Click your Plugin's button from the Plugin Panel to open it on the board.
-
-<img src="images/app-development/app-development_upload_to_a_sage3_server_5.jpeg" height="400px"/>
-
-## Integrated Application
-
-An Integrated Application is a SAGE3 App that is contained within the SAGE3 Source code. It is fully integrated within SAGE3 and has access to a lot more features than a Plugin Application. Documentation explaining how to develop an Integrated Application is **ongoing**.
-
-### Setup
-
-- Clone the repository: https://github.com/SAGE-3/next
-- Have Nodejs, Docker with Docker Compose, and python3 installed.
-- We use Yarn for package management. You can install it with `npm install -g yarn`
-
-### Backend
-
-The backend runtime is composed of Redis and a Jupyter instance. The Jupyter instance is used to run the Python code that is uploaded to the SAGE3 server. The Redis instance is used to store the state of the applications and the SAGE3 collections.
-
-1. Navigate to the `backend` folder.
-2. Run `docker-compose up -d -f docker-compose-backend.yaml` to start the backend runtime.
-
-   - or use the `Backend` script
-   - you can check that redis and jupyter are running with `docker ps` or open `http://localhost` in your browser. The jupyter token is stored in redis under the key `config:jupyter:token`, you can get it with `redis-cli get config:jupyter:token`. You can also check the file `info.json` in the jupyter container: `docker exec -it deployment-jupyter-1  cat /conf/info.json`
-
-### Web development
-
-To develop the web application you will need to run the frontend and backend in development mode. The frontend will be served by React and the backend will be served by NodeJS. Both are written in Typescript and compiled to Javascript.
-
-1. Open a Terminal and navigate to the `webstack` folder.
-2. Run `yarn install` to install the dependencies.
-3. The first time setting your development environment, run `yarn stage` to deploy some files to the dev server.
-4. Run `yarn start` to start the development server. The server is an Express-based web server running on port 3333 by default.
-5. Open a second Terminal and navigate to the `webstack` folder.
-6. Run `yarn webapp` to run the React development server, which runs on port 4200 by default. This server will proxy requests to the backend server.
-7. Open a browser and navigate to `http://localhost:4200`. You should see the SAGE3 login page.
-
-Note: depending on your operating system, you can open Terminal applications as described above, or use VsCode's built-in Terminal.
-
-SAGE3 provides a utility to scaffold a new Integrated Application. It will create a new folder in the `webstack/libs/applications/src/lib/apps` folder with the necessary files to get started.
-
-1. Open a Terminal and navigate to the `webstack` folder.
-2. run `yarn new-app` and follow the prompts.
-
-```
-$ yarn newapp
-✔ What name would you like to use for the SAGE3 application? · NewApp
-✔ What is the name of the developer? · SAGE3 Team
-✔ Provide the name of the state variable · value
-✔ Which data type would your application use? (others can be added later) · number
-✔ Provide the default value of the state variable? · 13
-Schema> {
-  name: 'NewApp',
-  username: 'SAGE3 Team',
-  statename: 'value',
-  statetype: 'number',
-  val: 13
-}
-CREATE libs/applications/src/lib/apps/NewApp/NewApp.tsx
-CREATE libs/applications/src/lib/apps/NewApp/index.ts
-CREATE libs/applications/src/lib/apps/NewApp/styling.css
+```javascript
+import { SAGE3Plugin } from 'https://unpkg.com/@sage3/sageplugin@latest/src/lib/sageplugin.js';
 ```
 
-3. You might to restart `yarn webapp` to load the new genrated files.
-4. Open your favorite code editor and open `webstack/libs/applications/src/lib/apps/NewApp` folder.
+ZIP the folder and upload.
 
-- `index.ts` is a Typescript file that describe the schema (exported as `type state`) of the app (using the Zod library). It also defines the initial state of an instance of the application and the name of the application. The generator automatically adds the new type in SAGE3 codebase (files in `webstack/libs/applications/src/lib/apps/`).
-- `styling.css` is a CSS file that contains the styling of the application. It is automatically imported in the `NewApp.tsx` file.
-- `NewApp.tsx` is a React file that defines the `AppComponent` of the application and the `ToolbarComponent` of the application. It automatically imports the `index.ts` file with the schema of the application.
-- While in development mode, your application will be listed in the SAGE3 application panel. You can click on it to open a new instance of the application.
-- If your application requires new packages, just add them with `yarn add <package>` and restart the backend development server and the React development server. Make sure to add `@types/<package>` if the package has typescript definitions, as a 'development' dependency.
-- Check the `Counter` application as a example on how to manage state and communicate with the backend (`webstack/libs/applications/src/lib/apps/Counter/Counter.tsx`)
+---
 
-### Python development
+### Building a Unity WebGL Plugin
 
-The python development happens mostly in and around the `proxy` that communicate between the NodeJS webserver, Redis and the Jupyter instance.
+1. Set Build Target to WebGL in Unity.
+2. Disable compression: **Player Settings → Publishing Settings → Compression Format → Disabled**.
+3. Build the project.
+4. ZIP the Build output folder.
+5. Upload (see below).
 
-1. Open a Terminal and navigate to the `foresight` folder.
-2. The easiest system is to setup a `conda` environment dedicated to SAGE3 development:
+---
 
-- with `conda create -n s3-next python=3.8`
-- install the dependencies with `pip install -r requirements.txt`
-- load the environment variables into you Bash shell with `source _env.sh`
+### Uploading a Plugin
 
-3. Start the proxy with `python proxy.py`
+1. Open SAGE3 and navigate to a server.
+2. Open the **Plugin Menu** from the main menu (bottom-left).
 
-- the proxy outputs its logs in the `proxy.log` file (keep an eye on it if you have issues with `tail -f proxy.log`)
+<img src="images/app-development/app-development_upload_to_a_sage3_server_1.jpeg" height="300"/>
 
-4. To define custom behavior and functions, define or extend `smatbits` on your application.
-5. To send and receive message between the React frontend and the Python backend, add the `executeinfo` field to your application schema.
+3. Under **Upload**, select your `.zip` file. Enter a name and description. Click **Upload**.
+
+<img src="images/app-development/app-development_upload_to_a_sage3_server_2.jpeg" height="400"/>
+
+4. After uploading, the plugin appears in **Your Plugins**.
+
+<img src="images/app-development/app-development_upload_to_a_sage3_server_3.jpeg" height="400"/>
+
+5. Navigate to a board. Open the **Plugins Panel** — your plugin should be listed.
+
+<img src="images/app-development/app-development_upload_to_a_sage3_server_4.jpeg" height="400"/>
+
+6. Click your plugin to open an instance on the board.
+
+<img src="images/app-development/app-development_upload_to_a_sage3_server_5.jpeg" height="400"/>
+
+---
+
+## Integrated Applications
+
+Integrated apps are built directly into the SAGE3 source code and compiled into the main webapp bundle. They have full access to SAGE3 stores, hooks, and UI components — and appear alongside the built-in apps in the Applications panel.
+
+### Prerequisites
+
+- Clone the repo and complete [Development Setup](Development-setup)
+- Have the backend services and webstack running
+
+---
+
+### Scaffolding a New App
+
+From the `webstack/` directory, run:
+
+```bash
+yarn newapp
+```
+
+Answer the prompts:
 
 ```
+✔ App name: MyApp
+✔ Developer name: Your Name
+✔ State variable name: value
+✔ Data type: number
+✔ Default value: 0
+```
+
+This creates:
+
+```
+libs/applications/src/lib/apps/MyApp/
+  MyApp.tsx      # AppComponent + ToolbarComponent
+  index.ts       # Schema, initial state, display name
+  styling.css    # App-specific CSS
+```
+
+The app is automatically registered in the app registry and will appear in the Applications panel in dev mode immediately (restart `yarn webapp` if it doesn't appear).
+
+> To reset or repair the app registry: `yarn regen`
+
+---
+
+### App File Structure
+
+#### `index.ts` — Schema and Metadata
+
+Defines the app's state shape using [Zod](https://github.com/colinhacks/zod), its default values, and its display name.
+
+```typescript
+import { z } from 'zod';
+
+export const schema = z.object({
+  count: z.number(),
+  // Add executeInfo if you want Python-side execution triggers
   executeInfo: z.object({
     executeFunc: z.string(),
     params: z.any(),
   }),
+});
+export type state = z.infer<typeof schema>;
+
+export const init: Partial<state> = {
+  count: 42,
+  executeInfo: { executeFunc: '', params: {} },
+};
+
+export const name = 'Counter';
+```
+
+The four exports — `schema`, `state`, `init`, and `name` — are required. The generator adds your app to the shared `apps.ts`, `types.ts`, and `initialValues.ts` files automatically.
+
+---
+
+#### `MyApp.tsx` — React Components
+
+Every app exports two components: `AppComponent` (the window) and `ToolbarComponent` (the toolbar shown below the app when selected). A `GroupedToolbarComponent` for multi-select actions is optional.
+
+```typescript
+export default { AppComponent, ToolbarComponent, GroupedToolbarComponent };
+```
+
+Both components receive the full application element as a React prop (`props: App`) and return a `JSX.Element`. The prop includes the app's state, position, size, and the system-managed fields `_id`, `_createdAt`, `_updatedAt`, `_updatedBy`, and `_createdBy`.
+
+---
+
+### App Schema Reference
+
+Every SAGE3 app instance is stored in the `apps` collection with the following shape:
+
+```typescript
+type AppSchema = {
+  title: string;       // Display title in the app title bar
+  roomId: string;      // Room the app belongs to
+  boardId: string;     // Board the app is placed on
+  position: { x: number; y: number; z: number };
+  size: { width: number; height: number; depth: number };
+  rotation: { x: number; y: number; z: number };
+  type: AppName;       // e.g. 'Stickie', 'PDFViewer', 'Counter'
+  state: AppState;     // Your app's custom state
+  raised: boolean;     // Whether the app is raised above others
+};
+```
+
+Every document in SAGEBase also gets these system-managed fields added automatically — do not write to them:
+
+```typescript
+{
+  _id: string;         // Unique identifier
+  _createdAt: number;  // Unix timestamp (ms)
+  _updatedAt: number;
+  _createdBy: string;  // User ID
+  _updatedBy: string;
+}
+```
+
+---
+
+### Accessing State
+
+Extract the typed state at the start of each component:
+
+```typescript
+function AppComponent(props: App): JSX.Element {
+  const s = props.data.state as AppState;
+  // s.count is typed as number — hover in VSCode to inspect
+}
+```
+
+**Wrapping your UI in `AppWindow`:**
+
+```typescript
+return (
+  <AppWindow app={props}>
+    <Box width="100%" height="100%" display="flex" alignItems="center" justifyContent="center">
+      <Text fontSize="5xl">Count: {s.count}</Text>
+    </Box>
+  </AppWindow>
+);
+```
+
+`AppWindow` handles window move/resize/scale and the app title bar. Always wrap your component in it.
+
+![App window example](images/api-usage/api-usage_using_the_state.jpeg)
+
+---
+
+### Updating State
+
+Use `updateState` from `useAppStore`. Only send the fields that changed — the update is merged with the existing state:
+
+```typescript
+const updateState = useAppStore((state) => state.updateState);
+
+updateState(props._id, { count: s.count + 1 });
+```
+
+Updates are broadcast to all connected users automatically. React re-renders when the updated state arrives back from the server.
+
+---
+
+### Reacting to State Changes with `useEffect`
+
+**Run code once when the app mounts:**
+
+```typescript
+useEffect(() => {
+  // Runs once when the component is first rendered
+}, []);
+```
+
+**Run code when a specific state field changes:**
+
+```typescript
+useEffect(() => {
+  // Runs every time assetid changes on the server
+}, [props.data.state.assetid]);
+```
+
+> **Important:** Do not update SAGE3 state inside a `useEffect` that depends on SAGE3 state, or you will create an infinite update loop. Only update state in response to direct user actions (button clicks, input changes).
+
+---
+
+### Toolbar
+
+The toolbar appears below the app when it is selected. Put your most-used controls there. SAGE3 automatically adds Zoom, Duplicate, and Close buttons — your controls appear alongside them.
+
+```typescript
+function ToolbarComponent(props: App): JSX.Element {
+  const s = props.data.state as AppState;
+  const updateState = useAppStore((state) => state.updateState);
+
+  return (
+    <ButtonGroup isAttached size="xs" colorScheme="teal">
+      <Tooltip label="Decrease" placement="top" hasArrow openDelay={400}>
+        <Button onClick={() => updateState(props._id, { count: s.count - 1 })}>
+          <MdRemove />
+        </Button>
+      </Tooltip>
+      <Tooltip label="Increase" placement="top" hasArrow openDelay={400}>
+        <Button onClick={() => updateState(props._id, { count: s.count + 1 })}>
+          <MdAdd />
+        </Button>
+      </Tooltip>
+    </ButtonGroup>
+  );
+}
+```
+
+![Toolbar example](images/api-usage/api-usage_toolbar.jpeg)
+
+---
+
+### SAGE3 State vs. Local React State
+
+This is the most important concept to internalize when building integrated apps:
+
+| | SAGE3 State (`updateState`) | React Local State (`useState`) |
+|---|---|---|
+| **Storage** | Redis — persisted on the server | In-memory — per client only |
+| **Sync** | Broadcast to all connected users | Not shared |
+| **Use for** | Anything that should be visible to other users | Loading indicators, local form values, UI-only toggles |
+
+Never use `useState` for values that need to be shared. Never use `updateState` for values that are purely local UI state.
+
+---
+
+### Creating Other Apps from Your App
+
+```typescript
+const createApp = useAppStore((state) => state.create);
+
+createApp({
+  title: 'New Stickie',
+  roomId: props.data.roomId,
+  boardId: props.data.boardId,
+  position: { x: props.data.position.x + props.data.size.width + 20, y: props.data.position.y, z: 0 },
+  size: { width: 400, height: 300, depth: 0 },
+  rotation: { x: 0, y: 0, z: 0 },
+  type: 'Stickie',
+  state: { text: 'Auto-created note', color: 'yellow', fontSize: 24, lock: false },
+  raised: true,
+});
+```
+
+---
+
+### Available Stores
+
+Your app components import stores and hooks from `@sage3/frontend`. Here are the most commonly used:
+
+```typescript
+import {
+  useAppStore,      // CRUD on apps + updateState
+  useUIStore,       // Board UI state: scale, position, selected app
+  useAssetStore,    // Assets in the current room
+  useUsersStore,    // All connected users
+  usePresenceStore, // Live user cursors and viewports
+  useConfigStore,   // Server configuration
+  useUser,          // Current user profile
+  useRouteNav,      // Navigation helpers
+  useHotkeys,       // Register keyboard shortcuts
+} from '@sage3/frontend';
+```
+
+---
+
+#### AppStore
+
+The primary store for working with apps on the board.
+
+```typescript
+const createApp  = useAppStore((state) => state.create);
+const updateApp  = useAppStore((state) => state.update);   // position/size/raised
+const deleteApp  = useAppStore((state) => state.delete);
+const updateState = useAppStore((state) => state.updateState); // your app's data
+const duplicateApps = useAppStore((state) => state.duplicateApps);
+const apps = useAppStore((state) => state.apps); // all apps on the board
+```
+
+Use `updateState` to change your app's data fields. Use `updateApp` to change position, size, or `raised`.
+
+---
+
+#### UIStore
+
+Contains the current board's UI state — scale, viewport position, selected app, panel visibility, whiteboard settings, lasso state, and more.
+
+```typescript
+// Current zoom level (1.0 = 100%)
+const scale = useUIStore((state) => state.scale);
+
+// Current board scroll position in board coordinates
+const boardPosition = useUIStore((state) => state.boardPosition);
+
+// The currently selected app's ID (empty string if none)
+const selectedAppId = useUIStore((state) => state.selectedAppId);
+```
+
+The UIStore is defined in `webstack/libs/frontend/src/lib/stores/ui.ts` and is used internally by `AppWindow` and the board layers. Read from it freely; write to it only through its provided setters.
+
+---
+
+#### AssetStore
+
+Provides access to all files uploaded to the current room.
+
+```typescript
+const assets = useAssetStore((state) => state.assets);
+```
+
+Each asset has the following shape:
+
+```typescript
+{
+  file: string;            // Unique server filename (UUID-based)
+  owner: string;           // User ID of uploader
+  room: string;            // Room ID the file belongs to
+  originalfilename: string; // Filename at upload time
+  path: string;            // Server filesystem path
+  dateCreated: string;     // ISO date string
+  dateAdded: string;
+  mimetype: string;        // MIME type
+  destination: string;     // Server upload directory
+  size: number;            // File size in bytes
+  metadata?: string;       // Path to JSON metadata file (extracted via EXIFTool)
+  derived?: ExtraImageData | ExtraPDFData; // Pre-processed data for viewers
+}
+```
+
+The `derived` field is populated after upload and contains pre-processed data for the ImageViewer and PDFViewer:
+
+```typescript
+// For images — multiple pre-generated resolutions
+ExtraImageData = {
+  fullSize: string;
+  width: number;
+  height: number;
+  aspectRatio: number;
+  filename: string;
+  url: string;
+  sizes: Array<{
+    url: string;
+    format: string;   // 'webp'
+    size: number;
+    width: number;
+    height: number;
+    channels: number;
+    premultiplied: boolean;
+  }>;
+}
+
+// For PDFs — array of pages, each page is an array of image resolutions
+ExtraPDFData = Array<Array<ImageInfo>>;
+```
+
+To find a specific asset by ID:
+
+```typescript
+const asset = assets.find((a) => a._id === props.data.state.assetid);
+```
+
+---
+
+### Python-Side Execution with `executeInfo`
+
+If your app needs to trigger Python code in the Seer backend, include `executeInfo` in your schema. Set it from your toolbar or app UI:
+
+```typescript
+updateState(props._id, {
+  executeInfo: {
+    executeFunc: 'my_python_function',
+    params: { someParam: 'value' },
+  },
+});
+```
+
+In Seer, register a handler that watches for `executeFunc` changes and responds. See [Development Setup — Seer](Development-setup#5-seer-ai-service-python) for how to run the Seer service locally.
+
+---
+
+### UI Library
+
+SAGE3 uses [Chakra UI v2](https://v2.chakra-ui.com/) for styling. Use Chakra components (`Box`, `Text`, `Button`, `Flex`, etc.) and `useColorModeValue` for consistent light/dark theme behavior. Keep font sizes large enough to be readable on wall displays.
+
+---
+
+### Adding New Packages
+
+```bash
+# In webstack/
+yarn add <package-name>
+yarn add -D @types/<package-name>   # if TypeScript types are needed
+```
+
+Then restart both `yarn start` and `yarn webapp`.
+
+---
+
+### Reference: Complete Counter App
+
+**`index.ts`:**
+```typescript
+import { z } from 'zod';
+
+export const schema = z.object({
+  count: z.number(),
+  executeInfo: z.object({ executeFunc: z.string(), params: z.any() }),
+});
+export type state = z.infer<typeof schema>;
+export const init: Partial<state> = { count: 42, executeInfo: { executeFunc: '', params: {} } };
+export const name = 'Counter';
+```
+
+**`Counter.tsx`:**
+```typescript
+import { useAppStore } from '@sage3/frontend';
+import { Box, Button, ButtonGroup, Text, Tooltip } from '@chakra-ui/react';
+import { App } from '../../schema';
+import { state as AppState } from './index';
+import { AppWindow } from '../../components';
+import { MdAdd, MdRemove } from 'react-icons/md';
+
+function AppComponent(props: App): JSX.Element {
+  const s = props.data.state as AppState;
+  return (
+    <AppWindow app={props}>
+      <Box width="100%" height="100%" display="flex" alignItems="center" justifyContent="center">
+        <Text fontSize="5xl">Count: {s.count}</Text>
+      </Box>
+    </AppWindow>
+  );
+}
+
+function ToolbarComponent(props: App): JSX.Element {
+  const s = props.data.state as AppState;
+  const updateState = useAppStore((state) => state.updateState);
+  return (
+    <ButtonGroup isAttached size="xs" colorScheme="teal">
+      <Tooltip label="Decrease" placement="top" hasArrow openDelay={400}>
+        <Button onClick={() => updateState(props._id, { count: s.count - 1 })} size="xs" px={0}>
+          <MdRemove size="16px" />
+        </Button>
+      </Tooltip>
+      <Tooltip label="Increase" placement="top" hasArrow openDelay={400}>
+        <Button onClick={() => updateState(props._id, { count: s.count + 1 })} size="xs" px={0}>
+          <MdAdd size="16px" />
+        </Button>
+      </Tooltip>
+    </ButtonGroup>
+  );
+}
+
+const GroupedToolbarComponent = () => null;
+export default { AppComponent, ToolbarComponent, GroupedToolbarComponent };
 ```

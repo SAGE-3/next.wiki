@@ -1,31 +1,4 @@
-## Questions
-
-- **What is the upload file size limit?**
-- **How to get the PowerPoint presenter view on my laptop during screen sharing?**
-- **How to understand the applications placement on a large wall (or board) from my laptop?**
-- **On a public information display, can I hide the user interface (menu, panels, ...)?**
-- **During a class or a large meeting, there might be a lot of cursor activity and it can be distracting?**
-- **Can I display images for transparency, like a PNG file a transparent background?**
-- **On a public information display, can I hide the user interface (menu, panels, ...)?**
-- **During a class or a large meeting, there might be a lot of cursor activity and it can be distracting?**
-- **How can I check my SSL certificate file for the HTTPS web server?**
-- **How can I check that my SSL certificate matches my private key?**
-- **Can I run the SAGE3 client on Linux while AppArmor is enabled?**
-- **On macOS, what to do if I can't get to the SAGE3 window (the client disappeared)?**
-- **What ports need to be open for communication with the SAGE3 server, what encryption and protocols are used and what authentication?**
-- **Is the content of webview (web content) synchronized across clients ?**
-- **Can I be logged in 2 clients at once?**
-- **How to develop or run the Electron client from sources**
-- **What are the command line arguments for the Electron client**
-- **How to logout from the client or switch login account?**
-- **What are the main SAGE3 features?**
-- **Is there a Quick Start guide?**
-- **What are the included applications?**
-- **What are the keyboard shortcuts available?**
-- **Where can I download the binary client for my machine?**
-- **GPU recommendations for tiled display wall?**
-
-## Answers
+# FAQ
 
 - **What is the upload file size limit?**
   - Currently PDF files are limited to 100MB (to avoid rendering issues with very large files) and all other files are limited to 5GB. Let us know if you need larger files. We might make the limit configurable in the future.
@@ -100,9 +73,9 @@ include <tunables/global>
   - We have a simple PIN code system to limit access to some rooms and boards (SHA-1 hash) which should not be considered as a strong password.
   - In the configuration file, you can specify the email of several admin-level users, who can access an administrative page for maintenance and debugging.
 
-- **Is the content of webview (web content) synchronized across clients ?**
-  - No, the content is not synchronized (scrolling, navigation, etc).
-  - There's a tech-demo of webview streaming working, but not ready for production
+- **Is the content of webview (web content) synchronized across clients?**
+  - The URL and navigation (back/forward) are synchronized, but scroll position is local to each user.
+  - For full synchronized browser control (including shared interaction), use the **CoBrowser** app via the Electron client, which streams the browser view to all users.
 
 - **Can I be logged in 2 clients at once?**
   - Yes, you should be able to login in multiple clients at once (for instance, in a classroom setting, you can login on the public display client (wall display, TV, projector) and on your laptop. Then, you can share you laptop to the public display using `screensharing`.  Your `presence` values (pointer, viewport) might temporarily confused if you use both keyboard/mouse.
@@ -145,17 +118,16 @@ Options:
   - The top 'Account' menu item allows to check and change some of your user settings (you display name, your default color, you user type as client or wall, your login authority, and check your login expiration (usually from 1 month to 1 year, depending on the server settings).
 
 - **What are the main SAGE3 features?**
-  - https://sage-3.github.io/docs/SAGE3-Features
+  - See the [SAGE3 Features](SAGE3-Features) wiki page.
 
 - **Is there a Quick Start guide?**
-  - https://sage-3.github.io/docs/Quick-Start-Guide
-  - https://sage-3.github.io/pdf/SAGE3-2023b.pdf
+  - See the [Quick Start Guide](Quick-Start-Guide) wiki page.
 
 - **What are the included applications?**
-  - https://sage-3.github.io/docs/Applications
+  - See the [Applications](Applications) wiki page.
 
 - **What are the keyboard shortcuts available?**
-  - https://sage-3.github.io/docs/Shortcuts
+  - See the [Shortcuts](Shortcuts) wiki page.
 
 - **Where can I download the binary client for my machine?**
   - https://sage3.sagecommons.org/?page_id=719

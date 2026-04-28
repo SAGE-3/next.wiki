@@ -522,6 +522,10 @@ This file allows you to configure your server to your specific needs.
   "agents": {
     "url": "http://seer:9999"
   },
+  // VEO VNC container orchestration server (optional, required for CoBrowser app)
+  "veoServer": {
+    "url": ""
+  },
 
   // Feedback URL
   "feedback": {
@@ -569,7 +573,7 @@ This file allows you to configure your server to your specific needs.
     // Enable Plugins. Allows uploading of Webapps.
     plugins: true,
     // Which Apps to enable.  Available Apps:
-    apps: ["Chat", "CodeEditor", "MapGL", "Notepad", "SageCell", "Stickie", "Screenshare", "Webview", "Poll", "TLDraw", "Calculator", "Hawaii Mesonet"]
+    apps: ["Chat", "CodeEditor", "Map", "Notepad", "SageCell", "Stickie", "Screenshare", "Webview", "Poll", "Drawing", "Calculator", "Hawaii Mesonet"]
   },
 
   // Auth Configuration
@@ -584,6 +588,7 @@ This file allows you to configure your server to your specific needs.
       "google",
       "apple",
       "cilogon",
+      "keycloak",
       "guest",
       "spectator",
       "jwt"
@@ -948,3 +953,32 @@ Then click `Get Started with Twilio`.
 - apiSecret: `Secret`
 
 12. Ensure the "Screenshare" app is enabled by adding "Screenshare" to the `features.apps` array in the SAGE3 Server Configuration file located `/configurations/node/sage3-prod.hjson`.
+
+### CoBrowser
+
+CoBrowser is a shared web browser app that streams a live Firefox session to all users on the board. It requires a separate VEO server — a container orchestration service that manages the Firefox VNC instances.
+
+To enable CoBrowser on your SAGE3 server:
+
+1. Obtain access to or deploy a VEO server. Contact the SAGE3 team if you need access to a shared VEO instance.
+
+2. Add the VEO server URL to your `sage3-prod.hjson` configuration file:
+
+```json
+// VEO VNC container orchestration server
+"veoServer": {
+  "url": "https://your-veo-server-url"
+}
+```
+
+3. Add `"CoBrowser"` to the `features.apps` array in the same configuration file:
+
+```json
+"features": {
+  "apps": ["CoBrowser", "Chat", ...]
+}
+```
+
+4. Restart the server (`./STOP` then `./GO`) for changes to take effect.
+
+Without the `veoServer` URL configured, the CoBrowser app will appear in the Applications panel but will not function.
