@@ -1,6 +1,7 @@
 # Quick Start Guide
 
 Get up and running with SAGE3 in a few minutes.
+[PDF Quick Start Guide](https://sage3.sagecommons.org/wp-content/uploads/2026/01/SAGE3-New-User-Guide-Jan-2026.pdf)
 
 ---
 
