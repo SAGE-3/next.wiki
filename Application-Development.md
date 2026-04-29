@@ -118,26 +118,21 @@ ZIP the folder and upload.
 
 ### Uploading a Plugin
 
-1. Open SAGE3 and navigate to a server.
-2. Open the **Plugin Menu** from the main menu (bottom-left).
+1. Open SAGE3 and navigate to a board.
+2. Open the **Plugin Menu** from the main toolbar at the bottom and click **Upload**.
 
 <img src="images/app-development/app-development_upload_to_a_sage3_server_1.jpeg" height="300"/>
 
-3. Under **Upload**, select your `.zip` file. Enter a name and description. Click **Upload**.
+3. Select your `.zip` file. Enter a name and description. Click **Upload**.
 
 <img src="images/app-development/app-development_upload_to_a_sage3_server_2.jpeg" height="400"/>
 
-4. After uploading, the plugin appears in **Your Plugins**.
+4. If successful your plugin should be listed in the **Plugins Menu**.
 
 <img src="images/app-development/app-development_upload_to_a_sage3_server_3.jpeg" height="400"/>
 
-5. Navigate to a board. Open the **Plugins Panel** — your plugin should be listed.
+5. Click your Plugin to open an instance on the board.
 
-<img src="images/app-development/app-development_upload_to_a_sage3_server_4.jpeg" height="400"/>
-
-6. Click your plugin to open an instance on the board.
-
-<img src="images/app-development/app-development_upload_to_a_sage3_server_5.jpeg" height="400"/>
 
 ---
 
