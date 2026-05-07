@@ -9,7 +9,6 @@
 
 **Users**
 - [Quick Start Guide](Quick-Start-Guide)
-- [Features](SAGE3-Features)
 - [Applications](Applications)
 - [SageCells](SAGE3-API-in-SageCell)
 - [Shortcuts](Shortcuts)
