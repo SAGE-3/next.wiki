@@ -17,9 +17,9 @@ The Electron client unlocks additional features: CoBrowser (shared Firefox sessi
 
 ---
 
-## 2. Connect to a Server
+## 2. Connect to a Hub
 
-Open the SAGE3 client (or go to a server URL in your browser). The Electron client comes pre-loaded with the public SAGE3 servers:
+Open the SAGE3 client (or go to a hub URL in your browser). The Electron client comes pre-loaded with the public SAGE3 hub:
 
 - **Chicago** — chicago.sage3.app
 - **Hawaii** — manoa.sage3.app
@@ -27,20 +27,21 @@ Open the SAGE3 client (or go to a server URL in your browser). The Electron clie
 
 You can also type in a custom server URL if your organization runs a private SAGE3 server. SAGE3 will validate the URL before connecting.
 
-<!-- TODO: Screenshot of server selection screen -->
+![HubPage](images/quick-start/hub-page.jpeg)
 
 ---
 
 ## 3. Log In
 
-SAGE3 supports several login methods depending on what the server has enabled:
+SAGE3 supports several login methods depending on what the specific SAGE3 hub has enabled:
 
 - **Google** — Sign in with your Google account
 - **CILogon** — Federated login for university and research institution accounts
 - **Apple** — Sign in with Apple
+- **KeyCloak** -- Sigin with keycloak credentials.
 - **Guest** — No account required; enter a display name to join
 
-<!-- TODO: Screenshot of login page -->
+![LoginPage](images/quick-start/login-page.jpeg)
 
 > Guest accounts are temporary. They are removed when the server restarts.
 
@@ -64,7 +65,7 @@ A **Board** is an infinite canvas inside a room where apps are placed and collab
 - Click **+ Create Board** to create a new one.
 - Boards can also be PIN-protected independently of the room.
 
-<!-- TODO: Screenshot of home page showing rooms and boards -->
+![HomePage](images/quick-start/home-page.jpeg)
 
 ---
 
@@ -83,21 +84,58 @@ Once you enter a board, you'll see the **infinite canvas**. This is where everyt
 | Revert zoom | `Shift + Z` |
 | Reset view | Right-click → Reset View |
 
-When an app fills the screen, hold `Spacebar` and then use left-click drag to pan, or scroll to zoom.
+![BoardPage](images/quick-start/board-page.jpeg)
 
 ---
 
-## 6. The Interface
+## 6. Board Interface
 
-The board interface uses a set of collapsible panels anchored to a main menu.
+The board interface uses a set of collapsible menus anchored to the bottom of the screen.
 
-<!-- TODO: Screenshot of board with panels labeled -->
+![BoardInterface](images/quick-start/board-page-interface.jpeg)
 
-### Main Menu
-Located in the lower-left corner. Opens and closes the six panels.
+### Navigation Buttons 
+Three buttons for navigating backward in board history, returning to the Home page, or navigating forward in board history.
+
+![NavigationButtons](images/quick-start/board-page-nav-buttons.jpeg)
+
+### Main Button
+The Main Menu provides access to support features, board functions, and user settings.
+
+![MainMenu](images/quick-start/board-page-main-menu.jpeg)
+
+### Interaction Buttons
+Sets the user's interaction mode to one of three options: Selection, Grab, or Annotation.
+
+Selection mode is the default. It allows users to fully interact with all applications on the board.
+
+Grab mode disables most interaction with board elements, but allows the user to pan and zoom freely.
+
+![InteractionButtons](images/quick-start/board-page-interaction-buttons.jpeg)
+
+Annotation mode provides tools for drawing freehand on the board and adding arrows.
+
+![Annotations](images/quick-start/board-page-annotations.jpeg)
+
+### Users Panel
+Lists all users on the board as color-coded avatars. Click an avatar to follow that user's view or jump to their cursor.
+
+![Users](images/quick-start/board-page-users.jpeg)
+
+### Screenshare Panel
+Lists all currently opened screenshares on the board, listed by usernames. Clicking a username will center your view on that specific screenshare. Clicking **Start Sharing** will open a Screenshare app and initiate your screenshare. If you are currently sharing your screen it will show **Stop Sharing**, allowing you to end your current screenshare.
+
+![Screenshare](images/quick-start/board-page-screenshare.jpeg)
 
 ### Applications Panel
 Lists all available applications. Click to open an app at the center of your view, or **drag** the app name to place it at a specific location on the board.
+
+![Applications](images/quick-start/board-page-applications.jpeg)
+
+### Plugins Panel
+Lists custom plugin applications uploaded to the server.  Click to open a plugin at the center of your view, or **drag** the app name to place it at a specific location on the board. To upload a new Plugin click the **Upload** button.
+
+![Plugins](images/quick-start/board-page-plugins.jpeg)
 
 ### Assets Panel
 Shows all files uploaded to the current room.
@@ -106,17 +144,20 @@ Shows all files uploaded to the current room.
 - Click **Upload** to add files (supports folder upload).
 - Or simply **drag files from your desktop** directly onto the board.
 
-### Navigation Panel
-Contains a **minimap** showing all apps on the board and user positions. Also includes zoom controls and the "Show All Apps" button.
+![Plugins](images/quick-start/board-page-assets.jpeg)
 
-### Users Panel
-Shows all users on the board as color-coded avatars. Click an avatar to follow that user's view or jump to their cursor.
+### Kernels Panel
+Lists all the kernels available to this board and allows creating new ones. Kernels can be utilized by the SAGECell app to run Python, Julia, and R Code.
 
-### Annotation Panel
-Draw freehand on the board using the whiteboard tool. Annotations are on their own layer and don't interfere with apps.
 
-### Plugins Panel
-Lists custom plugin applications uploaded to the server.
+![Kernels](images/quick-start/board-page-kernels.jpeg)
+
+
+### Map Panel
+Contains a **minimap** showing all apps on the board and user positions. Clicking on an app in the **minimap** will center your view on the app.  Also includes zoom controls and the **Show All Apps** button, which will shift your view to have all applicaitons within view.
+
+![Kernels](images/quick-start/board-page-map.jpeg)
+
 
 ---
 
@@ -144,15 +185,21 @@ Applications are content windows on the board. There are two ways to open them:
 
 ## 8. Working with Apps
 
-**Select an app:** Click it. A teal outline appears and the toolbar shows below it.
+**Select an app:** Move your cursor on top of the app and left click it. A teal outline appears and the toolbar shows below it. When an app is selected you can interact with it's content.
 
-**Move an app:** Click and drag an *unselected* app. (Deselect first by clicking the background or pressing `ESC`.)
+![App-select](images/quick-start/board-app-select.gif)
 
-**Resize an app:** Drag any edge or corner of the app window.
+**Move an app:** Left click, hold, and drag an *unselected* app. (Deselect first by left clicking the board's background or pressing `ESC`.)
 
-**App toolbar:** The toolbar appears below a selected app. Every app has **Zoom to App**, **Duplicate**, and **Close** by default, plus app-specific controls.
+![App-move](images/quick-start/board-app-move.gif)
 
-**Multi-select:** Hold `Shift` and drag on the board background to draw a lasso selection. Then move, duplicate, or close the selected group.
+**Resize an app:** Select an app and drag any edge or corner of the app window.
+
+![App-resize](images/quick-start/board-app-resize.gif)
+
+**Lasso:** Hold `Shift` and drag on the board background to draw a lasso selection. Then move, duplicate, or close the selected group.
+
+![App-lasso](images/quick-start/board-app-lasso.gif)
 
 ---
 
