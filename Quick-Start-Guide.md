@@ -276,7 +276,7 @@ See the full [Shortcuts](Shortcuts) page. Most-used shortcuts:
 
 ## Next Steps
 
-- [SAGE3 Features](SAGE3-Features) — full feature overview
+- [SAGE3 Features](Home) — full feature overview
 - [Applications](Applications) — detailed documentation for every app
 - [Shortcuts](Shortcuts) — complete keyboard shortcut reference
 - [FAQ](FAQ) — common questions and answers

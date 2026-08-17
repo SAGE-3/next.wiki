@@ -118,7 +118,7 @@ Options:
   - The top 'Account' menu item allows to check and change some of your user settings (you display name, your default color, you user type as client or wall, your login authority, and check your login expiration (usually from 1 month to 1 year, depending on the server settings).
 
 - **What are the main SAGE3 features?**
-  - See the [SAGE3 Features](SAGE3-Features) wiki page.
+  - See the [SAGE3 Features](Home) wiki page.
 
 - **Is there a Quick Start guide?**
   - See the [Quick Start Guide](Quick-Start-Guide) wiki page.

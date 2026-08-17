@@ -36,7 +36,7 @@ To update a server, here are the files to keep/move/backup:
   - CILogin OAuth credentials, for authentication
   - Apple with 'Sign in with Apple' credentials, for authentication
   - Twilio API registration, for screen sharing
-  - OpenAI API key, for AI services
+  - LLM provider credentials (API keys and/or endpoints), for AI services — see [AI Configuration](#ai-configuration)
 
 ## Installation
 
@@ -103,18 +103,22 @@ node -v
 
 3. Download a SAGE3 server package:
 
-- [SAGE3 Linux AMD64 Server Package for Intel CPUs](https://github.com/SAGE-3/next/releases/download/server-1.4/SAGE3-1.4-linux-amd64.tgz) and extract it.
+- [SAGE3 AMD64 Server Package for Intel CPUs](https://github.com/SAGE-3/next/releases/download/server-latest/SAGE3-amd64.tgz) — this permanent link always serves the newest release; versioned packages are listed under [Releases](https://github.com/SAGE-3/next/releases).
 
 ```bash
 # Open a Terminal
 
-# Move the downloaded file to your user's home folder
-mv SAGE3-1.4-linux-amd64.tgz ~
+# Download the package into your user's home folder
 cd ~
+curl -LO https://github.com/SAGE-3/next/releases/download/server-latest/SAGE3-amd64.tgz
 
-# Extract file
-tar xvfz SAGE3-1.4-linux-amd64.tgz
-cd SAGE3-1.4
+# Optional: verify the download
+curl -LO https://github.com/SAGE-3/next/releases/download/server-latest/SAGE3-amd64.tgz.sha256
+sha256sum -c SAGE3-amd64.tgz.sha256
+
+# Extract file — the archive extracts to a folder named after the packaged version
+tar xvfz SAGE3-amd64.tgz
+cd SAGE3-1.6
 ```
 
 4. Copy your SSL Certificates to the configurations folder. There should be two files, your PRIVATE key and the CERTIFICATE file
@@ -123,8 +127,8 @@ cd SAGE3-1.4
 # Open a Terminal
 
 # Copy SSL Certs to the SAGE3 Keys folder. Remember these names for later when setting up the configuration file (step 7).
-cp PRIVATE_KEY_FILE ~/SAGE3-1.4/configurations/node/keys
-cp CERTIFICATE_FILE ~/SAGE3-1.4/configurations/node/keys
+cp PRIVATE_KEY_FILE ~/SAGE3-1.6/configurations/node/keys
+cp CERTIFICATE_FILE ~/SAGE3-1.6/configurations/node/keys
 ```
 
 5. Generate JWT Keys and Token
@@ -133,7 +137,7 @@ cp CERTIFICATE_FILE ~/SAGE3-1.4/configurations/node/keys
 # Open a Terminal
 
 # Switch to the SAGE3 Node Keys Directory
-cd ~/SAGE3-1.4/configurations/node/keys
+cd ~/SAGE3-1.6/configurations/node/keys
 
 # Generate JWT Keys and Token
 ./genJWT_keys.sh
@@ -146,7 +150,7 @@ cd ~/SAGE3-1.4/configurations/node/keys
 # Open a Terminal
 
 # Change directory to the SAGE3 Server Folder
-cd ~/SAGE3-1.4
+cd ~/SAGE3-1.6
 
 # Edit .env file and add the name of your server and the token you just generated. Leave other variables as is.
 vim .env
@@ -162,7 +166,7 @@ CHROMA_CLIENT_AUTH_CREDENTIALS=...
 # Open a Terminal
 
 # Change directory to the SAGE3 Server Node Folder
-cd ~/SAGE3-1.4/configurations
+cd ~/SAGE3-1.6/configurations
 
 # Edit the sage3-prod.hjson file with your preferred editor
 # The file is documented with instructions.
@@ -175,7 +179,7 @@ vim sage3-prod.hjson
 # Open a Terminal
 
 # Change to the SAGE3 Server Directory
-cd ~/SAGE3-1.4
+cd ~/SAGE3-1.6
 
 # Pull images
 docker compose pull
@@ -196,7 +200,7 @@ docker compose pull
 # Open a Terminal
 
 # Change to the SAGE3 Server Directory
-cd ~/SAGE3-1.4
+cd ~/SAGE3-1.6
 
 # Start Server
 ./GO
@@ -233,22 +237,23 @@ sudo apt-get install -y nodejs
 node -v
 ```
 
-4. Download the [SAGE3 Linux AMD64 Server Package](https://github.com/SAGE-3/next/releases/download/server-1.4/SAGE3-1.4-linux-amd64.tgz) and extract it within the WSL subsystem
+4. Download the [SAGE3 AMD64 Server Package](https://github.com/SAGE-3/next/releases/download/server-latest/SAGE3-amd64.tgz) and extract it within the WSL subsystem
 
 ```
 # Open Powershell and switch to WSL
 wsl
 
-# Download the file if not done already
-curl -LJO https://github.com/SAGE-3/next/releases/download/server-1.4/SAGE3-1.4-linux-amd64.tgz
-
-# Move the downloaded file to your user's home folder
-mv SAGE3-1.4-linux-amd64.tgz ~
+# Download the package into your user's home folder
 cd ~
+curl -LO https://github.com/SAGE-3/next/releases/download/server-latest/SAGE3-amd64.tgz
 
-# Extract file
-tar xvfz SAGE3-1.4-linux-amd64.tgz
-cd SAGE3-1.4
+# Optional: verify the download
+curl -LO https://github.com/SAGE-3/next/releases/download/server-latest/SAGE3-amd64.tgz.sha256
+sha256sum -c SAGE3-amd64.tgz.sha256
+
+# Extract file — the archive extracts to a folder named after the packaged version
+tar xvfz SAGE3-amd64.tgz
+cd SAGE3-1.6
 ```
 
 5. Copy your SSL Certificates to the configurations folder. There should be two files, your PRIVATE key and the CERTIFICATE file
@@ -258,8 +263,8 @@ cd SAGE3-1.4
 wsl
 
 # Copy SSL Certs to the SAGE3 Keys folder. Remember these names for later when setting up the configuration file (step 8).
-cp PRIVATE_KEY_FILE ~/SAGE3-1.4/configurations/node/keys
-cp CERTIFICATE_FILE ~/SAGE3-1.4/configurations/node/keys
+cp PRIVATE_KEY_FILE ~/SAGE3-1.6/configurations/node/keys
+cp CERTIFICATE_FILE ~/SAGE3-1.6/configurations/node/keys
 ```
 
 6. Generate JWT Keys and Token
@@ -269,7 +274,7 @@ cp CERTIFICATE_FILE ~/SAGE3-1.4/configurations/node/keys
 wsl
 
 # Switch to the SAGE3 Node Keys Directory
-cd ~/SAGE3-1.4/configurations/node/keys
+cd ~/SAGE3-1.6/configurations/node/keys
 
 # Generate JWT Keys and Token
 ./genJWT_keys.sh
@@ -283,7 +288,7 @@ cd ~/SAGE3-1.4/configurations/node/keys
 wsl
 
 # Change directory to the SAGE3 Server Folder
-cd ~/SAGE3-1.4
+cd ~/SAGE3-1.6
 
 # Edit .env file with your preferred editor
 vim .env
@@ -298,7 +303,7 @@ TOKEN= # token value copied without “” from: configurations/node/keys/token.
 wsl
 
 # Change directory to the SAGE3 Server Node Folder
-cd ~/SAGE3-1.4/configurations/node
+cd ~/SAGE3-1.6/configurations/node
 
 # Edit the sage3-prod.hjson file with your preferred editor
 # The file is documented with instructions.
@@ -314,7 +319,7 @@ vim sage3-prod.hjson
 wsl
 
 # Change to the SAGE3 Server Directory
-cd ~/SAGE3-1.4
+cd ~/SAGE3-1.6
 
 # Pull images
 sudo docker compose pull
@@ -335,7 +340,7 @@ pulling fastapi      ... done
 wsl
 
 # Change to the SAGE3 Server Directory
-cd ~/SAGE3-1.4
+cd ~/SAGE3-1.6
 
 # Start Server
 ./GO
@@ -356,19 +361,25 @@ cd ~/SAGE3-1.4
 
 3. Download a SAGE3 server package:
 
-- [SAGE3 macOS ARM64 Server Package for Arm CPUs](https://github.com/SAGE-3/next/releases/download/server-1.4/SAGE3-1.4-macos-arm64.tgz) and extract it
-- [SAGE3 Linux AMD64 Server Package for Intel CPUs](https://github.com/SAGE-3/next/releases/download/server-1.4/SAGE3-1.4-linux-amd64.tgz) and extract it
+- [SAGE3 ARM64 Server Package for Arm CPUs (Apple Silicon, Ampere, ...)](https://github.com/SAGE-3/next/releases/download/server-latest/SAGE3-arm64.tgz) and extract it
+- [SAGE3 AMD64 Server Package for Intel CPUs](https://github.com/SAGE-3/next/releases/download/server-latest/SAGE3-amd64.tgz) and extract it
+
+These permanent links always serve the newest release; versioned packages are listed under [Releases](https://github.com/SAGE-3/next/releases).
 
 ```
 # Open a Terminal
 
-# Move the downloaded file to your user's home folder
-mv SAGE3-1.4-linux-arm64.tgz ~
+# Download the package into your user's home folder
 cd ~
+curl -LO https://github.com/SAGE-3/next/releases/download/server-latest/SAGE3-arm64.tgz
 
-# Extract file
-tar xvfz SAGE3-1.4-linux-arm64.tgz
-cd SAGE3-1.4
+# Optional: verify the download
+curl -LO https://github.com/SAGE-3/next/releases/download/server-latest/SAGE3-arm64.tgz.sha256
+shasum -a 256 -c SAGE3-arm64.tgz.sha256
+
+# Extract file — the archive extracts to a folder named after the packaged version
+tar xvfz SAGE3-arm64.tgz
+cd SAGE3-1.6
 ```
 
 4. Copy your SSL Certificates to the configurations folder. There should be two files, your PRIVATE key and the CERTIFICATE file
@@ -377,8 +388,8 @@ cd SAGE3-1.4
 # Open a Terminal
 
 # Copy SSL Certs to the SAGE3 Keys folder. Remember these names for later when setting up the configuration file (step 7).
-cp PRIVATE_KEY_FILE ~/SAGE3-1.4/configurations/node/keys
-cp CERTIFICATE_FILE ~/SAGE3-1.4/configurations/node/keys
+cp PRIVATE_KEY_FILE ~/SAGE3-1.6/configurations/node/keys
+cp CERTIFICATE_FILE ~/SAGE3-1.6/configurations/node/keys
 ```
 
 
@@ -388,7 +399,7 @@ cp CERTIFICATE_FILE ~/SAGE3-1.4/configurations/node/keys
 # Open a Terminal
 
 # Switch to the SAGE3 Node Keys Directory
-cd ~/SAGE3-1.4/configurations/node/keys
+cd ~/SAGE3-1.6/configurations/node/keys
 
 # Generate JWT Keys and Token
 ./genJWT_keys.sh
@@ -401,7 +412,7 @@ cd ~/SAGE3-1.4/configurations/node/keys
 # Open a Terminal
 
 # Change directory to the SAGE3 Server Folder
-cd ~/SAGE3-1.4
+cd ~/SAGE3-1.6
 
 # Edit .env file with your preferred editor
 vim .env
@@ -415,7 +426,7 @@ TOKEN= # token value copied without “” from: configurations/node/keys/token.
 # Open a Terminal
 
 # Change directory to the SAGE3 Server Node Folder
-cd ~/SAGE3-1.4/configurations
+cd ~/SAGE3-1.6/configurations
 
 # Edit the sage3-prod.hjson file with your preferred editor
 # The file is documented with instructions.
@@ -430,7 +441,7 @@ vim sage3-prod.hjson
 # Open a Terminal
 
 # Change to the SAGE3 Server Directory
-cd ~/SAGE3-1.4
+cd ~/SAGE3-1.6
 
 # Pull images
 docker compose pull
@@ -451,7 +462,7 @@ docker compose pull
 # Open a Terminal
 
 # Change to the SAGE3 Server Directory
-cd ~/SAGE3-1.4
+cd ~/SAGE3-1.6
 
 # Start Server
 ./GO
@@ -545,26 +556,78 @@ This file allows you to configure your server to your specific needs.
       // API Secret
       apiSecret: ""
     },
-    "openai": {
-      // API Key
-      "apiKey": "",
-      // Model name: gpt-3.5-turbo, gpt-4, gpt-4o-mini, ...
-      "model": "gpt-4o-mini"
-    },
-    "llama": {
-      "url": "https://arcade.evl.uic.edu/llama32-11B-vision",
-      "model": "meta/llama-3.2-11b-vision-instruct",
-      "apiKey": "",
-      "max_tokens": 1000
-    },
-    "codellama": {
-      "url": "https://arcade.evl.uic.edu/codellama",
-      "apiKey": "",
-      "max_tokens": 400
-    },
-    "yolo": {
-      "url": "https://arcade.evl.uic.edu/yolov8",
-      "apiKey": ""
+    // AI / LLM configuration — a capability-driven model registry.
+    // See the "AI Configuration" section below for details.
+    "models": {
+      // One entry per provider. Each provider lists one or more models, and
+      // each model declares what it can do via "capabilities":
+      //   chat | code | vision | imagegen | embeddings
+      "providers": {
+        "azure": {
+          "apiKey": "",
+          "url": "https://my-resource.openai.azure.com",
+          "models": {
+            "chat": {
+              "model_id": "gpt-5.2-chat",
+              "capabilities": ["chat", "code", "vision"],
+              "max_tokens": 4096,
+              "context_window": 128000,
+              "api_version": "2025-04-01-preview"
+            },
+            "imagegen": {
+              "model_id": "gpt-image-1.5",
+              "capabilities": ["imagegen"],
+              "api_version": "2025-04-01-preview"
+            }
+          }
+        },
+        "openai": {
+          "apiKey": "",
+          "models": {
+            "gpt4": {
+              "model_id": "gpt-4-turbo",
+              "capabilities": ["chat", "code", "vision"],
+              "max_tokens": 4096,
+              "context_window": 128000
+            }
+          }
+        },
+        // Any OpenAI-compatible endpoint (e.g. a LiteLLM / vLLM gateway hosting Llama)
+        "litellm": {
+          "url": "https://my-gateway.example.edu/",
+          "models": {
+            "llama4": {
+              "model_id": "meta/llama-4-scout-17b-16e-instruct",
+              "capabilities": ["chat", "code", "vision"],
+              "max_tokens": 4096,
+              "context_window": 32768
+            }
+          }
+        }
+      },
+      // Shared retrieval infrastructure for PDF question-answering (not a
+      // per-provider capability). NeMo Retriever embedding + reranking NIMs.
+      "embed": {
+        "url": "http://localhost:8000",
+        "model": "nvidia/llama-nemotron-embed-1b-v2"
+      },
+      "rerank": {
+        "url": "http://localhost:8001",
+        "model": "nvidia/llama-nemotron-rerank-1b-v2"
+      },
+      // Optional: olmOCR PDF -> Markdown via a remote vLLM server.
+      // Omit this block to fall back to pymupdf4llm text extraction.
+      "pdf2md": {
+        "url": "https://my-gateway.example.edu/olmocr/v1",
+        "model": "allenai/olmOCR-2-7B-1025-FP8"
+      },
+      "settings": {
+        // Provider used by default when a user has not picked one
+        "default_provider": "azure",
+        "timeout_seconds": 60,
+        "max_retries": 3,
+        "log_requests": true
+      }
     }
   },
 
@@ -583,12 +646,14 @@ This file allows you to configure your server to your specific needs.
     // Max age for a session per user. In milliseconds. 7 days
     "sessionMaxAge": 604800000,
     // Which login strategies to enable for the server.
-    // If you enbable them ensure you add the relevant config information below.
+    // Available: google, apple, cilogon, keycloak, ldap, guest, spectator, jwt
+    // If you enable them ensure you add the relevant config information below.
     "strategies": [
       "google",
       "apple",
       "cilogon",
       "keycloak",
+      "ldap",
       "guest",
       "spectator",
       "jwt"
@@ -651,6 +716,46 @@ This file allows you to configure your server to your specific needs.
       "routeEndpoint": "/auth/cilogon",
       // Callback URL for the cilogon login
       "callbackURL": "/auth/cilogon/redirect"
+    },
+    // Keycloak (or any OpenID Connect provider) configuration
+    "keycloakConfig": {
+      // Full Keycloak realm URL — all OIDC endpoints are autodiscovered from this
+      "issuerURL": "https://keycloak.example.com/realms/sage3",
+      // Client ID created in the Keycloak realm
+      "clientID": "sage3",
+      // Client Secret (leave empty for public clients)
+      "clientSecret": "",
+      // Endpoint to initiate Keycloak login
+      "routeEndpoint": "/auth/keycloak",
+      // Must match the redirect URI configured in your Keycloak client
+      "callbackURL": "/auth/keycloak/redirect"
+    },
+    // LDAP / Active Directory configuration
+    "ldapConfig": {
+      // ldap:// for plain (port 389) or ldaps:// for TLS (port 636)
+      "url": "ldaps://ldap.example.com:636",
+      // Service account used to search the directory (read access is enough)
+      "bindDN": "cn=svc-sage3,ou=ServiceAccounts,dc=example,dc=com",
+      "bindCredentials": "CHANGE_ME",
+      // Base DN under which users are searched
+      "searchBase": "ou=People,dc=example,dc=com",
+      // {{username}} is replaced at login time.
+      // OpenLDAP: "(uid={{username}})" — Active Directory: "(sAMAccountName={{username}})"
+      "searchFilter": "(uid={{username}})",
+      // Map LDAP group DNs (from the user's memberOf attribute) to SAGE3 roles.
+      // Checked in priority order admin > user > spectator; omit a key to skip it.
+      "groupMapping": {
+        "admin": "cn=sage3-admins,ou=Groups,dc=example,dc=com",
+        "user": "cn=sage3-users,ou=Groups,dc=example,dc=com",
+        "spectator": "cn=sage3-readonly,ou=Groups,dc=example,dc=com"
+      },
+      // Role assigned when the user matches no groupMapping entry: admin | user | spectator
+      "defaultRole": "spectator",
+      // TLS options passed to Node.js tls.connect.
+      // Set "rejectUnauthorized": false only for self-signed certs in dev/test.
+      "tlsOptions": {
+        "rejectUnauthorized": true
+      }
     }
   },
   // Namespace for signing UUID v5 keys: generate yours or https://www.uuidtools.com/generate/v4
@@ -658,28 +763,55 @@ This file allows you to configure your server to your specific needs.
 }
 ```
 
+### Authentication
+
+Login methods are enabled through the `auth.strategies` list; each strategy reads its own config block (shown above). Google, Apple, and CILogon are OAuth services that require credentials from the respective provider; `guest` and `spectator` need no external setup; `jwt` is for API/service access using the keys generated during install.
+
+**Keycloak** (`keycloakConfig`) works with Keycloak or any OpenID Connect provider. Create a client in your realm, set its redirect URI to `https://YOUR_SERVER/auth/keycloak/redirect`, and put the realm URL and client ID/secret in the config — all OIDC endpoints are autodiscovered from the issuer URL. To try it locally: `docker run -p 8080:8080 -e KC_BOOTSTRAP_ADMIN_USERNAME=admin -e KC_BOOTSTRAP_ADMIN_PASSWORD=admin quay.io/keycloak/keycloak:latest start-dev`, then create a realm and client at `http://localhost:8080`.
+
+**LDAP / Active Directory** (`ldapConfig`) authenticates users with a username + password form against your directory (via `POST /auth/ldap`). It needs a read-only service account (`bindDN`/`bindCredentials`), a search base and filter to locate users (use `(sAMAccountName={{username}})` for Active Directory), and can optionally map directory groups to SAGE3 roles through `groupMapping` — users matching no mapped group get `defaultRole`. Use `ldaps://` in production; certificate checking is on by default via `tlsOptions`.
+
 ### AI Configuration
 
-- Put your OpenAI key to be used on your server. You can create a key and allocate a budget at (OpenAI)[https://platform.openai.com/api-keys].
-- You can use any of the OpenAI models available. The model name can be found at the OpenAI website.
-- When processing PDF files, we use the OpenAI embedded model. PDF analysis might not work without an OpenAI key at this time (January 2025).
-- The Llama model is hosted at the University of Illinois at Chicago. You can use the model without an API key.
-- To disable AI, leave the openai apiKey empty and leave the llama url empty.
+AI is configured under `services.models` as a **capability-driven model registry**. Instead of one fixed entry per provider, you declare any number of providers, each listing one or more models, and each model advertises what it can do. The web app and the Seer agent then pick a model by matching the **task** to the model's **capabilities** — so adding a provider or model is a config change, not a code change.
 
-```json
-    "openai": {
-      // API Key
-      "apiKey": "",
-      // Model name: gpt-3.5-turbo, gpt-4, gpt-4o-mini, ...
-      "model": "gpt-4o-mini"
-    },
-    "llama": {
-      "url": "https://arcade.evl.uic.edu/llama32-11B-vision",
-      "model": "meta/llama-3.2-11b-vision-instruct",
-      "apiKey": "",
-      "max_tokens": 1000
-    },
-```
+> Migrating from an older server? The previous `openai` / `llama` / `codellama` / `yolo` blocks have been replaced by the single `models` block shown above. Move your keys and endpoints into `models.providers`.
+
+**Capabilities** a model can declare:
+
+| Capability   | Used for                                                        |
+|--------------|-----------------------------------------------------------------|
+| `chat`       | General chat and document (PDF) question-answering              |
+| `code`       | Code generation / explanation (CodeEditor, SageCell)            |
+| `vision`     | Image question-answering (describe, compare, filter/select)     |
+| `imagegen`   | Image generation                                                |
+| `embeddings` | Text embeddings (Azure/OpenAI option for PDF retrieval)         |
+
+**Tasks** are matched to capabilities automatically: `chat` → `chat`, `coding` → `code`, `image` → `vision`, `image_generation` → `imagegen`, and `pdf_processing` → `chat` (PDF retrieval uses the shared `embed`/`rerank` infrastructure below, so it does not require a per-provider `embeddings` model). The web app only offers a task to the user when the selected provider has a model with the required capability.
+
+Each provider entry takes an `apiKey` and/or a `url`:
+
+- `apiKey` only — a hosted service keyed by provider (e.g. OpenAI).
+- `url` only — an unauthenticated or network-local endpoint (e.g. a self-hosted gateway).
+- `url` + `apiKey` — an authenticated custom endpoint (e.g. Azure OpenAI, a LiteLLM/vLLM gateway). Any OpenAI-compatible endpoint works.
+
+How the endpoint is spoken to is inferred from the config: a model with an `api_version` **and** a provider `url` is treated as **Azure OpenAI**; a `url` without `api_version` is treated as a generic **OpenAI-compatible** endpoint (`/v1` is appended automatically, so `"http://myhost:11434"` is enough for e.g. Ollama); no `url` at all means **openai.com**. The `model_id` must match the name the endpoint reports under `/v1/models`.
+
+Per-model fields: `model_id` (the provider's actual model name), `capabilities` (array), and optional `max_tokens`, `api_version`, `cost_per_1k_input`, `cost_per_1k_output`. `context_window` is optional but **recommended for chat models** — it budgets how much PDF text is stuffed for summary questions. If unset it defaults to `32768` (with a warning in the Seer log), and long or multi-PDF summaries may be truncated.
+
+**Shared PDF retrieval infrastructure** (top-level under `models`, not per provider):
+
+- `embed` — NeMo Retriever embedding NIM (`{ url, model }`), used to index and search PDF text.
+- `rerank` — NeMo Retriever reranking NIM (`{ url, model }`), used to re-order retrieved passages.
+- `pdf2md` — *optional* olmOCR PDF→Markdown vLLM server (`{ url, model }`). The URL must include the `/v1` path (e.g. `http://host:8002/v1`) — olmocr appends only `/chat/completions` to it. If omitted, Seer falls back to `pymupdf4llm` text extraction.
+
+> Switching embedding models requires a fresh Chroma collection, because the vector dimension changes.
+
+**`settings`** holds the `default_provider` (used when a user has not chosen one) plus `timeout_seconds`, `max_retries`, and `log_requests`.
+
+**To disable AI**, leave `models.providers` empty (or remove the `models` block).
+
+See the `models` block in the configuration listing above for a complete example.
 
 ### Status and problem solving
 
@@ -705,14 +837,17 @@ quay.io/jupyter/datascience-notebook   2024-05-27        0752ac24b52d   7 months
 ```bash
 > docker ps
 CONTAINER ID   IMAGE                             COMMAND                  CREATED        STATUS                  PORTS                      NAMES
-20a136469e25   ghcr.io/sage-3/sagekernelserver:arm64             "python src/main.py …"   22 hours ago   Up 22 hours (healthy)   127.0.0.1:8000->8000/tcp               sage3-10-kernelserver-1
-b93c18e46325   d5df36d8db59                                      "docker-entrypoint.s…"   22 hours ago   Up 22 hours (healthy)   0.0.0.0:443->443/tcp                   sage3-10-node-server-1
-e3a6448d6df2   7fc39679f348                                      "fastapi run main.py…"   22 hours ago   Up 22 hours (healthy)   127.0.0.1:9999->9999/tcp               sage3-10-seer-1
-5bc7b93c6bf5   quay.io/jupyter/datascience-notebook:2024-05-27   "tini -g -- start.sh…"   22 hours ago   Up 22 hours (healthy)   127.0.0.1:8888->8888/tcp               sage3-10-jupyter-1
-b6a3ae3c7244   chromadb/chroma:0.5.16                            "/docker_entrypoint.…"   22 hours ago   Up 22 hours (healthy)   127.0.0.1:8100->8000/tcp               sage3-10-chromadb-1
-4776cdcfedf9   redis/redis-stack-server:latest                   "redis-server /conf/…"   22 hours ago   Up 22 hours             127.0.0.1:6379->6379/tcp               sage3-10-redis-server-1
-b2d60836dee3   fluent/fluentd:edge-debian                        "tini -- /bin/entryp…"   22 hours ago   Up 22 hours             5140/tcp, 127.0.0.1:24224->24224/tcp   sage3-10-fluentd-server-1
+f1a2b3c4d5e6   traefik:v2                                        "/entrypoint.sh trae…"   22 hours ago   Up 22 hours             0.0.0.0:443->443/tcp       traefik
+20a136469e25   ghcr.io/sage-3/sagekernelserver:arm64             "python src/main.py …"   22 hours ago   Up 22 hours (healthy)   8000/tcp                   sage3-10-kernelserver-1
+b93c18e46325   ghcr.io/sage-3/next:arm64                         "docker-entrypoint.s…"   22 hours ago   Up 22 hours (healthy)   3000/tcp                   sage3-10-node-server-1
+e3a6448d6df2   ghcr.io/sage-3/agents:arm64                       "fastapi run main.py…"   22 hours ago   Up 22 hours (healthy)   9999/tcp                   sage3-10-seer-1
+5bc7b93c6bf5   quay.io/jupyter/datascience-notebook:2024-05-27   "tini -g -- start.sh…"   22 hours ago   Up 22 hours (healthy)   8888/tcp                   sage3-10-jupyter-1
+b6a3ae3c7244   chromadb/chroma:0.5.16                            "/docker_entrypoint.…"   22 hours ago   Up 22 hours (healthy)   8000/tcp                   sage3-10-chromadb-1
+4776cdcfedf9   redis/redis-stack-server:latest                   "redis-server /conf/…"   22 hours ago   Up 22 hours             6379/tcp                   sage3-10-redis-server-1
+b2d60836dee3   fluent/fluentd:edge-debian                        "tini -- /bin/entryp…"   22 hours ago   Up 22 hours             5140/tcp, 24224/tcp        sage3-10-fluentd-server-1
 ```
+
+Note: only Traefik publishes a host port (443). All the other services communicate over the internal Docker network using service names, so their ports are not reachable from the host. To poke at an internal service, go through its container, e.g. `docker compose exec seer curl localhost:9999/status` or `docker compose exec redis-server redis-cli`.
 
 - See logs of a container
 
